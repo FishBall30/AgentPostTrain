@@ -3,3 +3,5 @@
 *.jpg binary
 *.jpeg binary
 *.mp4 binary
+# New Day 3 evidence preserves native captured bytes without rewriting Day 2 logs.
+reports/runs/*day3*/** -text whitespace=cr-at-eol
