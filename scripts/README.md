@@ -1,11 +1,17 @@
 # 运行入口
 
-当前唯一可运行入口是：
+在仓库根目录，Python 3.11+（本次实际验证 3.14.6）与 Git 即可运行；仅标准库，无需模型或 API。
 
-```powershell
-python scripts/check_scaffold.py
-```
+| 命令 | 实际用途 |
+| --- | --- |
+| `python scripts/check_scaffold.py` | 骨架、模板、文档链接和忽略规则 |
+| `python scripts/show_tools.py` | 导出六个工具的真实 Schema |
+| `python scripts/demo_sandbox.py` | 四个脚本驱动的合成场景及完整 trace |
+| `python -m unittest discover -s tests -p 'test_*.py' -v` | 业务契约与 CLI 测试 |
+| `python scripts/record_run.py` | 干净源码版本上的 tests/demo/scaffold 归档 |
 
-它只检查骨架文件、JSON 模板和本地文档链接，输出 JSON 并用非零退出码报告问题。它不训练模型，不访问 API，不验证算法效果。
+`demo_sandbox.py --output <新文件路径>` 拒绝覆盖已有文件；`--fixture` 可指定严格合法的合成状态。演示断言针对默认样例，更换状态可能合理地导致检查不通过。
 
-后续训练、数据处理、推理与评测入口在实现且验证后再加入。不要在 README 中把尚不存在的脚本描述为可运行功能。
+`record_run.py --allow-dirty` 明确保存开发期状态和输入快照；普通正式记录要求先提交代码。`--timeout 120` 为每个检查进程的时间上限，不是模拟器工具的网络超时设置。原始输出由子进程真实生成，失败与非零退出码不被覆盖。
+
+尚无训练入口。不要把上述命令描述成模型训练或泛化评测。

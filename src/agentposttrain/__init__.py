@@ -1,1 +1,4 @@
-"""Project namespace only. Business algorithms are not implemented yet."""
+"""Deterministic mock tools for developing and evaluating tool-use agents."""
+from .sandbox import Sandbox
+
+__all__ = ["Sandbox"]

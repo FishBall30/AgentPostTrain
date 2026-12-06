@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "dataset_id": "agentposttrain-synthetic-shop-state",
+  "revision": "v1",
+  "data_origin": "synthetic",
+  "license": "MIT",
+  "source": "original repository fixture",
+  "files": [
+    {
+      "path": "data/samples/shop_state.json",
+      "sha256": "ad48400dbd19bee70af354b321765ad7e4d39c49f340d165e3f8663ce17eeeeb"
+    }
+  ],
+  "records": {
+    "orders": 3,
+    "catalog_skus": 3
+  },
+  "units": {
+    "money": "CNY cents",
+    "inventory": "available unallocated item units"
+  },
+  "split_policy": "development fixture only; no train/validation/held-out split",
+  "retrieval_or_rebuild_instructions": "Clone this repository at run.code_commit; the fixture is checked in. Each Sandbox constructor copies it into a fresh session.",
+  "limitations": [
+    "Scripted synthetic business state; not customer records or model evaluation data."
+  ]
+}

@@ -1,0 +1,42 @@
+# Python / local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Secrets: examples must contain empty values only
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large or regenerable local assets
+/data/raw/
+/data/processed/
+/checkpoints/
+/outputs/
+/artifacts/
+/wandb/
+/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Editor / operating system
+.idea/
+.vscode/
+.obsidian/
+.DS_Store
+Thumbs.db
+
+# Intentionally keep reports/, manifests, JSONL, CSV and experiment logs.

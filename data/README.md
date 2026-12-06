@@ -1,6 +1,6 @@
 # 数据契约与隔离计划
 
-**当前状态：仅制定契约，尚未采集、生成、清洗或验证任何正式数据集。** [数据清单模板](manifests/dataset.template.json) 是待填写模板，不代表已有数据规模、质量或评测成绩；[小样例说明](samples/README.md) 也不证明样例已生成。
+**当前状态：已提供原创合成开发夹具，尚未生成或验证任何正式训练/评测数据集。** [shop_state.json](samples/shop_state.json) 是六工具单测和脚本演示的实际输入；其 [版本清单](manifests/shop_state.v1.json) 保存字段说明与校验值。下文 SFT/DPO 与任务/轨迹大规模数据规范仍是后续计划。
 
 ## 数据范围
 
