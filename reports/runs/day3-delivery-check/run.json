@@ -1,0 +1,46 @@
+{
+  "is_template": false,
+  "started_at": "2026-12-06T12:38:29.995387+08:00",
+  "scope": "Final documentation and exact executable input file checks, not a new model experiment",
+  "code_commit": "ec3250333565395d7c4a410ab786e709bcc01b1e",
+  "working_tree_clean": false,
+  "algorithm_files_equal_commit": {
+    "scripts/check_scaffold.py": true,
+    "scripts/demo_sandbox.py": true,
+    "scripts/eval_agent.py": true,
+    "scripts/record_day3.py": true,
+    "scripts/record_run.py": true,
+    "scripts/run_day3.py": true,
+    "scripts/show_tools.py": true,
+    "src/agentposttrain/__init__.py": true,
+    "src/agentposttrain/errors.py": true,
+    "src/agentposttrain/pipeline.py": true,
+    "src/agentposttrain/replay.py": true,
+    "src/agentposttrain/sandbox.py": true,
+    "src/agentposttrain/schema.py": true,
+    "src/agentposttrain/scripted.py": true,
+    "src/agentposttrain/tasks.py": true,
+    "tests/test_day3.py": true,
+    "tests/test_day3_cli.py": true,
+    "tests/test_demo.py": true,
+    "tests/test_sandbox.py": true,
+    "data/samples/shop_state.json": true,
+    "data/manifests/shop_state.v1.json": true
+  },
+  "scaffold_exit_code": 0,
+  "scaffold_result": {
+    "check": "day1_scaffold",
+    "status": "passed",
+    "checked_at": "2026-12-06T04:38:30.530289+00:00",
+    "python": "3.14.6",
+    "required_files_checked": 20,
+    "local_links_checked": 91,
+    "ignore_cases_checked": 11,
+    "errors": [],
+    "limitations": [
+      "No model, data download, training or algorithm evaluation was performed."
+    ]
+  },
+  "finished_at": "2026-12-06T12:38:30.544479+08:00",
+  "status": "completed"
+}

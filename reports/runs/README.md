@@ -30,3 +30,8 @@ Day 2 每个目录分别保存 tests/demo/scaffold 的 stdout、stderr，以及 
 - [20261206T123238363061+0800-day3](20261206T123238363061+0800-day3/run.json)：首轮开发运行，含源码快照与实际输出，93 tests 和六个步骤通过；14 个数据/评价产物独立重建一致。
 
 Day 3 的 dataset 目录保留全部原创任务、public/private 分离文件、原始候选、预声明对照、清洗决策与两种脚本策略逐任务结果；没有真实客户数据或模型生成轨迹。private 表示评测器输入权限，不表示隐私数据。
+
+- [20261206T123429164852+0800-day3](20261206T123429164852+0800-day3/run.json)：正式干净运行，93 tests、六个阶段通过，14产物独立重建一致。
+- [day3-clean-clone](day3-clean-clone/verification.json)：重新克隆公开A，93 tests、回归、流水线和eval通过，14产物哈希匹配。
+- [day3-evidence-audit](day3-evidence-audit/audit_result.json)：21 项独立证据复核通过，未调用项目回放/清洗/评测模块，直接核对哈希并从逐例记录重算指标。
+- [day3-delivery-check](day3-delivery-check/run.json)：21 个可执行输入文件与 A 一致，91 个文档链接和骨架检查通过。

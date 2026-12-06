@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261206T123429164852+0800-day3",
+  "status": "completed",
+  "started_at": "2026-12-06T12:34:29.165614+08:00",
+  "code_commit": "ec3250333565395d7c4a410ab786e709bcc01b1e",
+  "working_tree_clean": true,
+  "source_manifest_path": "source_manifest.json",
+  "source_snapshot_path": null,
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.53.0.windows.2",
+    "dependencies": "standard library only"
+  },
+  "seed": 20261206,
+  "random_draws": false,
+  "model": null,
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-06T12:34:29.347767+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:34:31.041237+08:00",
+      "passed": true,
+      "tests_run": 93
+    },
+    {
+      "name": "day2_regression_demo",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/demo_sandbox.py"
+      ],
+      "started_at": "2026-12-06T12:34:31.041725+08:00",
+      "stdout_path": "day2_regression_demo.stdout.txt",
+      "stderr_path": "day2_regression_demo.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:34:31.101631+08:00",
+      "passed": true
+    },
+    {
+      "name": "pipeline",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/run_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261206T123429164852+0800-day3\\dataset"
+      ],
+      "started_at": "2026-12-06T12:34:31.101904+08:00",
+      "stdout_path": "pipeline.stdout.txt",
+      "stderr_path": "pipeline.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:34:31.422504+08:00",
+      "passed": true
+    },
+    {
+      "name": "rebuild",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/run_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\data\\processed\\20261206T123429164852+0800-day3\\rebuild"
+      ],
+      "started_at": "2026-12-06T12:34:31.422815+08:00",
+      "stdout_path": "rebuild.stdout.txt",
+      "stderr_path": "rebuild.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:34:31.690912+08:00",
+      "passed": true
+    },
+    {
+      "name": "eval_cli",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/eval_agent.py",
+        "--tasks",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261206T123429164852+0800-day3\\dataset\\tasks.private.jsonl",
+        "--candidates",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261206T123429164852+0800-day3\\dataset\\reference.trajectories.jsonl",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261206T123429164852+0800-day3\\eval_cli"
+      ],
+      "started_at": "2026-12-06T12:34:31.694503+08:00",
+      "stdout_path": "eval_cli.stdout.txt",
+      "stderr_path": "eval_cli.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:34:31.770348+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "started_at": "2026-12-06T12:34:31.770679+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:34:31.828302+08:00",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Scripted synthetic development checks, not LLM generation or model benchmark.",
+    "No BGE, judge, model training, GPU inference or API calls."
+  ],
+  "artifacts_sha256": {
+    "accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+    "accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+    "accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+    "control_manifest.jsonl": "05d17702e6923fc4a0b3134341abc79625a3b854a1d079ec112272baf356e14a",
+    "decisions.jsonl": "96affbb44dfe9197b4df1ae30c0389c3bfccbdbe5d4b48e1faeac7e84f736699",
+    "no_retry.evaluation.jsonl": "b4f4e072d3b51ff1c51d8340f0a10853ca74ed8f7f582d3f9ecdcc6d060fdcca",
+    "no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+    "raw_candidates.jsonl": "0f659b822908ae63c56145bde97c5d61e2e61c88466a96b27257db91f0ac8588",
+    "reference.evaluation.jsonl": "9d3a4bb068d3486ad793440cb28e43536f5d20f8a46ec5fc8497fe7402e15c6c",
+    "reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+    "split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+    "summary.json": "0fed3aa9b40715ece15d7272bc9ee7aa249d8b6ef0e454186b8922a7ac3a5ca2",
+    "tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+    "tasks.public.jsonl": "1e228b86357c0d24c9e84565e1100bd0c2cbde6e2a00a83fcf11f5221bf20f7c"
+  },
+  "independent_rebuild_identical": true,
+  "source_unchanged_during_run": true,
+  "finished_at": "2026-12-06T12:34:31.853512+08:00",
+  "exit_code": 0
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "20261206T123429164852+0800-day3",
+  "code_commit": "ec3250333565395d7c4a410ab786e709bcc01b1e",
+  "passed": true,
+  "checks": 21,
+  "failed_checks": [],
+  "audit_error": null,
+  "result": "reports/runs/day3-evidence-audit/audit_result.json",
+  "result_sha256": "325f8b9545e3ac03cdf06074c38c224a1bfb82de1298c86cacfbd0984c8fe219"
+}
