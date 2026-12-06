@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261206T105659355660+0800-scaffold",
+  "run_type": "scaffold_check",
+  "status": "completed",
+  "started_at": "2026-12-06T10:56:59.355660+08:00",
+  "finished_at": "2026-12-06T10:56:59.415356+08:00",
+  "code_commit": "cc7a585307fc63b60f2e178100398917164291d3",
+  "working_tree_clean": true,
+  "command": [
+    "python",
+    "scripts/check_scaffold.py"
+  ],
+  "exit_code": 0,
+  "config_path": null,
+  "config_sha256": null,
+  "seed": null,
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26200-SP0",
+    "gpu": null,
+    "driver": null,
+    "pytorch": null,
+    "cuda": null,
+    "dependency_lock_path": null
+  },
+  "data": {
+    "dataset_id": null,
+    "revision": null,
+    "source_url": null,
+    "split_manifest_path": null,
+    "split_manifest_sha256": null,
+    "retrieval_or_rebuild_instructions": null
+  },
+  "model": {
+    "model_id": null,
+    "revision": null,
+    "adapter_sha256": null
+  },
+  "artifacts": {
+    "stdout_path": "reports/runs/20261206T105659355660+0800-scaffold/stdout.txt",
+    "stderr_path": "reports/runs/20261206T105659355660+0800-scaffold/stderr.txt",
+    "predictions_path": null,
+    "metrics_path": null,
+    "external_artifacts": []
+  },
+  "metrics": {},
+  "limitations": [
+    "Only scaffold files, templates, local links and ignore behavior were checked.",
+    "No model, dataset, GPU or training run; related fields are not applicable.",
+    "The clean-tree state was measured before creating the output directory."
+  ],
+  "notes": "真实 Day 1 骨架检查；不是模型实验。代码提交 A 固定后运行，本记录在后续提交 B 中保存。",
+  "checks": {
+    "check": "day1_scaffold",
+    "status": "passed",
+    "checked_at": "2026-12-06T02:56:59.409507+00:00",
+    "python": "3.14.6",
+    "required_files_checked": 20,
+    "local_links_checked": 20,
+    "ignore_cases_checked": 11,
+    "errors": [],
+    "limitations": [
+      "No model, data download, training or algorithm evaluation was performed."
+    ]
+  }
+}
