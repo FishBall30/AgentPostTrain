@@ -19,3 +19,8 @@
 ## 已归档记录
 
 - [20261206T105659355660+0800-scaffold](20261206T105659355660+0800-scaffold/run.json)：Day 1 骨架检查。
+- [20261206T111109157701+0800-day2](20261206T111109157701+0800-day2/run.json)：Day 2 开发检查；dirty，附源文件快照。
+- [20261206T111543961895+0800-day2](20261206T111543961895+0800-day2/run.json)：Day 2 开发检查；dirty，附更新后的源文件快照。
+- [20261206T111656111889+0800-day2](20261206T111656111889+0800-day2/run.json)：Day 2 正式检查；干净源码提交 `eef1fcc8a1e459302af0dc254e4bac0c1af621e6`，45 项测试、4 场景与骨架检查通过。
+
+Day 2 每个目录分别保存 tests/demo/scaffold 的 stdout、stderr，以及 run.json 和 source_manifest.json。完整解释见 [实验记录](../../docs/experiments/20261206T111656111889+0800-day2.md)。

@@ -63,6 +63,8 @@ python scripts/record_run.py
 
 [实验索引](docs/experiments/README.md) · [原始运行产物](reports/runs/README.md) · [实验模板](docs/templates/experiment.md) · [每日模板](docs/templates/daily.md)
 
+已完成的 [Day 2 正式验证](docs/experiments/20261206T111656111889+0800-day2.md)：基于干净源码提交 `eef1fcc8a1e459302af0dc254e4bac0c1af621e6`，45 项测试、4 个脚本场景和骨架检查全部通过；原始输出、环境和输入哈希均可查看。
+
 ## 代码导航
 
 | 位置 | 内容 |

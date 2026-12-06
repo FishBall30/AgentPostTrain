@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261206T111656111889+0800-day2",
+  "run_type": "day2_sandbox_validation",
+  "status": "completed",
+  "started_at": "2026-12-06T11:16:56.113964+08:00",
+  "finished_at": "2026-12-06T11:16:57.169832+08:00",
+  "code_commit": "eef1fcc8a1e459302af0dc254e4bac0c1af621e6",
+  "working_tree_clean": true,
+  "source_snapshot_path": null,
+  "source_manifest_path": "source_manifest.json",
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.53.0.windows.2",
+    "dependencies": "Python standard library only"
+  },
+  "data": {
+    "data_origin": "synthetic",
+    "path": "data/samples/shop_state.json",
+    "sha256": "ad48400dbd19bee70af354b321765ad7e4d39c49f340d165e3f8663ce17eeeeb"
+  },
+  "model": null,
+  "seed": null,
+  "timeout_seconds_per_check": 120,
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-06T11:16:56.310285+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:16:57.013624+08:00",
+      "passed": true,
+      "tests_run": 45
+    },
+    {
+      "name": "demo",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/demo_sandbox.py"
+      ],
+      "started_at": "2026-12-06T11:16:57.014165+08:00",
+      "stdout_path": "demo.stdout.txt",
+      "stderr_path": "demo.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:16:57.087185+08:00",
+      "passed": true,
+      "scenarios_run": 4,
+      "scenarios_passed": 4
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "started_at": "2026-12-06T11:16:57.087720+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:16:57.148111+08:00",
+      "passed": true
+    }
+  ],
+  "exit_code": 0,
+  "limitations": [
+    "Scripted tests and synthetic scenarios, not model success rates.",
+    "Timeout faults in the simulator are deterministic injections, not real network deadlines.",
+    "No persistent storage, production service, GPU or model training."
+  ],
+  "source_unchanged_during_run": true
+}
