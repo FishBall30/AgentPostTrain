@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261207T122854613770+0800-day4",
+  "status": "completed",
+  "started_at": "2026-12-07T12:28:54.650735+08:00",
+  "code_commit": "61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7",
+  "working_tree_clean": true,
+  "source_snapshot_path": null,
+  "source_manifest_path": "source_manifest.json",
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.3.3",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.36.0",
+      "idna": "3.21",
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.1.2",
+      "PyYAML": "6.0.4",
+      "regex": "2026.12.6",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.6",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "model_training_performed": false,
+  "model_inference_performed": false,
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:54.846254+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:57.136173+08:00",
+      "passed": true,
+      "tests_run": 146
+    },
+    {
+      "name": "day2_demo",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/demo_sandbox.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:57.136892+08:00",
+      "stdout_path": "day2_demo.stdout.txt",
+      "stderr_path": "day2_demo.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:57.227420+08:00",
+      "passed": true
+    },
+    {
+      "name": "day3_regression",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/run_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\data\\processed\\20261207T122854613770+0800-day4\\day3-regression"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:57.227742+08:00",
+      "stdout_path": "day3_regression.stdout.txt",
+      "stderr_path": "day3_regression.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:57.488847+08:00",
+      "passed": true
+    },
+    {
+      "name": "preparation",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/run_day4.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\reports\\runs\\20261207T122854613770+0800-day4\\dataset"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:57.491808+08:00",
+      "stdout_path": "preparation.stdout.txt",
+      "stderr_path": "preparation.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:59.103272+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:59.106041+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:59.165602+08:00",
+      "passed": true
+    }
+  ],
+  "outputs": {
+    "dataset": {
+      "path": "reports/runs/20261207T122854613770+0800-day4/dataset",
+      "artifacts_sha256": {
+        "collator_probe.json": "e72a2bfc9f1aed00b2f74db7dacb4b6cf050e323617acbdaf28b73c02f19327c",
+        "conversations.test.jsonl": "2ed72a75ce79b6d78743777c0c72670d9c448278902fc79f4d387aace58965ee",
+        "conversations.train.jsonl": "18d8c84010d87394914a820496532cd13dbf3c2f5498259e194ed9330580344e",
+        "conversations.validation.jsonl": "6ce857ccdddd472a5f386f1757eb715018bac0f153223cbc2bbb18a35c1903a6",
+        "encoding.decisions.jsonl": "cb99f953ae1d7c9d45be0120c882f38b9ffef70f159e90058ccaca82a8175bfe",
+        "loss_diagnostic.json": "3d36dbfdef910abfc8c3479d8df2878feb72aec48cb4f1b2d1f2e3810520170a",
+        "preference.decisions.jsonl": "2efe0b0225599455741a1b1736f7b5d29b545b4bf768e85684648cb793ddfe8d",
+        "review_samples.json": "14d58e5466559ee93d7bf53390f2d0647da90d8ef59e727ff3926647fda8b9bd",
+        "summary.json": "cd8ee19c98d5956c8377960b34fbf0b52c3ebe20524df7e68c4ffee7ddf382be",
+        "tokenizer_controls.json": "6d20d10b6bd761c0a2a72a6fbe1ddb04896de86c13c70a92f1b5c5e18ff6875f",
+        "train.examples.jsonl": "4b6fa533d4fd36be3a21dfc3fa73898408e7a5d3e9c530bb4eb6e79f3a2c143b"
+      }
+    }
+  },
+  "day3_regression": {
+    "exact_artifacts_compared": 13,
+    "byte_mismatches": [],
+    "behavior_summary_identical": true,
+    "source_provenance_matches_current_code": true,
+    "allowed_summary_difference": "source_sha256 records newly added source files; all other summary fields must match",
+    "passed": true,
+    "path": "data/processed/20261207T122854613770+0800-day4/day3-regression",
+    "artifacts_sha256": {
+      "accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+      "accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+      "accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+      "control_manifest.jsonl": "05d17702e6923fc4a0b3134341abc79625a3b854a1d079ec112272baf356e14a",
+      "decisions.jsonl": "96affbb44dfe9197b4df1ae30c0389c3bfccbdbe5d4b48e1faeac7e84f736699",
+      "no_retry.evaluation.jsonl": "b4f4e072d3b51ff1c51d8340f0a10853ca74ed8f7f582d3f9ecdcc6d060fdcca",
+      "no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+      "raw_candidates.jsonl": "0f659b822908ae63c56145bde97c5d61e2e61c88466a96b27257db91f0ac8588",
+      "reference.evaluation.jsonl": "9d3a4bb068d3486ad793440cb28e43536f5d20f8a46ec5fc8497fe7402e15c6c",
+      "reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+      "split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+      "summary.json": "232a8ed66b64125fb2d21a258e5af7794887681f5aa18a2b456bc3ae90f1aa60",
+      "tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+      "tasks.public.jsonl": "1e228b86357c0d24c9e84565e1100bd0c2cbde6e2a00a83fcf11f5221bf20f7c"
+    }
+  },
+  "input_sha256": {
+    "reports/runs/20261206T123429164852+0800-day3/dataset/tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+    "reports/runs/20261206T123429164852+0800-day3/run.json": "c6f69fbc97afce8b753cbaec58a6325ae64a2b8c5ef9ef966260774e5cfbcc80"
+  },
+  "tokenizer": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size_bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 4917,
+        "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94"
+      },
+      {
+        "path": "config.json",
+        "size_bytes": 660,
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10"
+      },
+      {
+        "path": "generation_config.json",
+        "size_bytes": 242,
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+      },
+      {
+        "path": "merges.txt",
+        "size_bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      },
+      {
+        "path": "tokenizer.json",
+        "size_bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size_bytes": 7305,
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+      },
+      {
+        "path": "vocab.json",
+        "size_bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    ],
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "class": "Qwen2TokenizerFast",
+    "eos_token_id": 151645,
+    "pad_token_id": 151643,
+    "versions": {
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "jinja2": "3.1.6"
+    }
+  },
+  "exit_code": 0,
+  "source_unchanged_during_run": true,
+  "finished_at": "2026-12-07T12:28:59.211655+08:00"
+}

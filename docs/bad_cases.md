@@ -2,6 +2,14 @@
 
 当前尚无业务模型运行记录。此文件不是“没有失败”的实验结论。
 
+## Day 4 负对照与数据限制
+
+[正式实验](experiments/20261207T122854613770+0800-day4.md)的代码 A 为 `61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7`。使用固定真实 tokenizer，独立构造三个明确标记的负对照：用户内容注入 `<|im_start|>`、注入 special=false 的 `<|fim_prefix|>`、把最大长度设为 32。前两项均产生 `RESERVED_MARKER_IN_MESSAGE`，第三项为 `MAX_LENGTH_EXCEEDED`；全部没有训练样本输出。记录保留在同一正式 dataset 的 `tokenizer_controls.json`；不能将这些人工探针称为模型失败。
+
+该发现说明仅检查 tokenizer 的 `all_special_tokens` 不足，须覆盖完整 added vocabulary。长度处理选择整回合拒绝，避免截断工具 JSON 后仍给予不完整目标监督；并不意味着当前小样本已经覆盖所有自然语言注入或超长场景。
+
+另一个实际限制是偏好训练对为零：36 个任务中 32 平局、4 个差异全在 test/fault_recovery，不能移入训练。本次保留全部决策与隔离状态，没有新造 rejected 轨迹凑数。旧 no_retry 失败和此前实验没有被改写。
+
 新增案例时记录：case_id、来源 run_id、代码 SHA、输入/数据版本、预期行为、实际输出、复现命令、已确认原因或待验证假设、修复与复验结果。保留原始失败证据，不用重跑成功覆盖第一次失败。
 
 ## Day 2 开发期发现：初始化数据的类型与可序列化边界

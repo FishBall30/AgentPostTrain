@@ -1,0 +1,1 @@
+HEAD is now at 61e58b3 feat(day4): prepare verified assistant-turn SFT inputs with pinned Qwen tokenizer

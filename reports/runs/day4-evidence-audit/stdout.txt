@@ -1,0 +1,11 @@
+{"name": "execution", "passed": true}
+{"name": "source", "passed": true}
+{"name": "inputs", "passed": true}
+{"name": "artifacts", "passed": true}
+{"name": "assets_and_environment", "passed": true}
+{"name": "messages", "passed": true}
+{"name": "encodings", "passed": true}
+{"name": "diagnostics", "passed": true}
+{"name": "preferences", "passed": true}
+{"name": "legacy", "passed": true}
+{"status": "completed", "checks_passed": 10, "checks_total": 10, "exit_code": 0}

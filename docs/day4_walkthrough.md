@@ -2,7 +2,19 @@
 
 实际开发日期：2026-12-07。本轮承接用户此前“先离线可复现，模型实验配置后再运行”的选择，完成消息构造、真实 tokenizer 编码、loss mask、batch 整理与偏好可用性审计。**没有下载模型权重，没有模型 forward、SFT、LoRA、DPO 或模型效果对比。** 原十天计划中 Day 4 的训练与消融仍是未来工作，不能把仓库阶段编号当作这些实验已经完成。
 
-完整测试数量、实际训练样本数、正式运行记录和全新克隆复现结果：**待运行后填入**。下面区分已经落盘的实现、固定输入事实与尚待运行的验收。历史数据来源见 [Day 3 正式实验](experiments/20261206T123429164852+0800-day3.md)。
+[正式运行](../reports/runs/20261207T122854613770+0800-day4/run.json)已经完成：代码 A `61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7`，146 项测试通过，68 个 train assistant 回合样本，11 个产物与开发运行逐字节一致；[全新克隆复验](../reports/runs/day4-clean-clone/run.json)包括新环境和新下载 tokenizer。**人工训练样本审核仍为 pending。** 历史数据来源见 [Day 3 正式实验](experiments/20261206T123429164852+0800-day3.md)。
+
+| 本轮实际结果 | 数值与解释 |
+| --- | --- |
+| 对话 | train / validation / test 各 12；只编码 12 个 train 对话 |
+| assistant 回合样本 | 68：52 个 tool_call、4 个 clarify、12 个 final；不是 68 个独立任务 |
+| 监督 token | 3,927，包含当前 assistant 内容与结束标记 |
+| 输入 token | 111,227，包含每回合样本重复携带的历史；不是去重后的语料量 |
+| 单例长度 | 1,100–2,475 token；本批编码拒绝 0，不代表拒绝门禁可以省略 |
+| 偏好 | train 可用 0；test 四个差异仅保留审计 |
+| 历史回归 | Day 2 演示通过；Day 3 的 13 个非汇总产物逐字节一致，summary 行为一致 |
+
+统计来源为[正式 summary](../reports/runs/20261207T122854613770+0800-day4/dataset/summary.json)及其同目录 `train.examples.jsonl`；这些是数据准备结果，不是训练 loss 或模型效果。
 
 ## 1. 先理解今天的数据路径
 
@@ -100,7 +112,7 @@ L = - sum(log softmax(logits[t-1])[y[t]], t=1..T-1 且 y[t] != -100)
 
 ## 8. 按顺序亲手运行
 
-下面是可执行接口说明，不代表这些命令已在正式代码提交上运行。首先进入本机仓库；其他机器替换目录，使用 Windows x64 Python 3.14。安装器会创建或检查仓库 `.venv`，无需手动激活：
+下面命令供手动复现；本次正式执行的完整参数、时间和退出码保存在[克隆记录](../reports/runs/day4-clean-clone/run.json)与[正式记录](../reports/runs/20261207T122854613770+0800-day4/run.json)。首先进入本机仓库；其他机器替换目录，使用 Windows x64 Python 3.14。安装器会创建或检查仓库 `.venv`，无需手动激活：
 
 ```powershell
 Set-Location D:\learning\interview_prep\projects\AgentPostTrain
@@ -144,7 +156,7 @@ python scripts/setup_day4.py
 
 本轮正式复验流程是：开发成功 → 提交并推送代码 A → [verify_day4_clone.py](../scripts/verify_day4_clone.py) 从远端新克隆 A、新虚拟环境、新下载官方 tokenizer → 在干净克隆内执行 `record_day4.py` → 比较开发与正式准备产物哈希 → 将真实记录提交为 B。克隆器必填 `--code-commit`（40 位 A）、`--reference-run`（实际开发 run.json）、`--output`（新日志目录）、`--ca-bundle`；这些值必须来自本次真实运行，不能照抄未来占位结果。
 
-正式代码 SHA、全套测试数、输出样本计数、产物比较与日志链接：**待正式运行填入**。实际完成后以[实验索引](experiments/README.md)为准；当前不能声称 fresh clone 已通过。
+本次[开发运行](../reports/runs/20261207T122709676080+0800-day4/run.json)明确记录 dirty 与源码快照，作为产物比较基准。[正式运行](../reports/runs/20261207T122854613770+0800-day4/run.json)于 2026-12-07 12:28:54.650735–12:28:59.211655（UTC+08:00）在新克隆中执行，绑定代码 A `61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7`；开始时工作区干净，运行期间源码未变，146 项测试及所有阶段退出码为 0。[克隆核验](../reports/runs/day4-clean-clone/run.json)确认新环境、新 tokenizer 资产与 11 个准备产物逐字节一致，正式日志复制回主仓库后也一致。人工审阅仍是 pending；更多说明见[实验索引](experiments/README.md)。
 
 ## 10. 面试时怎样讲清楚
 

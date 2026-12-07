@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-07T12:29:40.046990+08:00",
+  "script_sha256": "dcc6355c62bb3b5260b28459a273a803ea9c51c36d90f0892de74e8d4b0d459f",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day4-evidence-audit\\audit.py",
+    "--reference-run",
+    "reports\\runs\\20261207T122854613770+0800-day4\\run.json",
+    "--clone-run",
+    "reports\\runs\\day4-clean-clone\\run.json"
+  ],
+  "scope": "independent evidence/tokenizer preprocessing audit; no project evaluator/encoder imports, model forward pass, training or semantic judge",
+  "status": "completed",
+  "checks": [
+    {
+      "name": "execution",
+      "started_at": "2026-12-07T12:29:40.049021+08:00",
+      "details": {
+        "tests_run": 146,
+        "formal_steps_exit_zero": 5,
+        "clone_steps_exit_zero": 6,
+        "formal_source_clean_and_unchanged": true,
+        "model_inference_or_training_claimed": false
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:40.049539+08:00",
+      "elapsed_seconds": 0.0005261000478640199
+    },
+    {
+      "name": "source",
+      "started_at": "2026-12-07T12:29:40.049634+08:00",
+      "details": {
+        "git_commit": "61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7",
+        "source_files_compared_to_git_blob_and_clone_bytes": 64,
+        "byte_mismatches": 0,
+        "eol_only_mismatches": 0,
+        "current_main_checkout_docs_used_as_source_oracle": false
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:41.791174+08:00",
+      "elapsed_seconds": 1.7415536999469623
+    },
+    {
+      "name": "inputs",
+      "started_at": "2026-12-07T12:29:41.791248+08:00",
+      "details": {
+        "pinned_input_files": 8,
+        "producer_source_commit": "ec3250333565395d7c4a410ab786e709bcc01b1e",
+        "evidence_commit_byte_matches": 8,
+        "tasks": 36,
+        "data_origin": "original_synthetic_scripted"
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:41.958851+08:00",
+      "elapsed_seconds": 0.16761260002385825
+    },
+    {
+      "name": "artifacts",
+      "started_at": "2026-12-07T12:29:41.958911+08:00",
+      "details": {
+        "dataset_files": 11,
+        "formal_report_copy_files": 23,
+        "development_snapshot_files_verified": 64,
+        "clone_and_development_all_bytes_identical": true
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:41.978474+08:00",
+      "elapsed_seconds": 0.019571500015445054
+    },
+    {
+      "name": "assets_and_environment",
+      "started_at": "2026-12-07T12:29:41.978524+08:00",
+      "details": {
+        "tokenizer_files_verified": 8,
+        "new_downloads_verified": 8,
+        "locked_dependencies_verified": 20,
+        "fresh_venv_initial_packages": 1,
+        "torch_installed": false,
+        "model_weights_loaded": false,
+        "official_tokenizer_class": "Qwen2TokenizerFast"
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:43.172057+08:00",
+      "elapsed_seconds": 1.1935436000349
+    },
+    {
+      "name": "messages",
+      "started_at": "2026-12-07T12:29:43.172125+08:00",
+      "details": {
+        "conversations_checked": 36,
+        "split_counts": {
+          "train": 12,
+          "validation": 12,
+          "test": 12
+        },
+        "message_payload_oracle": "pinned original events plus Day 3 actual execution observations",
+        "private_data_in_prompt": false,
+        "model_or_semantic_judge_used": false
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:43.183101+08:00",
+      "elapsed_seconds": 0.010986500070430338
+    },
+    {
+      "name": "encodings",
+      "started_at": "2026-12-07T12:29:43.183148+08:00",
+      "details": {
+        "train_turns_reconstructed": 68,
+        "heldout_conversations_excluded": 24,
+        "input_tokens": 111227,
+        "supervised_target_tokens": 3927,
+        "overlapping_unicode_offsets_observed": 204,
+        "official_render_ids_masks_and_decoded_targets_match": true,
+        "model_forward_passes": 0
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:43.459717+08:00",
+      "elapsed_seconds": 0.27658369997516274
+    },
+    {
+      "name": "diagnostics",
+      "started_at": "2026-12-07T12:29:43.459795+08:00",
+      "details": {
+        "independent_padded_rows": 2,
+        "padding_tokens_checked": 1385,
+        "analytic_loss": 0.6931471805599453,
+        "analytic_loss_is_model_loss": false,
+        "real_tokenizer_controls_checked": 3,
+        "human_review_status": "pending"
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:43.463991+08:00",
+      "elapsed_seconds": 0.0042016999796032906
+    },
+    {
+      "name": "preferences",
+      "started_at": "2026-12-07T12:29:43.464027+08:00",
+      "details": {
+        "same_task_context_and_fixture_pairs_checked": 36,
+        "ties": 32,
+        "eligible_train_pairs": 0,
+        "heldout_test_differences_excluded_from_training": 4,
+        "new_preferences_or_model_samples_created": false
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:43.470113+08:00",
+      "elapsed_seconds": 0.006092000054195523
+    },
+    {
+      "name": "legacy",
+      "started_at": "2026-12-07T12:29:43.470146+08:00",
+      "details": {
+        "exact_day3_files": 13,
+        "summary_other_fields_identical": true,
+        "only_allowed_summary_difference": "source_sha256",
+        "new_source_entries_verified_against_A": 23
+      },
+      "passed": true,
+      "finished_at": "2026-12-07T12:29:43.474826+08:00",
+      "elapsed_seconds": 0.004686100059188902
+    }
+  ],
+  "input_record_sha256": {
+    "formal": "dc9ccfd7478a82cc70a15355acc0ca7ed61dd0bb4d5412c17f9efa13f33da803",
+    "clone_wrapper": "da571752198c0e07b51cabc88bc1c58764436d78d399dd75921508dd95f081ff"
+  },
+  "audited_code_commit": "61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7",
+  "audit_source_and_input_records_unchanged": true,
+  "finished_at": "2026-12-07T12:29:43.474991+08:00",
+  "elapsed_seconds": 3.427982500055805,
+  "exit_code": 0,
+  "checks_passed": 10,
+  "checks_total": 10,
+  "stdout_sha256": "17134505b3a204799076041fb7e49ed9226224216e6ef34ba879ccb5f318f488",
+  "stderr_sha256": "2d056a402d36c0559e8176f3048ad5de7f1c8cc6a83cd0416e91573be6e2ac50"
+}

@@ -11,7 +11,11 @@
 - 每个 train assistant 回合一个样本。历史、用户与工具内容 `labels=-100` 但 `attention_mask=1`；当前回答及结束标记受监督，模板末尾换行不受监督。完整官方模板分词并校验边界，不预 shift labels，不做 packing，超长整回合拒绝。
 - 偏好审计保留 train 可用对为 0、test 四个真实差异；不移动 held-out 任务填补训练数据。解析交叉熵检查不是 Qwen 模型 loss。
 
-**完整测试数、实际输出样本数、正式归档与全新克隆复现：待运行后填入。训练样本人工 review 仍为 pending。** 具体原理、可运行入口、mask 例子与面试追问见 **[Day 4 SFT 输入讲解](docs/day4_walkthrough.md)**。
+[Day 4 正式记录](reports/runs/20261207T122854613770+0800-day4/run.json)绑定代码 A `61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7`：146 项测试通过；12 个 train 对话转换为 68 个 assistant 回合样本，监督 3,927 个 token，输入共 111,227 个 token，单例长度 1,100–2,475，编码拒绝 0。输入总量包含各回合重复历史，68 例不等于 68 个独立任务。[全新 GitHub 克隆、新环境、新 tokenizer 下载](reports/runs/day4-clean-clone/run.json)完成，11 个准备产物与开发运行逐字节一致。
+
+**训练样本人工 review 仍为 pending；没有模型 forward 或训练。** 实际统计见[正式 summary](reports/runs/20261207T122854613770+0800-day4/dataset/summary.json)，原理、命令与面试追问见 **[Day 4 SFT 输入讲解](docs/day4_walkthrough.md)**。
+
+[独立审计](reports/runs/day4-evidence-audit/audit_result.json)的 10 项检查全部通过：不调用项目 encoder/msg builder 来复核自身，直接用官方 tokenizer 重算训练 token/labels，并核对来源、消息时序、padding 与偏好隔离。完整说明见[正式实验](docs/experiments/20261207T122854613770+0800-day4.md)。
 
 ## Day 3 实际结果
 
@@ -99,7 +103,7 @@ python scripts/run_day3.py --output reports/runs/day3-manual --seed 20261206 --v
 
 Day 4 开发归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --allow-dirty`，记录源码快照和真实退出码。正式归档使用同命令但不加 `--allow-dirty`，要求干净源码；覆盖全套测试、Day 2 演示、Day 3 行为回归、输入准备和骨架检查。Day 3 summary 仅允许源码哈希字段更新，其余行为保持一致。
 
-本轮正式流程为代码 A 推送后，使用 [verify_day4_clone.py](scripts/verify_day4_clone.py) 新克隆 A、新环境、新下载 tokenizer，在干净克隆内归档，并与开发产物逐文件比较。必填参数为 `--code-commit`、`--reference-run`、`--output`、`--ca-bundle`；正式结果当前待填，不能预先认领复现成功。详情见 [Day 4 教程](docs/day4_walkthrough.md)。
+本轮正式流程已完成：代码 A 推送后，[verify_day4_clone.py](scripts/verify_day4_clone.py) 新克隆 A、新建环境、新下载 tokenizer，在干净克隆内归档，并与开发产物逐文件比较。必填参数为 `--code-commit`、`--reference-run`、`--output`、`--ca-bundle`；[实际运行记录](reports/runs/day4-clean-clone/run.json)为 completed/exit 0，11 个产物全部一致，正式运行前后源码未变。详情见 [Day 4 教程](docs/day4_walkthrough.md)。
 
 以下保留 Day 2/3 历史入口：
 
@@ -151,12 +155,12 @@ Day 3 归档器运行测试、Day 2 演示回归、离线管线、独立重建�
 | 任务契约、分组隔离、回放清洗及脚本对照 | Day 3 已实现；实际验证与计数见实验索引 |
 | 多轮补参和故障恢复 | 固定回复与脚本策略；没有模型驱动的用户模拟器或 Planner |
 | API 合成、BGE 语义去重、LLM Judge | 明确延期，等待模型与运行配置 |
-| 真实 Qwen tokenizer 与 SFT 输入编码 | Day 4 已实现；完整运行验收待填，人工 review pending |
+| 真实 Qwen tokenizer 与 SFT 输入编码 | Day 4 正式 146 项测试与新克隆复现通过；人工 review pending |
 | Qwen 模型基线 / SFT / DPO 对比 | 未运行；无权重、无 forward、无训练效果声明 |
 | 15–20% 通用语料混合 | 未实现；来源、许可、去重与隔离待确定 |
 | GRPO、工具检索、vLLM 服务 | 后续扩展 |
 
-下一步完成 Day 4 正式复现与人工样本审阅，再配置真实模型基线。当前 tokenizer/profile 身份与模板已经固定；实际训练权重、资源预算、精度、训练库和通用语料仍须确认。接入后保存真实模型输出与失败率，不能将脚本结果沿用成模型成绩，也不能把四个 test 偏好差异用于训练。
+下一步完成人工样本审阅，再配置真实模型基线。当前 tokenizer/profile 身份与模板已经固定，Day 4 正式复现已完成；实际训练权重、资源预算、精度、训练库和通用语料仍须确认。接入后保存真实模型输出与失败率，不能将脚本结果沿用成模型成绩，也不能把四个 test 偏好差异用于训练。
 
 ## 来源与协作
 

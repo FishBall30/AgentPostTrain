@@ -1,0 +1,3 @@
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: D:\learning\interview_prep\projects\AgentPostTrain\artifacts\day4-clone-20261207T122818521253\.venv\Scripts\python.exe -m pip install --upgrade pip

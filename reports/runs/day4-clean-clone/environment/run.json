@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-07T04:28:23.157679+00:00",
+  "bootstrap_python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "script_sha256": "faf9041dfdcd7c781d2ca21c4b4fa59d5a2402e46881371dab5a8bddac898733",
+  "steps": [
+    {
+      "name": "environment_before",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import sys,json,importlib.metadata as m;print(json.dumps({'python':sys.version,'version_info':list(sys.version_info[:3]),'prefix':sys.prefix,'packages':dict(sorted((d.metadata['Name'],d.version) for d in m.distributions()))}))"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T04:28:23.158288+00:00",
+      "stdout": "environment_before.stdout.txt",
+      "stderr": "environment_before.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T04:28:23.223940+00:00"
+    },
+    {
+      "name": "install",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--only-binary=:all:",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--cert",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--require-hashes",
+        "-r",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\requirements\\day4.lock.txt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T04:28:23.225005+00:00",
+      "stdout": "install.stdout.txt",
+      "stderr": "install.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T04:28:41.782132+00:00"
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T04:28:41.782515+00:00",
+      "stdout": "pip_check.stdout.txt",
+      "stderr": "pip_check.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T04:28:42.212841+00:00"
+    },
+    {
+      "name": "environment_after",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import sys,json,importlib.metadata as m;print(json.dumps({'python':sys.version,'version_info':list(sys.version_info[:3]),'prefix':sys.prefix,'packages':dict(sorted((d.metadata['Name'],d.version) for d in m.distributions()))}))"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T04:28:42.213189+00:00",
+      "stdout": "environment_after.stdout.txt",
+      "stderr": "environment_after.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T04:28:42.317431+00:00"
+    },
+    {
+      "name": "import_smoke",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import json,transformers,tokenizers,jinja2;from transformers import AutoTokenizer;print(json.dumps({'transformers':transformers.__version__,'tokenizers':tokenizers.__version__,'jinja2':jinja2.__version__,'auto_tokenizer_import':True}))"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T04:28:42.317849+00:00",
+      "stdout": "import_smoke.stdout.txt",
+      "stderr": "import_smoke.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T04:28:43.414818+00:00"
+    }
+  ],
+  "tls_verification": true,
+  "ca_bundle_sha256": "3e68a959493625de324485c7e0314e68688af96b6efdfd80fb7f99e804493459",
+  "scope": "Tokenizer dependencies only; no torch or model weights.",
+  "venv_created": false,
+  "environment_before": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      6
+    ],
+    "prefix": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv",
+    "packages": {
+      "pip": "26.1.2"
+    }
+  },
+  "lock_sha256": "f96cb2064b1b767da8f7eefec4f726a0aa4f4d0cbb2513742fbc6500b0c5de04",
+  "environment_after": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      6
+    ],
+    "prefix": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.3.3",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.36.0",
+      "idna": "3.21",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.1.2",
+      "regex": "2026.12.6",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.6",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-07T04:28:43.415539+00:00"
+}

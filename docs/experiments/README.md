@@ -2,6 +2,11 @@
 
 当前没有模型训练或业务效果实验。
 
+## Day 4 实际 tokenizer 与训练输入准备
+
+- [正式实验与复现](20261207T122854613770+0800-day4.md)：代码 A `61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7`；直接在全新 GitHub 克隆、新环境和重新获取的真实 tokenizer 上执行。146 项测试通过，68 个 train assistant 回合、3,927 个目标 token；11 个产物与开发运行逐字节一致。train 偏好对为 0，4 个 test 差异保留隔离；没有模型训练。
+- [开发记录](../../reports/runs/20261207T122709676080+0800-day4/run.json)：dirty 源码快照与完整原始输出，明确作为开发对照。
+
 每次正式实验从 [实验模板](../templates/experiment.md) 和 [机器可读模板](../templates/run.json) 开始，分别保存到本目录与 `reports/runs/<run_id>/`。原始输出、分母、失败记录都应保留。
 
 流程：先提交代码/配置获得 A → 确认工作区状态并运行 → 将引用 A 的记录提交为 B → push → 核对远端与结果链接。

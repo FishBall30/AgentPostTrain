@@ -1,0 +1,88 @@
+{
+  "run_id": "20261207T122854613770+0800-day4",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:54.846254+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:57.136173+08:00",
+      "passed": true,
+      "tests_run": 146
+    },
+    {
+      "name": "day2_demo",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/demo_sandbox.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:57.136892+08:00",
+      "stdout_path": "day2_demo.stdout.txt",
+      "stderr_path": "day2_demo.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:57.227420+08:00",
+      "passed": true
+    },
+    {
+      "name": "day3_regression",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/run_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\data\\processed\\20261207T122854613770+0800-day4\\day3-regression"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:57.227742+08:00",
+      "stdout_path": "day3_regression.stdout.txt",
+      "stderr_path": "day3_regression.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:57.488847+08:00",
+      "passed": true
+    },
+    {
+      "name": "preparation",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/run_day4.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\reports\\runs\\20261207T122854613770+0800-day4\\dataset"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:57.491808+08:00",
+      "stdout_path": "preparation.stdout.txt",
+      "stderr_path": "preparation.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:59.103272+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:59.106041+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:59.165602+08:00",
+      "passed": true
+    }
+  ]
+}

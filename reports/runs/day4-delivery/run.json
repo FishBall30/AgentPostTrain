@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-12-07T12:31:58.437538+08:00",
+  "code_commit": "61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7",
+  "scope": "documentation/source-equality and publication check after formal run; not another model experiment",
+  "scaffold_exit_code": 0,
+  "changed_tracked_paths": [
+    "README.md",
+    "docs/bad_cases.md",
+    "docs/day4_walkthrough.md",
+    "docs/experiments/README.md"
+  ],
+  "only_documentation_changed_since_A": true,
+  "runtime_inputs_equal_A": true,
+  "new_files_confined_to_docs_and_reports": true,
+  "status": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-07T12:31:58.609878+08:00"
+}

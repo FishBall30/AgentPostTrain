@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-07T12:28:18.521290+08:00",
+  "status": "completed",
+  "code_commit": "61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7",
+  "reference_run": "20261207T122709676080+0800-day4",
+  "reference_role": "development artifact comparison only",
+  "clone_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+  "orchestrator_sha256": "de822b2deb0d37a0b411253a1a5be6afe39e658357ed543e9be85222a86f6c49",
+  "steps": [
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "https://github.com/FishBall30/AgentPostTrain.git",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "started_at": "2026-12-07T12:28:18.550687+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:20.349053+08:00"
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:20.349444+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:20.515131+08:00"
+    },
+    {
+      "name": "venv",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:20.546609+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:23.049776+08:00"
+    },
+    {
+      "name": "environment",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/setup_day4.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day4-clean-clone\\environment",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:23.050183+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:43.459721+08:00"
+    },
+    {
+      "name": "tokenizer",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/fetch_tokenizer.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day4-clean-clone\\tokenizer",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:43.460026+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:54.374292+08:00"
+    },
+    {
+      "name": "formal_run",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253\\.venv\\Scripts\\python.exe",
+        "scripts/record_day4.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\day4-clone-20261207T122818521253",
+      "started_at": "2026-12-07T12:28:54.469564+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:28:59.255361+08:00"
+    }
+  ],
+  "fresh_environment": true,
+  "fresh_tokenizer_assets": true,
+  "clean_before_formal_run": true,
+  "formal_run": "20261207T122854613770+0800-day4",
+  "formal_copy_identical": true,
+  "tests_run": 146,
+  "comparison": {
+    "artifacts_compared": 11,
+    "mismatches": [],
+    "all_bytes_identical": true,
+    "artifacts_sha256": {
+      "collator_probe.json": "e72a2bfc9f1aed00b2f74db7dacb4b6cf050e323617acbdaf28b73c02f19327c",
+      "conversations.test.jsonl": "2ed72a75ce79b6d78743777c0c72670d9c448278902fc79f4d387aace58965ee",
+      "conversations.train.jsonl": "18d8c84010d87394914a820496532cd13dbf3c2f5498259e194ed9330580344e",
+      "conversations.validation.jsonl": "6ce857ccdddd472a5f386f1757eb715018bac0f153223cbc2bbb18a35c1903a6",
+      "encoding.decisions.jsonl": "cb99f953ae1d7c9d45be0120c882f38b9ffef70f159e90058ccaca82a8175bfe",
+      "loss_diagnostic.json": "3d36dbfdef910abfc8c3479d8df2878feb72aec48cb4f1b2d1f2e3810520170a",
+      "preference.decisions.jsonl": "2efe0b0225599455741a1b1736f7b5d29b545b4bf768e85684648cb793ddfe8d",
+      "review_samples.json": "14d58e5466559ee93d7bf53390f2d0647da90d8ef59e727ff3926647fda8b9bd",
+      "summary.json": "cd8ee19c98d5956c8377960b34fbf0b52c3ebe20524df7e68c4ffee7ddf382be",
+      "tokenizer_controls.json": "6d20d10b6bd761c0a2a72a6fbe1ddb04896de86c13c70a92f1b5c5e18ff6875f",
+      "train.examples.jsonl": "4b6fa533d4fd36be3a21dfc3fa73898408e7a5d3e9c530bb4eb6e79f3a2c143b"
+    }
+  },
+  "legacy_copy_identical": true,
+  "source_unchanged_after_formal_run": true,
+  "after_run_note": "new untracked formal reports are expected; only source is unchanged",
+  "exit_code": 0,
+  "finished_at": "2026-12-07T12:28:59.335489+08:00"
+}
