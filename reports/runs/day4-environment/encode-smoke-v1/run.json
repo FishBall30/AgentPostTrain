@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-07T04:18:35.147423+00:00",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day4-environment\\encode-smoke-v1\\smoke.py",
+    "--worker"
+  ],
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "script_sha256": "4f95301721cf8e1a588258130e492be6a7fb4806820e933e150bf5d9703a132f",
+  "execution_snapshot_sha256": {
+    "tokenizer_assets.executed.py": "fd2288e43409689652deb4d9b8eb9d5d3a9f20b7f77cfa40cb3a91dc16b03d95",
+    "qwen_tokenizer.executed.json": "1a7361e6dddd4a3d994b9a7f5861fe14e41ca96b26f2f8371d3af5fd099e3efe"
+  },
+  "stdout": "stdout.txt",
+  "stderr": "stderr.txt",
+  "exit_code": 0,
+  "finished_at": "2026-12-07T04:18:36.233848+00:00"
+}

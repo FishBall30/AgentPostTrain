@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "protocol": "day4-sft-preparation-v1",
+  "training_split": "train",
+  "max_length": 4096,
+  "pad_to_multiple_of": 8,
+  "oversize_policy": "reject_whole_assistant_turn",
+  "packing": false,
+  "model_training": false
+}

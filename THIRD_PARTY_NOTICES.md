@@ -1,5 +1,11 @@
 # 第三方来源与许可
 
+## Day 4 tokenizer/profile
+
+实际使用 [Qwen/Qwen2.5-1.5B-Instruct 固定版本](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306) 的分词、聊天模板、配置与许可文件；该固定版本声明 Apache-2.0，原 LICENSE 随本地资产保存。没有下载模型权重或调用模型推理/训练。文件来源、官方 Git blob 与实际 SHA-256 见 [清单](data/manifests/qwen_tokenizer.json)。
+
+模板执行和分词使用 Transformers 4.57.6、tokenizers 0.22.2、Jinja2 3.1.6；完整依赖和 wheel 哈希见 [环境锁](requirements/day4.lock.txt)。本仓自行实现消息转换、监督位置、批次 padding、偏好资格核验与证据归档，不声称自行实现 Qwen tokenizer 或基础模型。原始固定版模板保留，不复制改写模板后冒称官方模板。
+
 本仓库的 MIT 许可适用于本仓库有权许可的原创代码与文档，不改变第三方代码、数据、模型或输出的许可。
 
 Day 1 尚未复制第三方实现、下载模型权重或纳入原始数据集。README 中提到的模型与框架是候选方案，不代表已经集成。

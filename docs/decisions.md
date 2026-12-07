@@ -1,5 +1,13 @@
 # 设计决策
 
+## 2026-12-07：Day 4 延续离线选择，先完成可验证的 SFT 输入
+
+- 原总计划 Day 4 的 LoRA/SFT/DPO 依赖模型生成与基线。用户已选择模型实验延期，当前按真实进度完成 accepted events → 公开消息 → 固定真实 tokenizer → assistant-turn labels/padding；不把编码成功说成模型已微调。
+- 选 Qwen2.5-1.5B-Instruct 的 Apache-2.0 tokenizer/profile 作为实际格式验证对象，仅获取 8 个分词/配置/许可文件，不获取权重、不进行模型 forward。后续模型规模与训练资源另行确定。
+- 每 assistant 回合独立成例，使用完整官方模板渲染一次分词，以 offsets 定位当前输出和 EOS；prompt 与末尾模板换行 loss mask。整回合拒绝超长、不 packing，避免半截工具协议与跨样本注意力。
+- 保留 train/validation/test 的原始 family/group；reference/no_retry 的四个差异全部属于 test。今天仅审核偏好资格，不从 test 搬运训练对，也不虚构新失败凑数据；零训练对是有效结果。
+- 正式运行直接在已推送 A 的全新克隆、新 `.venv` 和重新下载的 tokenizer 上执行，再比较开发产物。Day 3 的新 summary 包含新增源码 hash，因此回归要求其他 13 文件字节一致、summary 除已验证 source_sha256 外完全一致。
+
 ## 2026-12-06：先建立可追溯骨架
 
 - 三个项目使用独立 Git 仓库，以便分别展示范围、提交与实验。

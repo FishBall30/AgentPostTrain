@@ -1,0 +1,144 @@
+{
+  "status": "completed",
+  "scope": "tokenizer encode/template checks only, no model weights/inference/training",
+  "tokenizer_class": "Qwen2TokenizerFast",
+  "is_fast": true,
+  "vocab_size": 151643,
+  "length_with_added_tokens": 151665,
+  "eos_token": "<|im_end|>",
+  "eos_token_id": 151645,
+  "pad_token": "<|endoftext|>",
+  "pad_token_id": 151643,
+  "all_special_tokens": [
+    "<|im_end|>",
+    "<|endoftext|>",
+    "<|im_start|>",
+    "<|object_ref_start|>",
+    "<|object_ref_end|>",
+    "<|box_start|>",
+    "<|box_end|>",
+    "<|quad_start|>",
+    "<|quad_end|>",
+    "<|vision_start|>",
+    "<|vision_end|>",
+    "<|vision_pad|>",
+    "<|image_pad|>",
+    "<|video_pad|>"
+  ],
+  "all_special_ids": [
+    151645,
+    151643,
+    151644,
+    151646,
+    151647,
+    151648,
+    151649,
+    151650,
+    151651,
+    151652,
+    151653,
+    151654,
+    151655,
+    151656
+  ],
+  "added_vocab": {
+    "<|endoftext|>": 151643,
+    "<|im_start|>": 151644,
+    "<|im_end|>": 151645,
+    "<|object_ref_start|>": 151646,
+    "<|object_ref_end|>": 151647,
+    "<|box_start|>": 151648,
+    "<|box_end|>": 151649,
+    "<|quad_start|>": 151650,
+    "<|quad_end|>": 151651,
+    "<|vision_start|>": 151652,
+    "<|vision_end|>": 151653,
+    "<|vision_pad|>": 151654,
+    "<|image_pad|>": 151655,
+    "<|video_pad|>": 151656,
+    "<tool_call>": 151657,
+    "</tool_call>": 151658,
+    "<|fim_prefix|>": 151659,
+    "<|fim_middle|>": 151660,
+    "<|fim_suffix|>": 151661,
+    "<|fim_pad|>": 151662,
+    "<|repo_name|>": 151663,
+    "<|file_sep|>": 151664
+  },
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "cases": [
+    {
+      "last_assistant_kind": "tool_call",
+      "tokens": 195,
+      "characters": 842,
+      "prefix_characters": 747,
+      "render_sha256": "8aa75058dd6a98b6d2afb1014c8c65fec2049edac1d0f456d7869236efd1492e",
+      "ids_sha256": "d8d134eea1abc083af4d857d125fe23cf821c10471c660f257ec5ab12e5cfa23",
+      "offsets_available": true,
+      "direct_vs_template_token_ids_identical": true,
+      "generation_prefix_is_exact_text_prefix": true
+    },
+    {
+      "last_assistant_kind": "text",
+      "tokens": 235,
+      "characters": 989,
+      "prefix_characters": 963,
+      "render_sha256": "41cf6d98d539a34ca5902baa9765f8dc7a1cb8b96507c8fe462203780417f624",
+      "ids_sha256": "0003d93dfcb831b4b3d24bcc11a107c806950c8b47d68fc0e4859e1b64110e42",
+      "offsets_available": true,
+      "direct_vs_template_token_ids_identical": true,
+      "generation_prefix_is_exact_text_prefix": true
+    }
+  ],
+  "roundtrip_passed": true,
+  "verified_assets": [
+    {
+      "path": "LICENSE",
+      "size_bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4917,
+      "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 660,
+      "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10"
+    },
+    {
+      "path": "generation_config.json",
+      "size_bytes": 242,
+      "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+    },
+    {
+      "path": "merges.txt",
+      "size_bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 7305,
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+    },
+    {
+      "path": "vocab.json",
+      "size_bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    }
+  ]
+}

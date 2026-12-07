@@ -2,7 +2,16 @@
 
 面向受控模拟业务的工具调用数据、执行验证与后训练学习项目。
 
-**当前阶段：Day 3 离线任务、轨迹回放、清洗与脚本策略对照。实际开发日期：2026-12-06。** 在 Day 2 六工具内存沙箱上增加原创任务集、公开/私有信息隔离、真实工具回放和预先声明的负对照。按当前选择，API、BGE、LLM Judge、Qwen 基线及 SFT/DPO/GRPO 模型实验均留待配置；本阶段不调用模型。实现状态与实际验证结果分开，运行结果见[实验索引](docs/experiments/README.md)。
+**当前阶段：Day 4 离线 SFT 输入准备。实际开发日期：2026-12-07。** 在已验证的六工具沙箱与 Day 3 轨迹上，实现消息构造、真实 Qwen tokenizer 编码、逐 assistant 回合 loss mask、右侧 padding 和偏好可用性审计。本轮继续此前“模型实验配置后再运行”的选择；未下载模型权重，未执行模型 forward、LoRA/SFT/DPO 或模型基线。原十天计划中的训练与消融尚未完成。运行证据以[实验索引](docs/experiments/README.md)为准。
+
+## Day 4 当前范围
+
+- 只接收通过真实回放且关联正确的轨迹，消息不包含私有 goal、fault 或尚未发生的用户补参；工具定义与沙箱同源。
+- 固定官方 `Qwen/Qwen2.5-1.5B-Instruct` tokenizer/profile revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`，八文件约 11.5 MB；[清单与哈希](data/manifests/qwen_tokenizer.json)可查。Windows x64 Python 3.14 的 [20 项固定依赖](requirements/day4.lock.txt)不包含 torch。
+- 每个 train assistant 回合一个样本。历史、用户与工具内容 `labels=-100` 但 `attention_mask=1`；当前回答及结束标记受监督，模板末尾换行不受监督。完整官方模板分词并校验边界，不预 shift labels，不做 packing，超长整回合拒绝。
+- 偏好审计保留 train 可用对为 0、test 四个真实差异；不移动 held-out 任务填补训练数据。解析交叉熵检查不是 Qwen 模型 loss。
+
+**完整测试数、实际输出样本数、正式归档与全新克隆复现：待运行后填入。训练样本人工 review 仍为 pending。** 具体原理、可运行入口、mask 例子与面试追问见 **[Day 4 SFT 输入讲解](docs/day4_walkthrough.md)**。
 
 ## Day 3 实际结果
 
@@ -12,18 +21,23 @@
 
 ## 先运行，再阅读
 
-仅使用 Python 标准库和 Git，无需 GPU、API Key 或安装模型依赖。当前实测解释器为 Python 3.14.6；源码以 Python 3.11+ 语法为基线，其他解释器版本尚未逐一验证。
+Day 2/3 离线业务管线仅用 Python 标准库和 Git。Day 4 新增真实 tokenizer 依赖，需要仓库虚拟环境；仍无需 GPU、API Key 或模型权重。当前实测解释器为 Windows x64 Python 3.14.6；Day 4 锁文件针对这一平台的 Python 3.14，不能直接视为其他平台已经验证。
 
-先进入仓库根目录。本机路径如下，其他机器替换为实际克隆目录；无需另建模型环境：
+先进入仓库根目录，安装器会创建或检查 `.venv`，无需手动激活。本机路径如下，其他机器替换为实际克隆目录：
 
 ```powershell
 Set-Location D:\learning\interview_prep\projects\AgentPostTrain
-python -m unittest discover -s tests -p 'test_*.py' -v
-python scripts/demo_sandbox.py
-python scripts/show_tools.py
+python scripts/setup_day4.py
+.venv/Scripts/python.exe scripts/fetch_tokenizer.py
+.venv/Scripts/python.exe -m unittest discover -s tests -p 'test_*.py' -v
+.venv/Scripts/python.exe scripts/run_day4.py --output reports/runs/day4-manual
+.venv/Scripts/python.exe scripts/demo_sandbox.py
+.venv/Scripts/python.exe scripts/show_tools.py
 ```
 
-- 测试核对参数边界、状态变化、事务回滚、深拷贝、幂等和同实例并发。
+- 安装和下载保留 TLS 验证；默认 CA 来自 Git 安装目录，可用 `--ca-bundle` 指定有效 CA。下载器只允许固定 tokenizer/profile 文件，不下载权重。
+- 全套测试覆盖业务契约、回放与编码边界；通过数量须看实际日志。
+- `run_day4.py --output` 必填且目录必须不存在；再次运行请使用新目录。输出三个 split 的对话、仅 train 的 token-label 例子、编码/偏好决策、padding/解析 loss 探针和待人工审阅样本。
 - 演示输出四个脚本驱动的合成场景：正常六工具链、缺参后脚本补参、提交后响应丢失及同键恢复、缺货拒绝。
 - Schema 命令输出六个工具的实际参数定义，不调用模型。
 - 每条命令后可用 `$LASTEXITCODE` 查看退出码。演示与测试失败会返回非零。
@@ -36,7 +50,7 @@ python scripts/run_day3.py --output reports/runs/day3-manual --seed 20261206 --v
 
 它生成任务、脚本候选及声明过的负对照，执行回放清洗，并分别评价 `reference` 与 `no_retry` 每任务一次的尝试。默认配置为 **9 个语义场景族 × 4 个变体 = 36 个任务**，三个 split 和三种难度各 12 个任务；这些是生成配置，不是预填的运行成绩。候选数量、清洗计数、错误和指标均以实际产物为准。
 
-循序讲解见 **[Day 3 离线实现讲解](docs/day3_walkthrough.md)**；六工具手算例子和工程边界见 [Day 2 实现讲解](docs/day2_walkthrough.md)。完整入口与参数见 [scripts/README.md](scripts/README.md)。
+历史链路见 **[Day 3 离线实现讲解](docs/day3_walkthrough.md)**；六工具手算例子和工程边界见 [Day 2 实现讲解](docs/day2_walkthrough.md)。Day 4 从这些已验证的固定输入继续，详见[新教程](docs/day4_walkthrough.md)。完整入口与参数见 [scripts/README.md](scripts/README.md)。
 
 ## Day 3 的任务、清洗与评价
 
@@ -44,7 +58,7 @@ python scripts/run_day3.py --output reports/runs/day3-manual --seed 20261206 --v
 
 训练、验证、测试按整个 family/template/group 隔离，同族变体不跨集合。当前只有九个人工设计场景族，不能据此声称统计独立的泛化性能。默认 36 个任务不是原计划的 1,500–2,000 条模型合成轨迹或 200 条独立模型测试。
 
-清洗依次执行 L1 结构/工具 Schema 检查、L2 从独立初始状态实际回放并验证返回/参数来源/最终状态/结构化事实、L3 **同一任务的精确轨迹去重**。负对照包括精确重复、虚构 observation、错误 final facts、错误状态哈希、未知工具和猜造报价 ID；它们明确标为人为构造，不冒充自然发生的模型失败。通过的候选按 split 分别导出，train 的 event 轨迹还不是可直接训练的 SFT/token-label 格式。
+清洗依次执行 L1 结构/工具 Schema 检查、L2 从独立初始状态实际回放并验证返回/参数来源/最终状态/结构化事实、L3 **同一任务的精确轨迹去重**。负对照包括精确重复、虚构 observation、错误 final facts、错误状态哈希、未知工具和猜造报价 ID；它们明确标为人为构造，不冒充自然发生的模型失败。通过的候选按 split 分别导出。Day 3 的 event 文件本身不是 SFT/token-label 格式；Day 4 增加了转换与验证，实际模型训练仍未运行。
 
 | 报告指标 | 分子 / 分母与边界 |
 | --- | --- |
@@ -83,6 +97,12 @@ python scripts/run_day3.py --output reports/runs/day3-manual --seed 20261206 --v
 
 ## 可追溯的运行记录
 
+Day 4 开发归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --allow-dirty`，记录源码快照和真实退出码。正式归档使用同命令但不加 `--allow-dirty`，要求干净源码；覆盖全套测试、Day 2 演示、Day 3 行为回归、输入准备和骨架检查。Day 3 summary 仅允许源码哈希字段更新，其余行为保持一致。
+
+本轮正式流程为代码 A 推送后，使用 [verify_day4_clone.py](scripts/verify_day4_clone.py) 新克隆 A、新环境、新下载 tokenizer，在干净克隆内归档，并与开发产物逐文件比较。必填参数为 `--code-commit`、`--reference-run`、`--output`、`--ca-bundle`；正式结果当前待填，不能预先认领复现成功。详情见 [Day 4 教程](docs/day4_walkthrough.md)。
+
+以下保留 Day 2/3 历史入口：
+
 正式运行前先提交代码，使工作区干净，然后执行：
 
 ```powershell
@@ -114,6 +134,9 @@ Day 3 归档器运行测试、Day 2 演示回归、离线管线、独立重建�
 | [scripted.py](src/agentposttrain/scripted.py) | reference/no_retry 脚本策略及真实工具轨迹 |
 | [replay.py](src/agentposttrain/replay.py) | 从独立状态回放、验证来源与业务目标 |
 | [pipeline.py](src/agentposttrain/pipeline.py) | 预声明负对照、三层清洗和四项限定指标 |
+| [sft_messages.py](src/agentposttrain/sft_messages.py) | 回放后消息构造、私有信息隔离与偏好审计 |
+| [sft_encoding.py](src/agentposttrain/sft_encoding.py) | 官方模板边界、逐回合 labels、padding 与解析 CE 检查 |
+| [tokenizer_assets.py](src/agentposttrain/tokenizer_assets.py) | 固定官方资产校验、本地 tokenizer 加载 |
 | [test_sandbox.py](tests/test_sandbox.py) | 业务契约与边界测试 |
 | [test_demo.py](tests/test_demo.py) | 真实 CLI 退出码与输出保护测试 |
 | [数据说明](data/README.md) | Day 3 任务/轨迹合同及后续模型数据要求 |
@@ -128,10 +151,12 @@ Day 3 归档器运行测试、Day 2 演示回归、离线管线、独立重建�
 | 任务契约、分组隔离、回放清洗及脚本对照 | Day 3 已实现；实际验证与计数见实验索引 |
 | 多轮补参和故障恢复 | 固定回复与脚本策略；没有模型驱动的用户模拟器或 Planner |
 | API 合成、BGE 语义去重、LLM Judge | 明确延期，等待模型与运行配置 |
-| Qwen Base / SFT / DPO 对比 | 未运行；accepted events 尚非模型训练格式 |
+| 真实 Qwen tokenizer 与 SFT 输入编码 | Day 4 已实现；完整运行验收待填，人工 review pending |
+| Qwen 模型基线 / SFT / DPO 对比 | 未运行；无权重、无 forward、无训练效果声明 |
+| 15–20% 通用语料混合 | 未实现；来源、许可、去重与隔离待确定 |
 | GRPO、工具检索、vLLM 服务 | 后续扩展 |
 
-下一步亲手阅读和复现离线数据与判分链路，再配置真实模型基线。模型 ID、规模、revision、聊天模板、精度、预算与运行环境仍待选定；接入后重新验证实际原始输出、失败率和数据隔离，不将脚本结果沿用成模型成绩。
+下一步完成 Day 4 正式复现与人工样本审阅，再配置真实模型基线。当前 tokenizer/profile 身份与模板已经固定；实际训练权重、资源预算、精度、训练库和通用语料仍须确认。接入后保存真实模型输出与失败率，不能将脚本结果沿用成模型成绩，也不能把四个 test 偏好差异用于训练。
 
 ## 来源与协作
 

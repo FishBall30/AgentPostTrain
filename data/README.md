@@ -1,6 +1,6 @@
 # 数据契约与隔离
 
-**当前状态：Day 3 已实现离线原创任务生成、脚本轨迹、回放验证与精确去重。** 实际日期仍为 2026-12-06，运行结果以[实验记录](../docs/experiments/README.md)为准；不预填清洗计数或成功率。API、BGE、LLM Judge、模型基线与训练已明确延期。下文 SFT/DPO 条款仍是未来接入条件。
+**当前状态：Day 4 在 Day 3 已验证数据上实现离线 SFT 输入准备。** 使用真实固定版 Qwen tokenizer 生成训练 labels，实际模型推理、SFT/DPO、API、BGE、LLM Judge 仍延期。运行结果以[实验记录](../docs/experiments/README.md)为准；不把分词成功写成模型训练成绩。
 
 [shop_state.json](samples/shop_state.json) 和[版本清单](manifests/shop_state.v1.json)保留为 Day 2 开发夹具。Day 3 每个任务由生成器构造独立 fixture，不把这个已用于开发的固定样例当作独立泛化测试集。
 
@@ -57,9 +57,13 @@
 
 数据量不足时可以先称“小规模开发检查集”。没有独立评测条件时，不将其称为泛化性能验证。
 
-## 未来 SFT 数据契约
+## Day 4 SFT 数据契约
 
-清洗后的候选按 split 分开导出；train 的 accepted events 只是候选轨迹，不是已完成聊天模板渲染和 loss masking 的 SFT 数据，validation/test 不混入训练导出。
+冻结的 [Day 3 输入清单](manifests/day4_inputs.json)包含三份 accepted 文件、任务、两种完整策略轨迹、split 和来源运行。所有字节必须匹配清单与原运行记录；accepted events 再次真实回放后才转换为公开消息。工具 observation 来自当前回放，用户补充仅在对应事件发生后出现；private goal、未来回复和评价标签不进入 prompt。
+
+`conversations.train/validation/test.jsonl` 分别保存角色消息和追溯元数据；只有 train 生成 `train.examples.jsonl`。每个 assistant 回合独立成例，使用[固定 tokenizer 清单](manifests/qwen_tokenizer.json)的官方工具模板完整渲染、单次分词，并核对官方模板直接输出的 IDs。labels 仅含当前 assistant 正文与 EOS；prompt、历史 assistant、tool 和模板尾换行均为 -100。右侧 padding 的 attention 为 0、label 为 -100；真实上下文 attention 为 1。
+
+超长整回合拒绝，不截半工具 JSON；reserved/added-token 字面量注入会被拒绝。每个接受/拒绝写入 `encoding.decisions.jsonl`，三个明确标注的人造 tokenizer 负对照单独保存。`review_samples.json` 是待人工审核样本，并不表示已获人工确认。详见 [Day 4 教程](../docs/day4_walkthrough.md)。
 
 - 明确 system、user、assistant、tool 等角色及工具调用序列，使用所选模型实际支持的聊天模板。
 - 工具结果由模拟器真实产生，不把模型臆造的 observation 当作执行证据。
@@ -68,6 +72,8 @@
 - 记录截断、超长、多工具调用、空回复与格式失败的处置，不能丢弃不利样本后不报告。
 
 ## 未来 DPO 偏好对契约
+
+Day 4 已实现 `preference.decisions.jsonl` 资格审核：两种脚本策略必须共享任务、公开输入和 fixture，并通过可信执行记录检查。当前 train 没有成功/失败严格差异，四组差异全在 test/fault_recovery；不得搬入训练，也不补造失败。因此今天没有 DPO 训练对或 DPO 训练结果。
 
 一对 chosen/rejected 应共享同一提示、可见上下文、可用工具和初始环境。保存采样模型 revision、解码参数、采样次数、原始候选、执行结果及偏好理由。
 

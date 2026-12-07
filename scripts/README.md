@@ -1,6 +1,21 @@
 # 运行入口
 
-在仓库根目录，Python 3.11+（本次实际验证 3.14.6）与 Git 即可运行；仅标准库，无需模型或 API。
+Day 2/3 入口在仓库根目录使用 Python 与 Git，只有标准库依赖。Day 4 额外使用固定版本的真实 tokenizer，先按[环境说明](../requirements/README.md)建立独立 `.venv` 并获取 8 个分词/配置文件；没有模型权重或 API 调用。
+
+## Day 4 入口
+
+```powershell
+.venv/Scripts/python.exe scripts/run_day4.py --output reports/runs/day4-manual
+.venv/Scripts/python.exe scripts/record_day4.py
+```
+
+输出目录必须是新路径。`run_day4.py` 校验固定上游文件和 tokenizer 哈希，实际回放已接受轨迹，导出三个 split 的公开会话；只有 train 进入 token/labels 数组。`--config`、`--input-manifest`、`--tokenizer-dir` 可显式指定，默认值见脚本帮助；无隐式联网或远端代码加载。合法完成退出 0，校验/写出失败退出 2。
+
+`record_day4.py --allow-dirty` 用于开发验证并保存真实源码快照；正式记录要求干净源码。依次运行完整测试、Day 2 演示、Day 3 回归、Day 4 准备、骨架检查，记录时间、退出码、源码/数据/资产哈希。默认每步 300 秒，可设 `--timeout`（1–1800 秒）。Day 3 的 13 个数据文件必须字节不变；summary 仅允许已验证的新增源码哈希变化。
+
+`verify_day4_clone.py --code-commit <完整已推送A> --reference-run <开发run.json> --output <新报告目录> --ca-bundle <可信CA路径>` 从 GitHub 全新克隆 A，创建新 `.venv`，重新获取并核验 tokenizer，直接在干净克隆执行正式记录，与开发产物逐字节对照。失败也保存真实输出，不覆盖旧记录。详见 [Day 4 教程](../docs/day4_walkthrough.md)。
+
+## Day 2/3 入口
 
 | 命令 | 实际用途 |
 | --- | --- |

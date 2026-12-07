@@ -6,6 +6,10 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 
 使用标准库 unittest；测试自行加入 src 路径，无需安装包。
 
+Day 4 新增三组有针对性的检查：`test_sft_messages.py` 检查事件时序、真实 observation、隐藏状态隔离、跨 split 污染及偏好可信性；`test_sft_encoding.py` 用独立可控 tokenizer 和手算例验证 BPE 边界、EOS/换行、mask、超长/注入拒绝、padding 和 causal shift；`test_day4_cli.py` 检查固定输入、篡改/路径/类型、配置与 CLI 的失败保留。可控 tokenizer 的测试不替代实际 Qwen 验证；`record_day4.py` 在完整测试之后实际运行固定版 Qwen 的数据准备和三个负对照。
+
+Day 4 正式运行使用 `.venv/Scripts/python.exe scripts/record_day4.py`，并在全新 GitHub 克隆、全新环境和重新获取的 tokenizer 上复现。正式测试总数、训练回合数及独立审计以最新[实验索引](../docs/experiments/README.md)为准。全部处理属于数据准备，不调用模型 forward，不产生模型训练 loss。
+
 - `test_sandbox.py`：严格 Schema、fixture 字段与数值、六工具业务路径、独立手算费用/库存、同 SKU 换数量、缺货/旧报价/跨订单报价、深拷贝、调用预算、故障原子性、提交后响应丢失、幂等冲突及同实例并发。
 - `test_demo.py`：通过真实子进程验证默认演示、任意工作目录、拒绝覆盖输出、缺失/损坏输入，以及合法但不满足演示预期时的非零退出。
 - `test_day3_cli.py`：真实进程验证任意工作目录、独立重建、拒绝覆盖、非法配置、保留 no_retry 失败的有效评价，以及 JSONL 重复键拒绝。

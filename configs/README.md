@@ -6,4 +6,10 @@ Day 3 的离线入口 `scripts/run_day3.py` 显式读取 `--output`、`--seed`�
 
 任务/轨迹的 `schema_version=1`，哈希使用 UTF-8、sort_keys、紧凑分隔符、ensure_ascii=False、allow_nan=False 的规范 JSON。数据与配置版本变化后另存新产物，不能把旧日志当成新配置的结果。
 
-当前没有隐式加载本目录配置文件，也没有 API、模型、BGE、Judge 或训练配置。模型实验已明确延期；接入时再固定模型 revision、聊天模板、推理解码、环境与指标口径。密钥不进入配置或日志。实际任务契约见 [data/README.md](../data/README.md)，复现入口见 [scripts/README.md](../scripts/README.md)。
+Day 3 没有隐式加载本目录配置文件，也没有 API、BGE、Judge 或训练配置。模型实验已明确延期；接入时再固定模型 revision、推理解码、环境与指标口径。密钥不进入配置或日志。实际任务契约见 [data/README.md](../data/README.md)，复现入口见 [scripts/README.md](../scripts/README.md)。
+
+## Day 4 离线训练准备
+
+[day4.json](day4.json)由 `run_day4.py` 显式加载：仅 `train` 导出训练回合，默认最大 4096 tokens、右侧 pad 到 8 的倍数，不 packing，不训练模型；超长整回合拒绝，不能截半工具 JSON。配置拒绝未知字段、bool 冒充整数、改为 test 训练及不整除 padding 的长度。
+
+[输入清单](../data/manifests/day4_inputs.json)固定 Day 3 真实运行中的 8 个文件及其字节哈希，包含已接受三 split、实际 reference/no_retry 轨迹、分组与来源运行。模型输入仅由公开需求和此前已发生事件形成；这些 provenance 文件用于验证，不作为 prompt。tokenizer 八文件固定于[独立清单](../data/manifests/qwen_tokenizer.json)。
