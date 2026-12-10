@@ -65,14 +65,28 @@ PagedAttention 将每个序列的 KV cache 组织成逻辑块，映射到物理�
 
 ## 6. 如何运行和核对证据
 
-在仓库根目录使用真实 Python 安装路径或已有 `.venv/Scripts/python.exe`，避免 WindowsApps 的失效 alias：
+本机资产与环境已经配置完成。先阅读[正式实验](experiments/20261210T225753216064+0800-day5.md)和[三个真实失败](bad_cases.md)，再复跑冻结代码。以下输出目录必须尚不存在：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/setup_day5.py
-.\.venv\Scripts\python.exe scripts/fetch_day5_models.py
+Set-Location D:\learning\interview_prep\projects\AgentPostTrain
 .\.venv-day5\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -v
-.\.venv-day5\Scripts\python.exe scripts/run_day5.py --split test --output reports/runs/day5-manual
+.\.venv\Scripts\python.exe scripts/verify_day5_clone.py --code-commit 466b946ade1f26bbd496d60df194062f68ebd56b --output reports/runs/day5-recheck-01
 ```
+
+若在新的 Windows/Python 3.14 克隆中从零准备资产，使用真实解释器，避免失效的 WindowsApps alias。以下解释器与 CA 路径是本机真实值，其他机器须替换为实际安装路径。大文件分块下载的原始失败须保留；已有通过校验的资产无需重新下载。
+
+```powershell
+$day5Python = 'C:\Users\43441\AppData\Local\Python\pythoncore-3.14-64\python.exe'
+$day5Ca = 'C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt'
+& $day5Python scripts/download_day5_ranges.py --asset torch --deadline-seconds 7200 --output reports/runs/day5-download-torch
+& $day5Python scripts/download_day5_ranges.py --asset qwen --deadline-seconds 7200 --output reports/runs/day5-download-qwen
+& $day5Python scripts/setup_day5.py --ca-bundle $day5Ca
+.\.venv-day5\Scripts\python.exe scripts/fetch_day5_models.py --output reports/runs/day5-model-assets
+.\.venv-day5\Scripts\python.exe scripts/fetch_tokenizer.py --ca-bundle $day5Ca --output reports/runs/day5-tokenizer-assets
+.\.venv-day5\Scripts\python.exe scripts/record_day5.py --allow-dirty --split train --limit 3
+```
+
+最后一行是开发检查，明确记录 dirty 与源码快照；正式复现使用上方新克隆入口（也可由 `$day5Python` 启动它）。Day 4 回归需要单独的 tokenizer 资产目录，所以不能省略 `fetch_tokenizer.py`。每条命令后检查 `$LASTEXITCODE`，失败时先读对应 run.json，不继续把失败当作安装完成。范围下载只有在原运行已经终止后，才可用 `--resume-run <旧run.json>` 配合新的 `--output` 复用重新验哈希的完整块。
 
 未来有 Linux vLLM 服务后，同一实验入口可使用 `--backend http --base-url http://127.0.0.1:8000/v1`；密钥用 `--api-key-env` 指定环境变量名。客户端验证模型名与响应协议，但不能仅凭服务自报模型名证明远端权重身份，仍需保存服务启动、版本与权重校验记录。
 

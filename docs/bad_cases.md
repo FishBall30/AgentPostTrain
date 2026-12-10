@@ -1,6 +1,28 @@
 # 失败案例
 
-Day 2–4 的内容是历史工程/数据负对照。Day 5 真实模型案例以正式实验归档后添加的记录为准；没有运行结果时不预填“改进成功”。
+Day 2–4 的内容是历史工程/数据负对照。以下 Day 5 案例来自真实 GPU 模型输出，失败原文未修复后重计成功。
+
+## Day 5 正式模型的三个失败
+
+统一来源为 [20261210T225753216064+0800-day5](experiments/20261210T225753216064+0800-day5.md)，代码 A `466b946ade1f26bbd496d60df194062f68ebd56b`、固定 Qwen 原始 Instruct、原 Day 3 test 任务。完整复现使用该实验中的新克隆命令和新输出目录；GPU 输出不保证跨硬件逐字节相同。
+
+**D5-MODEL-01：公开参数已经存在，模型仍输出空 arguments。** [react_full / TASK-04ddebf85d60bc5ade6c](../reports/runs/20261210T225753216064+0800-day5/inference/react_full/TASK-04ddebf85d60bc5ade6c.json)的原始响应：
+
+```json
+{"kind":"tool_call","step_id":"direct","tool":"get_order","arguments":{}}
+```
+
+请求的公开 slots 已有订单号，期望调用携带这个已知参数。实际被 `invalid_tool_arguments` 拒绝，真实工具执行 0 次。不能把未进入轨迹的参数错误从模型输出质量分析中丢掉；本次共有 23 次这类停止。
+
+**D5-MODEL-02：多一个右花括号。** [plan_full / 同一任务](../reports/runs/20261210T225753216064+0800-day5/inference/plan_full/TASK-04ddebf85d60bc5ade6c.json)原文末尾是 `"arguments":{"order_id":"ORD-04ddebf85d60bc5ade6c-A"}}}`。严格 JSON 解析得到 Extra data，后端保存 `INVALID_JSON`，运行器停止为 `backend_error`，真实执行 0 次。33 次后端错误均属此类，未发生模型加载失败或输出截断；不能误说成 CUDA 崩溃。后续可在 train/validation 上独立比较结构约束或显式修复策略，必须保留原文和修复身份；本次没有悄悄去括号后算成功。
+
+**D5-MODEL-03：复制订单号时丢失后缀。** [plan_full / TASK-c786c62196f5f4b6675c](../reports/runs/20261210T225753216064+0800-day5/inference/plan_full/TASK-c786c62196f5f4b6675c.json)输出 `"order_id":"ORD-c786c62196f5f4b6675c"`，公开值实际以 `-A` 结尾。类型正确仍没有来源依据，`ungrounded_arguments` 门禁阻止执行，真实工具执行 0 次。
+
+这个被拒绝的候选已进入 trajectory，评测器重新回放它时产生 `NOT_FOUND`。因此 evaluation 的 `tool_error_counts` 不能直接当作原运行器调用计数。全部正式 episode 的真实 `runtime_trace.tool` 只有 8 次 get_order：4 次成功、4 次注入 TOOL_TIMEOUT，没有真实 NOT_FOUND、报价或写操作。
+
+**本次记忆消融没有激活差异。** 所有 episode 的 retained_pairs 最多 1，dropped_pairs 和摘要注入均为 0；每个任务在 plan_full/window/summary 的模型请求完全相同。相同零分不能证明窗口或摘要无用，需先获得能运行足够长的合法模型轨迹，再独立评估该机制。相应工程单元测试覆盖长轨迹，不冒充真实模型已走通。
+
+这些正式错误尚未通过模型训练修复。只做过一次 train 阶段提示修正，前后均各组 0/3；正式 test 后保持执行代码不变。
 
 ## Day 5 已复现的工程问题
 

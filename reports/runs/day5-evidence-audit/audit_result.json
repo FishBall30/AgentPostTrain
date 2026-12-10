@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-10T15:01:36.758167+00:00",
+  "run_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261210T225753216064+0800-day5\\run.json",
+  "audit_script_sha256": "47b81d48b383a64d87d1a5d5d975b4a275e0c9aa5e73f30caf1d78f0e15d6756",
+  "checks": [
+    {
+      "name": "formal_identity",
+      "passed": true,
+      "details": {
+        "run_id": "20261210T225753216064+0800-day5",
+        "code_commit": "466b946ade1f26bbd496d60df194062f68ebd56b",
+        "training_performed": false,
+        "vllm_served": false
+      }
+    },
+    {
+      "name": "source_identity",
+      "passed": true,
+      "details": {
+        "verified_git_blobs": 99,
+        "current_nonexecuting_differences": []
+      }
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "details": {
+        "files": 115
+      }
+    },
+    {
+      "name": "steps_and_logs",
+      "passed": true,
+      "details": {
+        "tests": 245,
+        "steps": 7,
+        "scaffold_links": 232
+      }
+    },
+    {
+      "name": "day3_regression",
+      "passed": true,
+      "details": {
+        "unchanged_files": 13,
+        "summary_behavior_identical": true
+      }
+    },
+    {
+      "name": "day4_regression",
+      "passed": true,
+      "details": {
+        "byte_identical_files": 11
+      }
+    },
+    {
+      "name": "assets_and_cuda",
+      "passed": true,
+      "details": {
+        "local_assets": {
+          "qwen": {
+            "available": true,
+            "verified_files": 9
+          },
+          "bge": {
+            "available": true,
+            "verified_files": 7
+          }
+        },
+        "cuda_device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "scope": "byte verification, no forward"
+      }
+    },
+    {
+      "name": "complete_task_matrix",
+      "passed": true,
+      "details": {
+        "arms": 5,
+        "tasks_per_arm": 12,
+        "total_attempts": 60,
+        "all_failures_retained": true
+      }
+    },
+    {
+      "name": "replay_and_metrics",
+      "passed": true,
+      "details": {
+        "replayed_attempts": 60,
+        "successes": {
+          "react_full": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_full": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_window": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_summary": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_summary_bge": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0,
+            "undefined_reason": null
+          }
+        },
+        "shared_component": "business replay only; aggregation independently implemented"
+      }
+    },
+    {
+      "name": "backend_and_usage",
+      "passed": true,
+      "details": {
+        "model_calls": 116,
+        "preserved_nonobject_or_invalid_json_outputs": 33,
+        "scope": "saved raw/usage consistency, not independent tokenization or GPU regeneration"
+      }
+    },
+    {
+      "name": "message_provenance",
+      "passed": true,
+      "details": {
+        "requests_reconstructed": 116,
+        "policy": "exact public input and previously observed message reconstruction; no goal keyword blacklist"
+      }
+    },
+    {
+      "name": "retrieval_geometry",
+      "passed": true,
+      "details": {
+        "catalog_documents": 54,
+        "executable_tools": 6,
+        "discovery_only_documents": 48,
+        "dimension": 512,
+        "benchmark_queries": 12,
+        "episode_queries": 26,
+        "recall_at_k": 1.0,
+        "scope": "saved vectors only; no new BGE forward or production generalization claim"
+      }
+    },
+    {
+      "name": "input_unchanged",
+      "passed": true
+    }
+  ],
+  "human_review": false,
+  "model_inference_performed": false,
+  "network_used": false,
+  "scope": "source/byte/protocol/metric audit; shared business replay; no training, clone or GPU rerun",
+  "code_commit": "466b946ade1f26bbd496d60df194062f68ebd56b",
+  "exit_code": 0,
+  "checks_passed": 13,
+  "checks_total": 13,
+  "finished_at": "2026-12-10T15:01:44.759415+00:00"
+}

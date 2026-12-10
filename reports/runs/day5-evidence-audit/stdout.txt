@@ -1,0 +1,13 @@
+formal_identity: passed
+source_identity: passed
+artifact_integrity: passed
+steps_and_logs: passed
+day3_regression: passed
+day4_regression: passed
+assets_and_cuda: passed
+complete_task_matrix: passed
+replay_and_metrics: passed
+backend_and_usage: passed
+message_provenance: passed
+retrieval_geometry: passed
+{"status": "completed", "checks_passed": 13, "checks_total": 13, "result": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day5-evidence-audit\\audit_result.json"}

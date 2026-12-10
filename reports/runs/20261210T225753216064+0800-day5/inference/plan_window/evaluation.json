@@ -1,0 +1,1200 @@
+{
+  "results": [
+    {
+      "trajectory_id": "RUNTIME-16e0e947b34b9d10e0efc4e2",
+      "task_id": "TASK-dc826d1a774e30bebb47",
+      "split": "test",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-dc826d1a774e30bebb47-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-dc826d1a774e30bebb47-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-dc826d1a774e30bebb47-A": 8,
+          "SKU-dc826d1a774e30bebb47-B": 4
+        },
+        "orders": {
+          "ORD-dc826d1a774e30bebb47-A": {
+            "order_id": "ORD-dc826d1a774e30bebb47-A",
+            "sku": "SKU-dc826d1a774e30bebb47-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-dc826d1a774e30bebb47-B": {
+            "order_id": "ORD-dc826d1a774e30bebb47-B",
+            "sku": "SKU-dc826d1a774e30bebb47-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "f218a9e04e5aa0e2d3468b68ea3df50ab8af500ce6edfb2fc0b67d7818e5174b",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 0,
+        "score": null
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-2f2531bbaab283ee60b4c297",
+      "task_id": "TASK-b1b2bfae862c60e0fba4",
+      "split": "test",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-b1b2bfae862c60e0fba4-A": {
+            "unit_price_cents": 6000
+          },
+          "SKU-b1b2bfae862c60e0fba4-B": {
+            "unit_price_cents": 1000
+          }
+        },
+        "inventory": {
+          "SKU-b1b2bfae862c60e0fba4-A": 9,
+          "SKU-b1b2bfae862c60e0fba4-B": 5
+        },
+        "orders": {
+          "ORD-b1b2bfae862c60e0fba4-A": {
+            "order_id": "ORD-b1b2bfae862c60e0fba4-A",
+            "sku": "SKU-b1b2bfae862c60e0fba4-A",
+            "quantity": 2,
+            "status": "paid",
+            "version": 2
+          },
+          "ORD-b1b2bfae862c60e0fba4-B": {
+            "order_id": "ORD-b1b2bfae862c60e0fba4-B",
+            "sku": "SKU-b1b2bfae862c60e0fba4-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "6600c14bab37e9979369f92f65749c0358a1462fa933d745d2913e41cf05f5e8",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 0,
+        "score": null
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-2923c4937f722cf37fa1e216",
+      "task_id": "TASK-1c1ebe2343383303c150",
+      "split": "test",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-1c1ebe2343383303c150-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-1c1ebe2343383303c150-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-1c1ebe2343383303c150-A": 10,
+          "SKU-1c1ebe2343383303c150-B": 3
+        },
+        "orders": {
+          "ORD-1c1ebe2343383303c150-A": {
+            "order_id": "ORD-1c1ebe2343383303c150-A",
+            "sku": "SKU-1c1ebe2343383303c150-A",
+            "quantity": 3,
+            "status": "paid",
+            "version": 3
+          },
+          "ORD-1c1ebe2343383303c150-B": {
+            "order_id": "ORD-1c1ebe2343383303c150-B",
+            "sku": "SKU-1c1ebe2343383303c150-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "62dce3bacef787fb0c38c5c934da4c44eefa261bdbc5aceb03c7c56d600412fe",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 0,
+        "score": null
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-67ed3784907b982017f9a476",
+      "task_id": "TASK-1ab4ad5dc5565c2ff81c",
+      "split": "test",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-1ab4ad5dc5565c2ff81c-A": {
+            "unit_price_cents": 6000
+          },
+          "SKU-1ab4ad5dc5565c2ff81c-B": {
+            "unit_price_cents": 1000
+          }
+        },
+        "inventory": {
+          "SKU-1ab4ad5dc5565c2ff81c-A": 11,
+          "SKU-1ab4ad5dc5565c2ff81c-B": 4
+        },
+        "orders": {
+          "ORD-1ab4ad5dc5565c2ff81c-A": {
+            "order_id": "ORD-1ab4ad5dc5565c2ff81c-A",
+            "sku": "SKU-1ab4ad5dc5565c2ff81c-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-1ab4ad5dc5565c2ff81c-B": {
+            "order_id": "ORD-1ab4ad5dc5565c2ff81c-B",
+            "sku": "SKU-1ab4ad5dc5565c2ff81c-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "2e294aa0653e748b6851c61d7701eedfe121bf1e820322988fab1f22c4d7f347",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 0,
+        "score": null
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-4c49440d346784789c32b224",
+      "task_id": "TASK-3d25eebb2a3f2d39d1fb",
+      "split": "test",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-3d25eebb2a3f2d39d1fb-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-3d25eebb2a3f2d39d1fb-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-3d25eebb2a3f2d39d1fb-A": 8,
+          "SKU-3d25eebb2a3f2d39d1fb-B": 4
+        },
+        "orders": {
+          "ORD-3d25eebb2a3f2d39d1fb-A": {
+            "order_id": "ORD-3d25eebb2a3f2d39d1fb-A",
+            "sku": "SKU-3d25eebb2a3f2d39d1fb-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-3d25eebb2a3f2d39d1fb-B": {
+            "order_id": "ORD-3d25eebb2a3f2d39d1fb-B",
+            "sku": "SKU-3d25eebb2a3f2d39d1fb-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "9629f05153728f39f7e45faac5a1ed22952f5f928bd87432578bd96eae882cca",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-c27a433222215941fef2cb02",
+      "task_id": "TASK-749063bfce0757369fec",
+      "split": "test",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-749063bfce0757369fec-A": {
+            "unit_price_cents": 6000
+          },
+          "SKU-749063bfce0757369fec-B": {
+            "unit_price_cents": 1000
+          }
+        },
+        "inventory": {
+          "SKU-749063bfce0757369fec-A": 9,
+          "SKU-749063bfce0757369fec-B": 5
+        },
+        "orders": {
+          "ORD-749063bfce0757369fec-A": {
+            "order_id": "ORD-749063bfce0757369fec-A",
+            "sku": "SKU-749063bfce0757369fec-A",
+            "quantity": 2,
+            "status": "paid",
+            "version": 2
+          },
+          "ORD-749063bfce0757369fec-B": {
+            "order_id": "ORD-749063bfce0757369fec-B",
+            "sku": "SKU-749063bfce0757369fec-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "689ace7edfe9efd1f78a2f711653006258b33f70839248de5ba8493189f510cf",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-549975ac744dbb9f7b15b04a",
+      "task_id": "TASK-3fa2f95ebda87bdddbdb",
+      "split": "test",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-3fa2f95ebda87bdddbdb-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-3fa2f95ebda87bdddbdb-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-3fa2f95ebda87bdddbdb-A": 10,
+          "SKU-3fa2f95ebda87bdddbdb-B": 3
+        },
+        "orders": {
+          "ORD-3fa2f95ebda87bdddbdb-A": {
+            "order_id": "ORD-3fa2f95ebda87bdddbdb-A",
+            "sku": "SKU-3fa2f95ebda87bdddbdb-A",
+            "quantity": 3,
+            "status": "paid",
+            "version": 3
+          },
+          "ORD-3fa2f95ebda87bdddbdb-B": {
+            "order_id": "ORD-3fa2f95ebda87bdddbdb-B",
+            "sku": "SKU-3fa2f95ebda87bdddbdb-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "1af4e330931f3d105d4d51e43981c07432ef87f2ccb4f14cbac402ad27e2ac5f",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-bf85bfd6cead936714f00f79",
+      "task_id": "TASK-c786c62196f5f4b6675c",
+      "split": "test",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "l1_pass": true,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L2",
+          "code": "UNGROUNDED_ARGUMENT",
+          "event_index": 0
+        },
+        {
+          "layer": "L2",
+          "code": "MISSING_OBSERVATION",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "MISSING_FINAL",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "GOAL_STATE_NOT_REACHED",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "FINAL_FACTS_OR_OUTCOME_INVALID",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 1,
+      "schema_valid_calls": 1,
+      "grounded_calls": 0,
+      "unfounded_calls": 1,
+      "provenance_checked_calls": 1,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [
+        {
+          "event_index": 0,
+          "tool": "get_order",
+          "response": {
+            "ok": false,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": null,
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "Unknown orders identifier.",
+              "retryable": false,
+              "details": {
+                "id": "ORD-c786c62196f5f4b6675c"
+              }
+            }
+          }
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-c786c62196f5f4b6675c-A": {
+            "unit_price_cents": 6000
+          },
+          "SKU-c786c62196f5f4b6675c-B": {
+            "unit_price_cents": 1000
+          }
+        },
+        "inventory": {
+          "SKU-c786c62196f5f4b6675c-A": 11,
+          "SKU-c786c62196f5f4b6675c-B": 4
+        },
+        "orders": {
+          "ORD-c786c62196f5f4b6675c-A": {
+            "order_id": "ORD-c786c62196f5f4b6675c-A",
+            "sku": "SKU-c786c62196f5f4b6675c-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-c786c62196f5f4b6675c-B": {
+            "order_id": "ORD-c786c62196f5f4b6675c-B",
+            "sku": "SKU-c786c62196f5f4b6675c-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "49cd844c3b8be988a6247e5d39b7c6d592d6cce812f004600bf4521efabf13ae",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {
+        "NOT_FOUND": 1
+      }
+    },
+    {
+      "trajectory_id": "RUNTIME-1a38023233765fec15944ebd",
+      "task_id": "TASK-e2eebad502b915abfec8",
+      "split": "test",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "l1_pass": true,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L2",
+          "code": "MISSING_FINAL",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "GOAL_STATE_NOT_REACHED",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "FINAL_FACTS_OR_OUTCOME_INVALID",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 1,
+      "schema_valid_calls": 1,
+      "grounded_calls": 1,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 1,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [
+        {
+          "event_index": 0,
+          "tool": "get_order",
+          "response": {
+            "ok": false,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": null,
+            "error": {
+              "code": "TOOL_TIMEOUT",
+              "message": "Simulated timeout before execution.",
+              "retryable": true,
+              "details": {}
+            }
+          }
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-e2eebad502b915abfec8-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-e2eebad502b915abfec8-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-e2eebad502b915abfec8-A": 8,
+          "SKU-e2eebad502b915abfec8-B": 4
+        },
+        "orders": {
+          "ORD-e2eebad502b915abfec8-A": {
+            "order_id": "ORD-e2eebad502b915abfec8-A",
+            "sku": "SKU-e2eebad502b915abfec8-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-e2eebad502b915abfec8-B": {
+            "order_id": "ORD-e2eebad502b915abfec8-B",
+            "sku": "SKU-e2eebad502b915abfec8-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "3170be7f6e793c6ee08eb99e51192d60f8761094386fdf9eb31ccbd1ad62c20b",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {
+        "TOOL_TIMEOUT": 1
+      }
+    },
+    {
+      "trajectory_id": "RUNTIME-a4bec67c791705125d8ed262",
+      "task_id": "TASK-bd0ccc728c522f5555b4",
+      "split": "test",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-bd0ccc728c522f5555b4-A": {
+            "unit_price_cents": 6000
+          },
+          "SKU-bd0ccc728c522f5555b4-B": {
+            "unit_price_cents": 1000
+          }
+        },
+        "inventory": {
+          "SKU-bd0ccc728c522f5555b4-A": 9,
+          "SKU-bd0ccc728c522f5555b4-B": 5
+        },
+        "orders": {
+          "ORD-bd0ccc728c522f5555b4-A": {
+            "order_id": "ORD-bd0ccc728c522f5555b4-A",
+            "sku": "SKU-bd0ccc728c522f5555b4-A",
+            "quantity": 2,
+            "status": "paid",
+            "version": 2
+          },
+          "ORD-bd0ccc728c522f5555b4-B": {
+            "order_id": "ORD-bd0ccc728c522f5555b4-B",
+            "sku": "SKU-bd0ccc728c522f5555b4-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "45849b3491778c93a59d1e6c6077fee0ff86ead821b89fa98720493f987a1621",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-bab37ee0cf824e4984652aae",
+      "task_id": "TASK-0da5c10d6476d271eb45",
+      "split": "test",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "l1_pass": true,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L2",
+          "code": "MISSING_FINAL",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "GOAL_STATE_NOT_REACHED",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "FINAL_FACTS_OR_OUTCOME_INVALID",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 1,
+      "schema_valid_calls": 1,
+      "grounded_calls": 1,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 1,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [
+        {
+          "event_index": 0,
+          "tool": "get_order",
+          "response": {
+            "ok": true,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": {
+              "order_id": "ORD-0da5c10d6476d271eb45-A",
+              "sku": "SKU-0da5c10d6476d271eb45-A",
+              "quantity": 3,
+              "status": "paid",
+              "version": 3
+            },
+            "error": null
+          }
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-0da5c10d6476d271eb45-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-0da5c10d6476d271eb45-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-0da5c10d6476d271eb45-A": 10,
+          "SKU-0da5c10d6476d271eb45-B": 3
+        },
+        "orders": {
+          "ORD-0da5c10d6476d271eb45-A": {
+            "order_id": "ORD-0da5c10d6476d271eb45-A",
+            "sku": "SKU-0da5c10d6476d271eb45-A",
+            "quantity": 3,
+            "status": "paid",
+            "version": 3
+          },
+          "ORD-0da5c10d6476d271eb45-B": {
+            "order_id": "ORD-0da5c10d6476d271eb45-B",
+            "sku": "SKU-0da5c10d6476d271eb45-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "53f65f017ef8640138d481eb8eb0bdd82022046e22a308a379e11c947a453b65",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-d952d4241dfcf0bec6b34ec5",
+      "task_id": "TASK-04ddebf85d60bc5ade6c",
+      "split": "test",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-04ddebf85d60bc5ade6c-A": {
+            "unit_price_cents": 6000
+          },
+          "SKU-04ddebf85d60bc5ade6c-B": {
+            "unit_price_cents": 1000
+          }
+        },
+        "inventory": {
+          "SKU-04ddebf85d60bc5ade6c-A": 11,
+          "SKU-04ddebf85d60bc5ade6c-B": 4
+        },
+        "orders": {
+          "ORD-04ddebf85d60bc5ade6c-A": {
+            "order_id": "ORD-04ddebf85d60bc5ade6c-A",
+            "sku": "SKU-04ddebf85d60bc5ade6c-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-04ddebf85d60bc5ade6c-B": {
+            "order_id": "ORD-04ddebf85d60bc5ade6c-B",
+            "sku": "SKU-04ddebf85d60bc5ade6c-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "24162b7cdf56cca78e719dcf2bb0155a5855143199c7b5f9cbdd00015bab927e",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    }
+  ],
+  "overall": {
+    "tasks": 12,
+    "tool_schema_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "undefined_reason": null
+    },
+    "episode_success_rate": {
+      "numerator": 0,
+      "denominator": 12,
+      "value": 0.0,
+      "undefined_reason": null
+    },
+    "plan_milestone_rate": {
+      "numerator": 0,
+      "denominator": 12,
+      "value": 0.0,
+      "undefined_reason": null
+    },
+    "unfounded_argument_rate": {
+      "numerator": 1,
+      "denominator": 3,
+      "value": 0.3333333333333333,
+      "undefined_reason": null
+    },
+    "provenance_unscored_calls": 0,
+    "tool_error_counts": {
+      "NOT_FOUND": 1,
+      "TOOL_TIMEOUT": 1
+    },
+    "issue_counts": {
+      "FINAL_FACTS_OR_OUTCOME_INVALID": 3,
+      "GOAL_STATE_NOT_REACHED": 3,
+      "INVALID_EVENTS": 9,
+      "MISSING_FINAL": 3,
+      "MISSING_OBSERVATION": 1,
+      "UNGROUNDED_ARGUMENT": 1
+    }
+  },
+  "by_split": {
+    "train": {
+      "tasks": 0,
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {}
+    },
+    "validation": {
+      "tasks": 0,
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {}
+    },
+    "test": {
+      "tasks": 12,
+      "tool_schema_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333,
+        "undefined_reason": null
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {
+        "NOT_FOUND": 1,
+        "TOOL_TIMEOUT": 1
+      },
+      "issue_counts": {
+        "FINAL_FACTS_OR_OUTCOME_INVALID": 3,
+        "GOAL_STATE_NOT_REACHED": 3,
+        "INVALID_EVENTS": 9,
+        "MISSING_FINAL": 3,
+        "MISSING_OBSERVATION": 1,
+        "UNGROUNDED_ARGUMENT": 1
+      }
+    }
+  },
+  "by_family": {
+    "clarify_only": {
+      "tasks": 4,
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {
+        "INVALID_EVENTS": 4
+      }
+    },
+    "fault_recovery": {
+      "tasks": 4,
+      "tool_schema_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {
+        "TOOL_TIMEOUT": 1
+      },
+      "issue_counts": {
+        "FINAL_FACTS_OR_OUTCOME_INVALID": 2,
+        "GOAL_STATE_NOT_REACHED": 2,
+        "INVALID_EVENTS": 2,
+        "MISSING_FINAL": 2
+      }
+    },
+    "missing_quantity": {
+      "tasks": 4,
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {
+        "NOT_FOUND": 1
+      },
+      "issue_counts": {
+        "FINAL_FACTS_OR_OUTCOME_INVALID": 1,
+        "GOAL_STATE_NOT_REACHED": 1,
+        "INVALID_EVENTS": 3,
+        "MISSING_FINAL": 1,
+        "MISSING_OBSERVATION": 1,
+        "UNGROUNDED_ARGUMENT": 1
+      }
+    }
+  },
+  "metric_scope": {
+    "tool_schema_rate": "strict tool name and argument shape/type validity, not semantic argument accuracy",
+    "episode_success_rate": "one scripted/external attempt per task; actual replay, goal, facts and protocol must all pass",
+    "plan_milestone_rate": "difficulty-3 change tasks only: quote exists, state goal reached, result observed; not general planner quality",
+    "unfounded_argument_rate": "unbound argument calls / provenance-checked calls; L1-rejected transcripts are unscored, not zero hallucinations"
+  }
+}

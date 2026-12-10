@@ -1,0 +1,1 @@
+HEAD is now at 466b946 feat: add constrained GPU agent runtime and Day 5 development evidence

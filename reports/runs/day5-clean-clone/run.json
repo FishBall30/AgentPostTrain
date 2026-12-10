@@ -1,0 +1,768 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-10T22:56:03.213287+08:00",
+  "status": "completed",
+  "code_commit": "466b946ade1f26bbd496d60df194062f68ebd56b",
+  "remote_origin": "https://github.com/FishBall30/AgentPostTrain.git",
+  "clone_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+  "orchestrator_sha256": "83dc74ea903029e68c6e84eada190a9444439a3c305911fd2fea47c1deb8c321",
+  "ca_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "steps": [
+    {
+      "name": "ignored_clone_location",
+      "command": [
+        "git",
+        "check-ignore",
+        "--",
+        "artifacts/verification/20261210T225603212527/AgentPostTrain"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "started_at": "2026-12-10T22:56:03.216865+08:00",
+      "timeout_seconds": 60,
+      "stdout_path": "ignored_clone_location.stdout.txt",
+      "stderr_path": "ignored_clone_location.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:56:03.236959+08:00",
+      "passed": true
+    },
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "https://github.com/FishBall30/AgentPostTrain.git",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "started_at": "2026-12-10T22:56:03.237609+08:00",
+      "timeout_seconds": 600,
+      "stdout_path": "clone.stdout.txt",
+      "stderr_path": "clone.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:56:07.334235+08:00",
+      "passed": true
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "466b946ade1f26bbd496d60df194062f68ebd56b"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:56:07.334769+08:00",
+      "timeout_seconds": 120,
+      "stdout_path": "checkout.stdout.txt",
+      "stderr_path": "checkout.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:56:07.793082+08:00",
+      "passed": true
+    },
+    {
+      "name": "verify_source_assets",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "-c",
+        "\nimport json,sys\nfrom pathlib import Path\ncheckout,asset_root=map(Path,sys.argv[1:])\nsys.path.insert(0,str(checkout/'src'));sys.path.insert(0,str(checkout/'scripts'))\nfrom agentposttrain.model_assets import verify_model,sha256\nfrom agentposttrain.tokenizer_assets import verify_tokenizer_files\nfrom setup_day5 import TORCH_HASH\nresult={name:verify_model(asset_root/'artifacts/models'/name,\n    checkout/'data/manifests'/('day5_'+name+'.json')) for name in ('qwen','bge')}\nresult['tokenizer']=verify_tokenizer_files(asset_root/'artifacts/tokenizers/qwen2.5-1.5b-instruct')\nwheel=asset_root/'artifacts/wheels/torch-2.11.0+cu128-cp314-cp314-win_amd64.whl'\nactual=sha256(wheel)\nif actual!=TORCH_HASH:raise ValueError('CUDA wheel hash mismatch')\nresult['torch_wheel']={'sha256':actual,'size_bytes':wheel.stat().st_size}\nprint(json.dumps(result,sort_keys=True))\n",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:56:08.106002+08:00",
+      "timeout_seconds": 600,
+      "stdout_path": "verify_source_assets.stdout.txt",
+      "stderr_path": "verify_source_assets.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:56:12.470668+08:00",
+      "passed": true
+    },
+    {
+      "name": "verify_copied_assets",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "-c",
+        "\nimport json,sys\nfrom pathlib import Path\ncheckout,asset_root=map(Path,sys.argv[1:])\nsys.path.insert(0,str(checkout/'src'));sys.path.insert(0,str(checkout/'scripts'))\nfrom agentposttrain.model_assets import verify_model,sha256\nfrom agentposttrain.tokenizer_assets import verify_tokenizer_files\nfrom setup_day5 import TORCH_HASH\nresult={name:verify_model(asset_root/'artifacts/models'/name,\n    checkout/'data/manifests'/('day5_'+name+'.json')) for name in ('qwen','bge')}\nresult['tokenizer']=verify_tokenizer_files(asset_root/'artifacts/tokenizers/qwen2.5-1.5b-instruct')\nwheel=asset_root/'artifacts/wheels/torch-2.11.0+cu128-cp314-cp314-win_amd64.whl'\nactual=sha256(wheel)\nif actual!=TORCH_HASH:raise ValueError('CUDA wheel hash mismatch')\nresult['torch_wheel']={'sha256':actual,'size_bytes':wheel.stat().st_size}\nprint(json.dumps(result,sort_keys=True))\n",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:56:14.345817+08:00",
+      "timeout_seconds": 600,
+      "stdout_path": "verify_copied_assets.stdout.txt",
+      "stderr_path": "verify_copied_assets.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:56:18.663657+08:00",
+      "passed": true
+    },
+    {
+      "name": "environment",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "scripts/setup_day5.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day5-clean-clone\\environment",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:56:18.667459+08:00",
+      "timeout_seconds": 3600,
+      "stdout_path": "environment.stdout.txt",
+      "stderr_path": "environment.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:57:52.967566+08:00",
+      "passed": true
+    },
+    {
+      "name": "before_formal_git_status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:57:52.970201+08:00",
+      "timeout_seconds": 60,
+      "stdout_path": "before_formal_git_status.stdout.txt",
+      "stderr_path": "before_formal_git_status.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:57:53.018770+08:00",
+      "passed": true
+    },
+    {
+      "name": "sources_before_formal",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-c",
+        "\nimport hashlib,json,sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/'scripts'))\nfrom record_run import sources\nprint(json.dumps({p:hashlib.sha256(b).hexdigest() for p,b in sources().items()},sort_keys=True))\n"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:57:53.019595+08:00",
+      "timeout_seconds": 60,
+      "stdout_path": "sources_before_formal.stdout.txt",
+      "stderr_path": "sources_before_formal.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:57:53.119951+08:00",
+      "passed": true
+    },
+    {
+      "name": "formal_run",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/record_day5.py",
+        "--split",
+        "test",
+        "--limit",
+        "0",
+        "--timeout",
+        "7200"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T22:57:53.120831+08:00",
+      "timeout_seconds": 8400,
+      "stdout_path": "formal_run.stdout.txt",
+      "stderr_path": "formal_run.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:00:26.828547+08:00",
+      "passed": true
+    },
+    {
+      "name": "sources_after_formal",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-c",
+        "\nimport hashlib,json,sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/'scripts'))\nfrom record_run import sources\nprint(json.dumps({p:hashlib.sha256(b).hexdigest() for p,b in sources().items()},sort_keys=True))\n"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T23:00:27.464415+08:00",
+      "timeout_seconds": 60,
+      "stdout_path": "sources_after_formal.stdout.txt",
+      "stderr_path": "sources_after_formal.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:00:27.560917+08:00",
+      "passed": true
+    },
+    {
+      "name": "verify_final_assets",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-c",
+        "\nimport json,sys\nfrom pathlib import Path\ncheckout,asset_root=map(Path,sys.argv[1:])\nsys.path.insert(0,str(checkout/'src'));sys.path.insert(0,str(checkout/'scripts'))\nfrom agentposttrain.model_assets import verify_model,sha256\nfrom agentposttrain.tokenizer_assets import verify_tokenizer_files\nfrom setup_day5 import TORCH_HASH\nresult={name:verify_model(asset_root/'artifacts/models'/name,\n    checkout/'data/manifests'/('day5_'+name+'.json')) for name in ('qwen','bge')}\nresult['tokenizer']=verify_tokenizer_files(asset_root/'artifacts/tokenizers/qwen2.5-1.5b-instruct')\nwheel=asset_root/'artifacts/wheels/torch-2.11.0+cu128-cp314-cp314-win_amd64.whl'\nactual=sha256(wheel)\nif actual!=TORCH_HASH:raise ValueError('CUDA wheel hash mismatch')\nresult['torch_wheel']={'sha256':actual,'size_bytes':wheel.stat().st_size}\nprint(json.dumps(result,sort_keys=True))\n",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain",
+      "started_at": "2026-12-10T23:00:27.604883+08:00",
+      "timeout_seconds": 600,
+      "stdout_path": "verify_final_assets.stdout.txt",
+      "stderr_path": "verify_final_assets.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T23:00:31.915485+08:00",
+      "passed": true
+    }
+  ],
+  "fresh_remote_clone": true,
+  "fresh_environment": true,
+  "fresh_model_download": false,
+  "fresh_tokenizer_download": false,
+  "asset_policy": "copy locally cached official bytes, verify against clone A manifests before and after copy",
+  "asset_source_root": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "assets_reused": true,
+  "training_performed": false,
+  "vllm_served": false,
+  "model_inference_performed": true,
+  "comparison_scope": "formal report copy bytes; no claim of identical GPU outputs versus development",
+  "clone_origin_verified": "https://github.com/FishBall30/AgentPostTrain.git",
+  "assets_before_copy": {
+    "bge": {
+      "files_sha256": {
+        "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      },
+      "license": "mit",
+      "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d",
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620"
+    },
+    "qwen": {
+      "files_sha256": {
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "license": "apache-2.0",
+      "manifest_sha256": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "tokenizer": [
+      {
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+        "path": "LICENSE",
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "size_bytes": 11343
+      },
+      {
+        "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94",
+        "path": "README.md",
+        "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "size_bytes": 4917
+      },
+      {
+        "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+        "path": "config.json",
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "size_bytes": 660
+      },
+      {
+        "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+        "path": "generation_config.json",
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "size_bytes": 242
+      },
+      {
+        "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "path": "merges.txt",
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size_bytes": 1671839
+      },
+      {
+        "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+        "path": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size_bytes": 7031645
+      },
+      {
+        "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+        "path": "tokenizer_config.json",
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "size_bytes": 7305
+      },
+      {
+        "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "path": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size_bytes": 2776833
+      }
+    ],
+    "torch_wheel": {
+      "sha256": "d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d",
+      "size_bytes": 2770971557
+    }
+  },
+  "asset_copies": [
+    {
+      "path": "artifacts/tokenizers/qwen2.5-1.5b-instruct",
+      "started_at": "2026-12-10T22:56:12.471398+08:00",
+      "status": "copied",
+      "finished_at": "2026-12-10T22:56:12.478663+08:00"
+    },
+    {
+      "path": "artifacts/models/qwen",
+      "started_at": "2026-12-10T22:56:12.479062+08:00",
+      "status": "copied",
+      "finished_at": "2026-12-10T22:56:13.520588+08:00"
+    },
+    {
+      "path": "artifacts/models/bge",
+      "started_at": "2026-12-10T22:56:13.521033+08:00",
+      "status": "copied",
+      "finished_at": "2026-12-10T22:56:13.548959+08:00"
+    },
+    {
+      "path": "artifacts/wheels/torch-2.11.0+cu128-cp314-cp314-win_amd64.whl",
+      "started_at": "2026-12-10T22:56:13.549554+08:00",
+      "status": "copied",
+      "finished_at": "2026-12-10T22:56:14.345436+08:00"
+    }
+  ],
+  "assets_after_copy": {
+    "bge": {
+      "files_sha256": {
+        "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      },
+      "license": "mit",
+      "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d",
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620"
+    },
+    "qwen": {
+      "files_sha256": {
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "license": "apache-2.0",
+      "manifest_sha256": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "tokenizer": [
+      {
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+        "path": "LICENSE",
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "size_bytes": 11343
+      },
+      {
+        "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94",
+        "path": "README.md",
+        "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "size_bytes": 4917
+      },
+      {
+        "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+        "path": "config.json",
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "size_bytes": 660
+      },
+      {
+        "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+        "path": "generation_config.json",
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "size_bytes": 242
+      },
+      {
+        "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "path": "merges.txt",
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size_bytes": 1671839
+      },
+      {
+        "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+        "path": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size_bytes": 7031645
+      },
+      {
+        "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+        "path": "tokenizer_config.json",
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "size_bytes": 7305
+      },
+      {
+        "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "path": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size_bytes": 2776833
+      }
+    ],
+    "torch_wheel": {
+      "sha256": "d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d",
+      "size_bytes": 2770971557
+    }
+  },
+  "environment_absent_before_setup": true,
+  "dependency_lock_sha256": "ffe9329ced64a3b5c9b8fbbc30391b8573ad12c81d2a04e555f3a2be6745d07f",
+  "environment_identity": {
+    "prefix": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5",
+    "before": {
+      "prefix": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5",
+      "version": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+      "packages": {
+        "pip": "26.1.2"
+      }
+    },
+    "after": {
+      "prefix": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\verification\\20261210T225603212527\\AgentPostTrain\\.venv-day5",
+      "version": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+      "packages": {
+        "Jinja2": "3.1.6",
+        "MarkupSafe": "3.0.4",
+        "PyYAML": "6.0.4",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "colorama": "0.4.6",
+        "filelock": "4.4.2",
+        "fsspec": "2026.9.0",
+        "huggingface-hub": "0.36.0",
+        "idna": "3.21",
+        "mpmath": "1.3.0",
+        "networkx": "3.7",
+        "numpy": "2.5.5",
+        "packaging": "26.4",
+        "pip": "26.1.2",
+        "regex": "2026.12.8",
+        "requests": "2.34.2",
+        "safetensors": "0.8.0",
+        "setuptools": "81.0.0",
+        "sympy": "1.14.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.11.0+cu128",
+        "tqdm": "4.70.1",
+        "transformers": "4.57.6",
+        "typing_extensions": "4.16.0",
+        "urllib3": "2.8.0"
+      }
+    },
+    "cuda_probe": {
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "capability": [
+        12,
+        0
+      ],
+      "bf16": true,
+      "matmul": [
+        [
+          56.0,
+          62.0,
+          68.0,
+          74.0
+        ],
+        [
+          152.0,
+          174.0,
+          196.0,
+          218.0
+        ],
+        [
+          248.0,
+          286.0,
+          324.0,
+          362.0
+        ],
+        [
+          344.0,
+          398.0,
+          452.0,
+          506.0
+        ]
+      ]
+    },
+    "record_sha256": "66b1f887d1d7e772ad7b2cfc79f4cc7970d24adeb0c764c3cf00e30886dc97c0"
+  },
+  "clean_before_formal_run": true,
+  "formal_run": "20261210T225753216064+0800-day5",
+  "formal_report_copy": {
+    "path": "reports/runs/20261210T225753216064+0800-day5",
+    "files": 116,
+    "all_bytes_identical": true,
+    "artifacts_sha256": {
+      "day2_demo.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "day2_demo.stdout.txt": "cd015adf88c85d869a378ac870cba5299f03f78bc874a58770c7247d81bc47f0",
+      "day3_regression/accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+      "day3_regression/accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+      "day3_regression/accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+      "day3_regression/control_manifest.jsonl": "05d17702e6923fc4a0b3134341abc79625a3b854a1d079ec112272baf356e14a",
+      "day3_regression/decisions.jsonl": "96affbb44dfe9197b4df1ae30c0389c3bfccbdbe5d4b48e1faeac7e84f736699",
+      "day3_regression/no_retry.evaluation.jsonl": "b4f4e072d3b51ff1c51d8340f0a10853ca74ed8f7f582d3f9ecdcc6d060fdcca",
+      "day3_regression/no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+      "day3_regression/raw_candidates.jsonl": "0f659b822908ae63c56145bde97c5d61e2e61c88466a96b27257db91f0ac8588",
+      "day3_regression/reference.evaluation.jsonl": "9d3a4bb068d3486ad793440cb28e43536f5d20f8a46ec5fc8497fe7402e15c6c",
+      "day3_regression/reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+      "day3_regression/split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+      "day3_regression/summary.json": "10fff4940ea6442054c0c33ec01144f445844209ee1a884b7967fd47e1327df1",
+      "day3_regression/tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+      "day3_regression/tasks.public.jsonl": "1e228b86357c0d24c9e84565e1100bd0c2cbde6e2a00a83fcf11f5221bf20f7c",
+      "day3_regression.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "day3_regression.stdout.txt": "c4c14371bba0a774cbc0ec9e697e5e803f5d82fb4462c660fd324436dedfab43",
+      "day4_preparation.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "day4_preparation.stdout.txt": "4274073dc5b3f9e057ac28f7b3ec72f44cf9bd73c7412727c2a52a77b05bbdcc",
+      "day4_regression/collator_probe.json": "e72a2bfc9f1aed00b2f74db7dacb4b6cf050e323617acbdaf28b73c02f19327c",
+      "day4_regression/conversations.test.jsonl": "2ed72a75ce79b6d78743777c0c72670d9c448278902fc79f4d387aace58965ee",
+      "day4_regression/conversations.train.jsonl": "18d8c84010d87394914a820496532cd13dbf3c2f5498259e194ed9330580344e",
+      "day4_regression/conversations.validation.jsonl": "6ce857ccdddd472a5f386f1757eb715018bac0f153223cbc2bbb18a35c1903a6",
+      "day4_regression/encoding.decisions.jsonl": "cb99f953ae1d7c9d45be0120c882f38b9ffef70f159e90058ccaca82a8175bfe",
+      "day4_regression/loss_diagnostic.json": "3d36dbfdef910abfc8c3479d8df2878feb72aec48cb4f1b2d1f2e3810520170a",
+      "day4_regression/preference.decisions.jsonl": "2efe0b0225599455741a1b1736f7b5d29b545b4bf768e85684648cb793ddfe8d",
+      "day4_regression/review_samples.json": "14d58e5466559ee93d7bf53390f2d0647da90d8ef59e727ff3926647fda8b9bd",
+      "day4_regression/summary.json": "cd8ee19c98d5956c8377960b34fbf0b52c3ebe20524df7e68c4ffee7ddf382be",
+      "day4_regression/tokenizer_controls.json": "6d20d10b6bd761c0a2a72a6fbe1ddb04896de86c13c70a92f1b5c5e18ff6875f",
+      "day4_regression/train.examples.jsonl": "4b6fa533d4fd36be3a21dfc3fa73898408e7a5d3e9c530bb4eb6e79f3a2c143b",
+      "inference/config.json": "e4b1973871d3496b2283ab95b0f8dfdd8ac7500c85f5b6b854c677499e1f942e",
+      "inference/plan_full/evaluation.json": "dffff861f8587fac36738fa1d2d4517d3e136467a143bc2cf3fc2f909c49fe51",
+      "inference/plan_full/TASK-04ddebf85d60bc5ade6c.json": "c4ab192b41276b2a0707de38a20d56154edf0e0f77be4ec1164fe03e50c31f5f",
+      "inference/plan_full/TASK-0da5c10d6476d271eb45.json": "465868753489e6c50c8dcee7fadde3dc000e3ee54180ee1d5978eddf08026e82",
+      "inference/plan_full/TASK-1ab4ad5dc5565c2ff81c.json": "600d825bf876de9f8c795a29e307d7a10f17431054d70212f336ead42a8ac446",
+      "inference/plan_full/TASK-1c1ebe2343383303c150.json": "b1544df6ba97c109e3fcb3d78c02ec7fc7edbd9ed0ba68172d64c372c149004f",
+      "inference/plan_full/TASK-3d25eebb2a3f2d39d1fb.json": "adf0883fedada0061c73fc5f956442748ccd05b0b775c4a03bc19bbbd4da27a3",
+      "inference/plan_full/TASK-3fa2f95ebda87bdddbdb.json": "a43d9e0c0dcde0a4ede341bc6cac3c3de2a570ce9b89fb29e6e727091f36f889",
+      "inference/plan_full/TASK-749063bfce0757369fec.json": "19a612fe93c0bbfa0739a3d5f164dbc2a4890e7d204011aad0b938b473bc665e",
+      "inference/plan_full/TASK-b1b2bfae862c60e0fba4.json": "20abb8baff6f0b21e54f9686eb61d264dfa0a95c8d58e58de8ec2356b0ce0252",
+      "inference/plan_full/TASK-bd0ccc728c522f5555b4.json": "162cbccd06a56534d9c558447b21e3669bc3de13e7a0084df2468d70fa17d4dc",
+      "inference/plan_full/TASK-c786c62196f5f4b6675c.json": "d548269095ed010006beb0f17a6d3048139f6c1466da36d454b85725a249bf1e",
+      "inference/plan_full/TASK-dc826d1a774e30bebb47.json": "b81f6697e4ba91ee7a6fc307bf348d2e25d6e2f6910bc03ee76c875f17a26e3f",
+      "inference/plan_full/TASK-e2eebad502b915abfec8.json": "f8b91542b30bddb7324bb2dfb1cc3b0ad8c04e6d2a5ab10aeb4b394dd5b66696",
+      "inference/plan_full/trajectories.jsonl": "62668a880e689c19fb8ff83e84ef3e3aae78ba9aef732f0939dd49cf25e79dd6",
+      "inference/plan_summary/evaluation.json": "3e9530b99027340b11aa2bbc4d05502d51dbd1187281cadf28f02d0dee69ad29",
+      "inference/plan_summary/TASK-04ddebf85d60bc5ade6c.json": "c6e8ecba7e0cb518a939d91dd75f0290fac4df717dcb0d8059859e1d9355e9ff",
+      "inference/plan_summary/TASK-0da5c10d6476d271eb45.json": "00bf001351131a9e746630657deedf6af74acff9d5df50dc4a13203ba479c3c2",
+      "inference/plan_summary/TASK-1ab4ad5dc5565c2ff81c.json": "0b1a2af5f591304b75bc5445160d1b9d80d23485c272b21d34fb088736e4f0e6",
+      "inference/plan_summary/TASK-1c1ebe2343383303c150.json": "ca9fc73b769c609b9171fd8f5d6f2770be65aea480f0888ec5d058c01e4e6f00",
+      "inference/plan_summary/TASK-3d25eebb2a3f2d39d1fb.json": "412732ca4b092bd1f344d6d376e71cd6bbcfa90a2da3388fd9a1544363af719e",
+      "inference/plan_summary/TASK-3fa2f95ebda87bdddbdb.json": "ea5a9ba9a2d85b7541f2a64aaf3a0ff632742fe3174f7bda1a1a866874066258",
+      "inference/plan_summary/TASK-749063bfce0757369fec.json": "76055a3079792378e5c1fdd9c7312e9314c4654d92217fa4ec5bb0247f28afff",
+      "inference/plan_summary/TASK-b1b2bfae862c60e0fba4.json": "6f86cc5f69e54f04a0a6f81393e406b68efcd7ff9bc41ae05ef61638045e1129",
+      "inference/plan_summary/TASK-bd0ccc728c522f5555b4.json": "0b698fb8c9cd88f00bb21c1bbf961d88d32d643cae917e359050cb19e41fd39b",
+      "inference/plan_summary/TASK-c786c62196f5f4b6675c.json": "1e6f83a1a79c70501ed6b6bc0dfc0f5887e8f7f0449a94d547cf48c7a94e0543",
+      "inference/plan_summary/TASK-dc826d1a774e30bebb47.json": "00611ebf7e8f6ee10431fb2bbecd48b737cb286edc0b0ae7e35cce0fe95b3ba0",
+      "inference/plan_summary/TASK-e2eebad502b915abfec8.json": "ff054cfd44b15154ff84f9c62a58fbf60d92a81769c4a843f5f5f67d64a726ef",
+      "inference/plan_summary/trajectories.jsonl": "372e95b995733d96791371b08b20568ca4fe14fa8861280f0c9fe4d8d8f0ac1d",
+      "inference/plan_summary_bge/evaluation.json": "524f47303531a54e2fa3ec007957424c6c3de0c32997e11e6e74c4b05f03de4e",
+      "inference/plan_summary_bge/TASK-04ddebf85d60bc5ade6c.json": "bd6b35513ee2f0822101c5d236e25247a4fd3abf3bc8f695ec13031cc8f1991f",
+      "inference/plan_summary_bge/TASK-0da5c10d6476d271eb45.json": "7dd1656dda13ecf980dd4d0b00abc4703a5f48085f5909c8487e6e93db9577b3",
+      "inference/plan_summary_bge/TASK-1ab4ad5dc5565c2ff81c.json": "f3eda25a45396e9ebbd8f1dba417c6cd78a8b5de1b4f1037b1619c7e2475ddaa",
+      "inference/plan_summary_bge/TASK-1c1ebe2343383303c150.json": "4710eb2f646ed974b82587dd371a22d8b238f995cd820c3e130d26a976156d9b",
+      "inference/plan_summary_bge/TASK-3d25eebb2a3f2d39d1fb.json": "76b898e01e8a507f132240b1c7335a8914ae2eb5e1d101adc45586a3b1ea14d7",
+      "inference/plan_summary_bge/TASK-3fa2f95ebda87bdddbdb.json": "ddd2f95be4d2f4b4434fe131629a032d048ed7c0ab6e5a0115b600f333bbd1a3",
+      "inference/plan_summary_bge/TASK-749063bfce0757369fec.json": "53cef7f8cd03c614b49298f779de02aa602d25400a159b43e6d69272c8621e77",
+      "inference/plan_summary_bge/TASK-b1b2bfae862c60e0fba4.json": "61cf30a93d955fb062efe2f2733b5d6a0fe96a1c4b0566711b50c8747f99da9e",
+      "inference/plan_summary_bge/TASK-bd0ccc728c522f5555b4.json": "dd17be8097d4e013899f244cc93eb4299028c7b7f947848c0f8c38e130e52f87",
+      "inference/plan_summary_bge/TASK-c786c62196f5f4b6675c.json": "f2af952abd2c652d971ab36df14447e80a242006c8e52c0439ecc4383128c9c6",
+      "inference/plan_summary_bge/TASK-dc826d1a774e30bebb47.json": "bc97803c1f897c53d55f3be8f732bf1cef00ff64a5e77e6f91d45718989ea74c",
+      "inference/plan_summary_bge/TASK-e2eebad502b915abfec8.json": "93a4e78b687e6b133a11879ca40fdc51c2364ff223354ab12a81817ff7864c9b",
+      "inference/plan_summary_bge/trajectories.jsonl": "6d3a3a0ab8cb263cca913d4cb24f4d19a6291eea3acaea0951b4bfd40928ae9d",
+      "inference/plan_window/evaluation.json": "effeb852b25b61e94bdcc2589e86714e37c2b5f57513d034ed2699156001d282",
+      "inference/plan_window/TASK-04ddebf85d60bc5ade6c.json": "4ce9378ee8d336811fd900d32e92f42b42edcd1e6615b81c60b9b67a8bd6e586",
+      "inference/plan_window/TASK-0da5c10d6476d271eb45.json": "260eb08a1126feba420da12736577f0efd65f017c4d27ea60141d08a40fa1ece",
+      "inference/plan_window/TASK-1ab4ad5dc5565c2ff81c.json": "626f3cae7836794fc1e06976e06ee6ccf8a47835598bfb5f47b9a56f70238e92",
+      "inference/plan_window/TASK-1c1ebe2343383303c150.json": "a94cbcca2ebcdc1ad00ddbcccd8c58c4a52a40371c2d652f9a8149bde4a6053d",
+      "inference/plan_window/TASK-3d25eebb2a3f2d39d1fb.json": "0e2f0b8b59f60f9ff0fca5fbd02f02441997f0b47410254233a8634ff9b0e4a9",
+      "inference/plan_window/TASK-3fa2f95ebda87bdddbdb.json": "3b5a67aefe8c5d9b95e5cb596efc71014a8085bd8d561f820c60c1dafb385525",
+      "inference/plan_window/TASK-749063bfce0757369fec.json": "2df9e37c46fd3261d21d73f8c3dbbebcea859096c3bc061f616ffc0d95d5529d",
+      "inference/plan_window/TASK-b1b2bfae862c60e0fba4.json": "4e951a1f40c35f2b3a9dea4eb8fb0338557ca2a214809c5c744256690366c4fc",
+      "inference/plan_window/TASK-bd0ccc728c522f5555b4.json": "68fcb2b55449ae202f1a3fb363d539c0f699700859f5c8e46c0302aa3f7a3298",
+      "inference/plan_window/TASK-c786c62196f5f4b6675c.json": "a470912f83ffd7d0d55a1bb2805a1838f19d25955ec81945e4319949d6674b7b",
+      "inference/plan_window/TASK-dc826d1a774e30bebb47.json": "f3cb2a1905aaaf51b2f9ade213bac4176c547692a627d4493c5438beac024e06",
+      "inference/plan_window/TASK-e2eebad502b915abfec8.json": "64146b7825160ca475e497b47a5440b37e72a5fb61ee7faa866007b90d288bce",
+      "inference/plan_window/trajectories.jsonl": "713eb34d9adc20eaabdd0e725b6c3c1bfa69e880cf20457836531e19afe14ef0",
+      "inference/react_full/evaluation.json": "9634519291228b1eb80549a3c0058a75512c62a89d6e9528cdc3ad394c86cc13",
+      "inference/react_full/TASK-04ddebf85d60bc5ade6c.json": "4f911b119a961a081f8edc45501922e82f1becd6d1722baf26a74d570fa85e14",
+      "inference/react_full/TASK-0da5c10d6476d271eb45.json": "2cc5b289e249731c427eae2d6e574d2b208127fed42f1e446675e5bec13fc55d",
+      "inference/react_full/TASK-1ab4ad5dc5565c2ff81c.json": "3c7a811e28b0abcc9d206df0641b657c03ecf19b6cc6334f6c187533c4fd1403",
+      "inference/react_full/TASK-1c1ebe2343383303c150.json": "32dde10c727c5c7d2d4d2f8a012c89eb857050c3ed2120217e408756891963f7",
+      "inference/react_full/TASK-3d25eebb2a3f2d39d1fb.json": "b72b99ec0b7397b5fec81c10b044c51049930fe65424eab425f238e17280c379",
+      "inference/react_full/TASK-3fa2f95ebda87bdddbdb.json": "f61efcccee7d8adf836e72db36718e40888197d12047a2b3d177b275bcb5bf1a",
+      "inference/react_full/TASK-749063bfce0757369fec.json": "11622802d6ea2b7a0eb48610f25abd29927580f83dacafb803a715ed666bdf05",
+      "inference/react_full/TASK-b1b2bfae862c60e0fba4.json": "68c28cb727fd8fdf4fb7f1c3e59d878a34344d09d0cfb99123f9727daddd49fd",
+      "inference/react_full/TASK-bd0ccc728c522f5555b4.json": "01b0f0895d4128a3f433a9fc58a20f1af66a8cd480073e909c91ae1d18d56d0a",
+      "inference/react_full/TASK-c786c62196f5f4b6675c.json": "7f3ae5d3b8e4fd6b680df10e6a601b4ac42fd47959aca54d2eac2ab35fa1e990",
+      "inference/react_full/TASK-dc826d1a774e30bebb47.json": "1b7aed61ba9d2bc971e1075212965c50fe6670938fd1549a2109586bbec19269",
+      "inference/react_full/TASK-e2eebad502b915abfec8.json": "6d11e237e16468a0ec1a8d0a1f095fba64016ea1c19cb4e343145438db0c6ced",
+      "inference/react_full/trajectories.jsonl": "025ba9719a09be25caf3e877529bc4ca0c7e72229c088dc15dcfd0125c7d6173",
+      "inference/results.md": "1032d43feeb0e74e5c3729936e0423f1e52781406fd90e8948cfa02f76ab1af1",
+      "inference/retrieval_index.json": "836da85c7d7b58cbfd1228f9f7674963dd0bc5cda93b2b02f0786f38a8e6aed5",
+      "inference/retrieval_results.jsonl": "5343a9b42a8710e6e205195f51725c7cd8a6722f5af99ae3aad9a8da7e019150",
+      "inference/run.json": "641b4787f20bb25dfc20b165c13e91ac28eada26d11fa909daa3e3159c5e6835",
+      "inference.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inference.stdout.txt": "2b062df88f1b3da5a4d5f56c68e89ea20b04e4c2130619d404fce93c02cc3801",
+      "run.json": "bf246c9d7864deb8e26267dcc36758640b01acb3d33a5d69e1fa959cb2114cd3",
+      "scaffold.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scaffold.stdout.txt": "5ebf6a6e089b6eb7f8b49781472de6f535cdb1f0ca9cd8fb76ebcea929fb6d6c",
+      "source_manifest.json": "c4ee3a25a26a9a22a12b6a7790efd433c25221f59898fe7591e9847bdc17f8fe",
+      "tests.stderr.txt": "75806ed5e619c343ed66c1250257da232108408e00f28e8f7cb575c4827bb297",
+      "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vllm_platform_preflight.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vllm_platform_preflight.stdout.txt": "36c4254f14589cd05e9009b99cead11f63484e9cbe6cf1b663e658b03f08df7f"
+    }
+  },
+  "tests_run": 245,
+  "source_unchanged_after_formal_run": true,
+  "after_run_note": "new untracked formal reports are expected; source bytes remain unchanged",
+  "formal_coverage": {
+    "split": "test",
+    "tasks": 12,
+    "arms": 5,
+    "episodes": 60
+  },
+  "assets_after_formal": {
+    "bge": {
+      "files_sha256": {
+        "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      },
+      "license": "mit",
+      "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d",
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620"
+    },
+    "qwen": {
+      "files_sha256": {
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "license": "apache-2.0",
+      "manifest_sha256": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "tokenizer": [
+      {
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+        "path": "LICENSE",
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "size_bytes": 11343
+      },
+      {
+        "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94",
+        "path": "README.md",
+        "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "size_bytes": 4917
+      },
+      {
+        "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+        "path": "config.json",
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "size_bytes": 660
+      },
+      {
+        "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+        "path": "generation_config.json",
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "size_bytes": 242
+      },
+      {
+        "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "path": "merges.txt",
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size_bytes": 1671839
+      },
+      {
+        "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+        "path": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size_bytes": 7031645
+      },
+      {
+        "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+        "path": "tokenizer_config.json",
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "size_bytes": 7305
+      },
+      {
+        "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "path": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size_bytes": 2776833
+      }
+    ],
+    "torch_wheel": {
+      "sha256": "d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d",
+      "size_bytes": 2770971557
+    }
+  },
+  "exit_code": 0,
+  "orchestrator_unchanged": true,
+  "finished_at": "2026-12-10T23:00:31.918355+08:00",
+  "artifacts_sha256": {
+    "before_formal_git_status.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before_formal_git_status.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checkout.stderr.txt": "5febe41ddd8f42378cca158aa7578b2a5b41c39798b0d915012999a01a1f997d",
+    "checkout.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clone.stderr.txt": "09c6148b33502598597d9aa4477b15461979ee0a6fa52fd5eef8828e4d7bf2b6",
+    "clone.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/after.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/after.stdout.txt": "4d175e8a6e1f28c1b20d370ac2d8da31ce9dd2289eb8084ab42ccfe89e71017c",
+    "environment/before.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/before.stdout.txt": "47cbcc162124e7d700b8c086fcd93ac52848714eab130bfa28b9d3bdf324536b",
+    "environment/cuda_probe.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/cuda_probe.stdout.txt": "a1f57cd49342a216b0604f6ba8752f4eea457ce5fb5607a90d5034666400b853",
+    "environment/day5.lock.executed.txt": "ffe9329ced64a3b5c9b8fbbc30391b8573ad12c81d2a04e555f3a2be6745d07f",
+    "environment/install.lock.txt": "b8352cf02c7df9374afd6ebcad885873f84f447742b7d5fece144b3f60197871",
+    "environment/install.stderr.txt": "a9c3b8999b7053fe436518593f1a8bce18941dbfc7ed017dc9671ac8c5584586",
+    "environment/install.stdout.txt": "b2d8c777458946d205241c0964d184bebc0f1d3b873567a8418d0f39b9e1d7fc",
+    "environment/pip_check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/pip_check.stdout.txt": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "environment/run.json": "66b1f887d1d7e772ad7b2cfc79f4cc7970d24adeb0c764c3cf00e30886dc97c0",
+    "environment/setup_day5.executed.py": "5fa6af113e074728259422bcd6e254d7ef6569949b7ba5a98f92a68ae164969d",
+    "environment/venv.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/venv.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment.stdout.txt": "3d24ce5e7d547710d7e0a62f65aa3325fd230f3baaee951aafad57766dbff484",
+    "formal_run.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal_run.stdout.txt": "b5692a4487860f3eddb09d74002326930a97633ebe772d6737169f4db9a6c399",
+    "ignored_clone_location.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ignored_clone_location.stdout.txt": "3db03119c8867258cbcd83ac84959c0fb8af133c78235d2a237ede8d29be5203",
+    "sources_after_formal.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources_after_formal.stdout.txt": "c757b05f6ba93147db5725e9081475c3d4e483e455f6c23eab810641d21a8cdf",
+    "sources_before_formal.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources_before_formal.stdout.txt": "c757b05f6ba93147db5725e9081475c3d4e483e455f6c23eab810641d21a8cdf",
+    "verify_copied_assets.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_copied_assets.stdout.txt": "063d42ce633bc9c85b6bf24891f5c9e2b2fc15b82d6abd21e31fdb557bb2233c",
+    "verify_day5_clone.executed.py": "83dc74ea903029e68c6e84eada190a9444439a3c305911fd2fea47c1deb8c321",
+    "verify_final_assets.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_final_assets.stdout.txt": "063d42ce633bc9c85b6bf24891f5c9e2b2fc15b82d6abd21e31fdb557bb2233c",
+    "verify_source_assets.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_source_assets.stdout.txt": "063d42ce633bc9c85b6bf24891f5c9e2b2fc15b82d6abd21e31fdb557bb2233c"
+  }
+}

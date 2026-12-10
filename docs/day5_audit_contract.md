@@ -1,11 +1,11 @@
 # Day 5 独立证据审计合同
 
-实际编写日期：2026-12-10。入口为 [audit_day5_evidence.py](../scripts/audit_day5_evidence.py)。本文件描述验收方法，**不表示正式审计已经执行或通过**；实际结果以新的 `audit_result.json` 为准。
+实际编写与执行日期：2026-12-10。入口为 [audit_day5_evidence.py](../scripts/audit_day5_evidence.py)。对正式 run `20261210T225753216064+0800-day5` 的[本次审计](../reports/runs/day5-evidence-audit/audit_result.json)已执行完成，**13/13 检查通过、退出 0**。代码 A 为 `466b946ade1f26bbd496d60df194062f68ebd56b`，完整上下文见[正式实验](experiments/20261210T225753216064+0800-day5.md)。通过的是证据一致性检查，五组模型任务成功率仍各为 0/12。
 
 ## 入口与输出
 
 ```powershell
-.venv-day5/Scripts/python.exe scripts/audit_day5_evidence.py --run reports/runs/<实际正式Day5目录>/run.json --output reports/runs/<新的审计目录>
+.venv/Scripts/python.exe scripts/audit_day5_evidence.py --run reports/runs/<实际正式Day5目录>/run.json --output reports/runs/<新的审计目录>
 ```
 
 `--run` 接收正式 `record_day5.py` 的 `run.json` 或所在目录。`--output` 必须不存在，且不能位于被审计输入目录内。每次使用新目录，不覆写前次失败。加载失败或检查失败也保存错误；正常审计全部通过返回 0，有失败返回 1，非法 CLI/已存在输出目录返回 2。
@@ -31,6 +31,20 @@
 | 13. 输入未变 | 审计前后输入运行目录字节完全一致 |
 
 源码 A 的全部文档也核对 Git blob。结果提交 B 可以更新 README/docs，因此审计列出当前非执行文档差异，不将它们冒充运行时字节；可执行输入变动仍使检查失败。只有源码身份检查通过后才导入项目的业务 replay、任务校验和工具 Schema。
+
+## 本次实际执行
+
+实际开始 `2026-12-10T23:01:36.758167+08:00`，结束 `2026-12-10T23:01:44.759415+08:00`，约 8.00 秒。通过 Python `subprocess.run(capture_output=True, timeout=300)` 执行以下命令，完成后将原始 [stdout.txt](../reports/runs/day5-evidence-audit/stdout.txt) 和 [stderr.txt](../reports/runs/day5-evidence-audit/stderr.txt)写入审计目录；分别为 507 和 0 字节。该输出目录已经存在，不能直接重跑覆盖：
+
+```powershell
+.venv/Scripts/python.exe -B scripts/audit_day5_evidence.py --run reports/runs/20261210T225753216064+0800-day5/run.json --output reports/runs/day5-evidence-audit
+```
+
+[audit_result.json](../reports/runs/day5-evidence-audit/audit_result.json)逐项保存上表十三项的 `passed=true` 与明细：99 个源码 Git blob、115 个产物、七步骤和 245 项测试、Day 3 的 13 文件与 summary、Day 4 的 11 文件均核对通过；本机实际读取了 Qwen 九文件和 BGE 七文件核验散列。
+
+五组每组十二个 test 任务，共六十次尝试，没有遗漏失败；重新回放后五组严格成功仍各为 0/12。核对 116 次模型调用的原始输出和用量汇总，保留 33 个非法 JSON 输出；输入合计 160,779 tokens、生成合计 4,005 tokens。116 次消息按实际时序精确重建；阶段约束通过 AST 读取 `PHASE_INSTRUCTIONS` 字面量并按公开 phase/planner 分支选择，没有导入 runtime 自证。检索独立重算 512 维保存向量的点积与排序，包括十二条固定查询及二十六条 episode 查询；固定查询 Recall@6 为 12/12。输入在审计前后未变。
+
+本次没有网络、模型 forward、训练或重新克隆。正式推理本身的[新克隆记录](../reports/runs/day5-clean-clone/run.json)另行保存；使用新环境和复用后重新验哈希的资产，不与本次审计混称为第二次 GPU 推理。
 
 ## 真实边界
 
