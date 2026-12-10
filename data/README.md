@@ -1,6 +1,8 @@
 # 数据契约与隔离
 
-**当前状态：Day 4 在 Day 3 已验证数据上实现离线 SFT 输入准备。** 使用真实固定版 Qwen tokenizer 生成训练 labels，实际模型推理、SFT/DPO、API、BGE、LLM Judge 仍延期。运行结果以[实验记录](../docs/experiments/README.md)为准；不把分词成功写成模型训练成绩。
+**Day 5 继续复用固定 Day 3 任务，并新增真实模型推理入口。** 历史 Day 4 已实现真实 tokenizer 的 SFT 输入准备；SFT/DPO、API 合成与 LLM Judge 仍未运行。Day 5 使用原始指令模型输出，BGE仅用于工具发现，不将其称为 Day 3 轨迹语义去重。运行结果以[实验记录](../docs/experiments/README.md)为准。
+
+Day 5 正式消融每组使用相同12个test任务（3个语义族各4变体），五组共60次尝试，不能称60个独立任务或200条独立评测。开发仅从train选择，真实后续用户回复仍由harness在相应clarify之后提供。检索目录54文档和12查询是原创合成压力夹具；6个可执行工具，48个不可执行的发现文档。模型权重/依赖与生成记录通过固定清单和源码关联。
 
 [shop_state.json](samples/shop_state.json) 和[版本清单](manifests/shop_state.v1.json)保留为 Day 2 开发夹具。Day 3 每个任务由生成器构造独立 fixture，不把这个已用于开发的固定样例当作独立泛化测试集。
 

@@ -1,0 +1,244 @@
+{
+  "_id": "64fff595990aaba7bb312c5e",
+  "id": "BAAI/bge-small-zh-v1.5",
+  "private": false,
+  "pipeline_tag": "feature-extraction",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "pytorch",
+    "safetensors",
+    "bert",
+    "feature-extraction",
+    "zh",
+    "arxiv:2310.07554",
+    "arxiv:2309.07597",
+    "license:mit",
+    "text-embeddings-inference",
+    "endpoints_compatible",
+    "deploy:azure",
+    "region:us"
+  ],
+  "downloads": 1588815,
+  "likes": 164,
+  "modelId": "BAAI/bge-small-zh-v1.5",
+  "author": "BAAI",
+  "sha": "7999e1d3359715c523056ef9478215996d62a620",
+  "lastModified": "2023-10-12T03:35:59.000Z",
+  "gated": false,
+  "disabled": false,
+  "mask_token": "[MASK]",
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "BertModel"
+    ],
+    "model_type": "bert",
+    "tokenizer_config": {
+      "unk_token": "[UNK]",
+      "sep_token": "[SEP]",
+      "pad_token": "[PAD]",
+      "cls_token": "[CLS]",
+      "mask_token": "[MASK]"
+    }
+  },
+  "cardData": {
+    "license": "mit",
+    "language": [
+      "zh"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModel",
+    "pipeline_tag": "feature-extraction",
+    "processor": "AutoTokenizer"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "1_Pooling/config.json",
+      "blobId": "e25f4f3261cf0c6156611f5b5fdba0825859f4f3",
+      "size": 190
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "20e39cd51a31d3afb1d003a9a4239f527530b1c0",
+      "size": 27670
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "f79ec8dfc5812a1d5d7d2e69253eb9054be2246d",
+      "size": 776
+    },
+    {
+      "rfilename": "config_sentence_transformers.json",
+      "blobId": "dcb0c0d97d09b930d13600b1a773ddb27e441aab",
+      "size": 124
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "f0a3ffbd80eb817ece290d57976319a542d3ce00",
+      "size": 95827648,
+      "lfs": {
+        "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "size": 95827648,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "modules.json",
+      "blobId": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43",
+      "size": 349
+    },
+    {
+      "rfilename": "pytorch_model.bin",
+      "blobId": "f595ed80fd2b7f0241dcdf0cc5d91b9cb203a1dd",
+      "size": 95842633,
+      "lfs": {
+        "sha256": "7c5fe667bbed05dc10e246e229b701ad266fe4d95ab946e9e5aa402056611b88",
+        "size": 95842633,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "sentence_bert_config.json",
+      "blobId": "ea85692bff64b0d1917833c31ddbca8ab10f5455",
+      "size": 52
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "size": 125
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "cdb3043fc938fc918c06e66cf704c2ba58f88747",
+      "size": 439125
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "3a59388f0fd1bd22dec2ce7902c1be8e1fb84107",
+      "size": 367
+    },
+    {
+      "rfilename": "vocab.txt",
+      "blobId": "ca4f9781030019ab9b253c6dcb8c7878b6dc87a5",
+      "size": 109540
+    }
+  ],
+  "spaces": [
+    "mteb/leaderboard",
+    "fastgpu/vram-and-gpu-cost-calculator",
+    "embedl/hfviewer",
+    "mteb/leaderboard_legacy",
+    "emanforhelp/model-pulse",
+    "lightmate/llm-chatbot",
+    "SmileXing/leaderboard",
+    "silk-road/ChatHaruhi-Needy",
+    "silk-road/Zero-Haruhi-50_Novels-Playground-API",
+    "abidlabs/mteb-leaderboard",
+    "malvika2003/openvino_notebooks",
+    "adamtobegreat/Mega_QA",
+    "maxpar1/leaderboard",
+    "ZhihuYinban/ZhiHuYinBan-CareAI-Demo",
+    "dalek1213/audio-dsp-agent",
+    "bluegum/eldercare-rag",
+    "dzha0118/termprep",
+    "Thunder-mas/ai-personal-chef",
+    "liangran0103/agentic-rag-medical-cdss",
+    "yantaotang/resume_analyzer",
+    "proaugust/cur_index",
+    "knight-gt/ai-guide-cloud",
+    "ChongLixupt/sci-paper-generator",
+    "Wesleycode/scene-detection",
+    "silk-road/Zero-Haruhi-50_Novels-Playground",
+    "silk-road/ChatHaruhi-Qwen118k-Extended",
+    "JiangYH/ChatWorld",
+    "silk-road/Zero-Haruhi",
+    "neoguojing/rag",
+    "JiakaiDu/RAG_Test",
+    "silk-road/Idiot-Cultivation-System",
+    "hhhwmws/test_Idiot-Cultivation-System",
+    "retopara/ragflow",
+    "sq66/leaderboard_legacy",
+    "Starowo/ragflow",
+    "yanciyuyu/1",
+    "Chengyanci/11",
+    "n8n-1/8",
+    "reader-1/1",
+    "dddqaz123/mcut-rag-api",
+    "dddqaz123/mcut-rag-api-v2",
+    "lake-synctv/leaderboard",
+    "shiwan7788/leaderboard-uni",
+    "Catwhim/insurance-rag-demo",
+    "leon783729/Medical-Agent-RAG",
+    "hcy276/chat",
+    "Jumpeng/TelegramBot",
+    "Jumpeng/oraclex-bot",
+    "adamtobegreat/readFromHf",
+    "Yzz04/demo",
+    "Andy0830/Document-recognition-system",
+    "fdbw/fzd8",
+    "fdbw/RAGbot",
+    "fdbw/fzd11",
+    "maru979/teacher",
+    "THHXXX/knowledge-bot",
+    "pcreem/simRAG",
+    "GuoxueSJTU/poetry-prism",
+    "leonsimon23/health-rumor-detector",
+    "dddqaz123/MCUT_RAG",
+    "DT-17/tax_ai",
+    "hsuwill000/Gemma-3-TAIDE-12b-With-Search",
+    "BJX412826/meihuayishu",
+    "yminghao/JudicialYuanAPI",
+    "ni1101/research-agent",
+    "hmsj2050/JNU-Finance-Engine",
+    "wcc-3550/hello",
+    "WenBo5/ecommerce-ai-assistant",
+    "xunwei/rag-fitness-coach",
+    "Zzz1937/My-Academic-RAG-Agent",
+    "Skystmm/sky_embedding",
+    "vcwlily/code-rag-assistant",
+    "Wuzhehao/code-rag-assistant",
+    "SpinachLove/code-rag-assistant",
+    "zzz235/ai-rewrite-api",
+    "ghh1125/deep-searcher",
+    "jojostarking/legal-rag-assistant",
+    "kko12/spam-detector",
+    "Mamihla/finance-agent",
+    "cenqingfuliu/AI_CRM_Gemini",
+    "Toadied/agent",
+    "wang-run/rag-cook-1",
+    "FANnnnasasasa/gis-intelligent-system",
+    "YogPandya/personal-rag-backend",
+    "2045max/faq-bot",
+    "hhyz/Leaderboard",
+    "kiedistv/leaderboard",
+    "wanghengyi/qa-matcher",
+    "E1owen/yuan_gui_tong",
+    "asklLin/quote-finder",
+    "qiaosong88/leaderboard",
+    "myu2331/rag-assistant",
+    "pgika/quxuemiao",
+    "ArtemBolgov/leaderboard",
+    "pf2-grimoire/pf2-oracle",
+    "eglaric/RAG-test",
+    "innofacisteven/LlamaIndexRetrieval",
+    "hungryb/offer-catcher-agent-v3",
+    "innofacisteven/LlamaParse",
+    "100Stephen001/digital-persona"
+  ],
+  "createdAt": "2023-09-12T05:22:29.000Z",
+  "safetensors": {
+    "parameters": {
+      "I64": 512,
+      "F32": 23953920
+    },
+    "total": 23954432
+  },
+  "usedStorage": 191670281
+}

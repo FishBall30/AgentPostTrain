@@ -1,0 +1,81 @@
+{
+  "started_at": "2026-12-10T13:09:58.806549+00:00",
+  "status": "failed",
+  "steps": [
+    {
+      "name": "venv",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5"
+      ],
+      "started_at": "2026-12-10T13:09:58.807128+00:00",
+      "stdout": "venv.stdout.txt",
+      "stderr": "venv.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T13:10:01.248431+00:00"
+    },
+    {
+      "name": "before",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-c",
+        "import sys,json,importlib.metadata as m;print(json.dumps({\"prefix\":sys.prefix,\"version\":sys.version,\"packages\":dict(sorted((d.metadata[\"Name\"],d.version) for d in m.distributions()))}))"
+      ],
+      "started_at": "2026-12-10T13:10:01.248877+00:00",
+      "stdout": "before.stdout.txt",
+      "stderr": "before.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-10T13:10:01.353788+00:00"
+    },
+    {
+      "name": "resolve",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--only-binary=:all:",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--cert",
+        "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--dry-run",
+        "--ignore-installed",
+        "--report",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day5-environment\\20261210T130958805583Z\\resolver.json",
+        "torch @ https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-win_amd64.whl#sha256=d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d",
+        "transformers==4.57.6",
+        "tokenizers==0.22.2",
+        "numpy==2.5.5",
+        "safetensors==0.8.0",
+        "huggingface-hub==0.36.0",
+        "Jinja2==3.1.6"
+      ],
+      "started_at": "2026-12-10T13:10:01.354677+00:00",
+      "stdout": "resolve.stdout.txt",
+      "stderr": "resolve.stderr.txt",
+      "exit_code": 4294967295,
+      "finished_at": "2026-12-10T13:21:03.996467+00:00"
+    }
+  ],
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "purpose": "Qwen and BGE inference only; no training",
+  "tls_verification": true,
+  "ca_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "before": {
+    "prefix": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5",
+    "version": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "packages": {
+      "pip": "26.1.2"
+    }
+  },
+  "exit_code": 1,
+  "error": {
+    "type": "RuntimeError",
+    "message": "resolve failed; logs preserved"
+  },
+  "finished_at": "2026-12-10T13:21:03.996895+00:00"
+}

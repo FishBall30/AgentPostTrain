@@ -1,0 +1,2 @@
+Collecting torch @ https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-win_amd64.whl#sha256=d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d
+  Downloading torch-2.11.0%2Bcu128-cp314-cp314-win_amd64.whl (2771.0 MB)

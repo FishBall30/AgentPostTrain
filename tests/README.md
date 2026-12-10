@@ -1,5 +1,9 @@
 # 已实现测试
 
+Day 5 新增真实沙箱驱动的运行时测试、HTTP适配器边界、HTTP→runtime→sandbox→replay 集成、摘要恢复关联、检索排名与可执行边界、资产完整性、分块下载与恢复，以及六个算法的独立枚举校验。HTTP服务和向量fixture均有明确身份，**不代表Qwen/BGE或vLLM的模型实验**；真实模型结果由`run_day5.py`另行保存。
+
+未知提交恢复覆盖：原始提交丢响应后，相同请求再次遇到失败仍保留原幂等载荷；不能换键或用无关变更解除pending。类型、格式、依赖循环、预算、无来源参数、错误JSON与超时均验证失败路径。
+
 ```powershell
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```

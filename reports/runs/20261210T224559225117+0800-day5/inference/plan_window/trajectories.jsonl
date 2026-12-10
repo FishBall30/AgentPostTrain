@@ -1,0 +1,3 @@
+{"schema_version": 1, "trajectory_id": "RUNTIME-24e185916e0c366da5541b6d", "task_id": "TASK-df1db8ccb538dc3f84d2", "producer": "external_candidate", "events": [], "final_state_sha256": "5c99467a61e07b776c3f0f4c53229d91582c70e6cd8314bc2e129cc6065f44f0"}
+{"schema_version": 1, "trajectory_id": "RUNTIME-ee5f27cc465edee1c0b824eb", "task_id": "TASK-1b3c26e90c9b003011eb", "producer": "external_candidate", "events": [], "final_state_sha256": "f933abef35ff0f0c75af25139115ce4e43ab1f7b16c2dbf514c408acd0905951"}
+{"schema_version": 1, "trajectory_id": "RUNTIME-a6e16cf459e95005969a2e07", "task_id": "TASK-c60d3648f64d26906089", "producer": "external_candidate", "events": [], "final_state_sha256": "b2096af57b9eeec02448b3dd1c6730b7760bd14ee06625015b272462feeb7c60"}

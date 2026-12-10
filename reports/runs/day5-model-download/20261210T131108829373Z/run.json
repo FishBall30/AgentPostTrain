@@ -1,0 +1,94 @@
+{
+  "started_at": "2026-12-10T13:11:08.830154+00:00",
+  "status": "running",
+  "tls_verification": true,
+  "models": {},
+  "steps": [
+    {
+      "model": "qwen",
+      "file": "config.json",
+      "started_at": "2026-12-10T13:11:10.392152+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+      "action": "downloaded_verified",
+      "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "size_bytes": 660,
+      "finished_at": "2026-12-10T13:11:14.279599+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "generation_config.json",
+      "started_at": "2026-12-10T13:11:14.279934+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json",
+      "action": "downloaded_verified",
+      "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "size_bytes": 242,
+      "finished_at": "2026-12-10T13:11:17.133751+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "tokenizer.json",
+      "started_at": "2026-12-10T13:11:17.134174+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json",
+      "action": "downloaded_verified",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "size_bytes": 7031645,
+      "finished_at": "2026-12-10T13:11:32.367039+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "tokenizer_config.json",
+      "started_at": "2026-12-10T13:11:32.367291+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json",
+      "action": "downloaded_verified",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "size_bytes": 7305,
+      "finished_at": "2026-12-10T13:11:35.290216+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "merges.txt",
+      "started_at": "2026-12-10T13:11:35.290505+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/merges.txt",
+      "action": "downloaded_verified",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "size_bytes": 1671839,
+      "finished_at": "2026-12-10T13:11:41.788148+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "vocab.json",
+      "started_at": "2026-12-10T13:11:41.788488+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/vocab.json",
+      "action": "downloaded_verified",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "size_bytes": 2776833,
+      "finished_at": "2026-12-10T13:11:49.599755+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "LICENSE",
+      "started_at": "2026-12-10T13:11:49.599973+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE",
+      "action": "downloaded_verified",
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "size_bytes": 11343,
+      "finished_at": "2026-12-10T13:11:53.183988+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "README.md",
+      "started_at": "2026-12-10T13:11:53.184186+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md",
+      "action": "downloaded_verified",
+      "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "size_bytes": 4917,
+      "finished_at": "2026-12-10T13:11:56.046655+00:00"
+    },
+    {
+      "model": "qwen",
+      "file": "model.safetensors",
+      "started_at": "2026-12-10T13:11:56.046843+00:00",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors"
+    }
+  ]
+}

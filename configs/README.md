@@ -1,5 +1,11 @@
 # 配置约定
 
+## Day 5 推理与消融
+
+[day5.json](day5.json)固定原始 Qwen 指令模型身份、CUDA BF16、greedy、seed=20261210、总上下文8192（含最多512新token）、每任务最多12个执行回合、8个计划步骤、相同工具载荷最多2次、BGE Top-6及五个实验组。运行前固定配置，观察 test 结果后不能悄悄调参覆盖原运行。
+
+正式默认完整 test split；开发可 `--split train --limit 3`，选择每语义族首个任务后按源顺序补足，实际任务 ID 与 effective_selection 单独记录，不能冒称完整12任务评测。所有变更使用新输出目录。
+
 Day 2 的业务输入位于 `data/samples/shop_state.json`；工具参数 Schema 和服务费常量随源码版本管理。`Sandbox(..., max_calls=32)` 是会话预算入口，演示显式使用 32；`record_run.py --timeout` 是检查进程的运行上限。
 
 Day 3 的离线入口 `scripts/run_day3.py` 显式读取 `--output`、`--seed`（默认 20261206）和 `--variants-per-family`（默认 4）。`tasks.py` 冻结九个 family 的 split/难度映射，任务契约版本为 `day3-v1`；每任务预算固定为 16 次工具调用、40 个事件、最多一次策略重试。`no_retry` 对照禁用重试，其他任务与环境相同。

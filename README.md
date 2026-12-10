@@ -1,10 +1,37 @@
 # AgentPostTrain
 
+## Day 5：推理架构与真实 GPU 实验
+
+2026-12-10 开始启用独立 GPU 环境：固定 Qwen2.5-1.5B-Instruct 原始指令模型、BGE 中文检索、Plan-and-Execute、滑窗和结构化摘要、受限 JSON 动作执行与回放验证。当前版本的训练状态仍是 **未运行项目 SFT/DPO**。原计划的微调后模型/vLLM服务、吞吐对照、训练曲线不与本地推理混称。
+
+```mermaid
+flowchart LR
+    U[公开用户请求] --> R[BGE 候选工具检索]
+    R --> P[Planner 结构化步骤与依赖]
+    P --> E[Executor 单个 JSON 动作]
+    M[窗口与已观察状态摘要] --> E
+    E --> V[动作 / 来源 / 预算 / 幂等门禁]
+    V --> S[六工具有状态沙箱]
+    S --> M
+    E --> L[真实请求响应与失败轨迹]
+    L --> A[独立初始状态回放与消融汇总]
+```
+
+- [逐步实现与复现教程](docs/day5_walkthrough.md)：完整 Day 5 清单、五组消融与平台边界。
+- [DPO / GRPO / ReAct 阅读笔记](docs/day5_reading_notes.md)、[面试 STAR 与学习模板](docs/day5_interview.md)、[六个算法实现与手推练习](docs/day5_algorithms.md)。
+- `configs/day5.json` 固定模型、预算和五组实验；实验结论以 [实验索引](docs/experiments/README.md) 中的正式记录为准。单元测试的脚本后端和 HTTP 夹具不算模型成绩。
+- 本机没有 WSL/Linux；`serve_day5.py` 会保存真实平台阻塞。HTTP 兼容接口已经实现，但未部署 vLLM。
+- 检索目录为 **54 份文档，6 个可执行工具 + 48 份发现阶段干扰文档**；不会以文档数量冒充可执行工具数量。
+
+真实开发运行已经完成：25 项依赖的独立 CUDA 环境、BGE GPU 编码，以及两轮 train 子集的五组 Qwen 推理。两轮各组均为 **0/3 严格任务成功**；第二轮只根据 train 反馈强化阶段指令，仍保留 JSON、参数和重复步骤失败。245 项工程测试通过不等于模型业务能力达标。[开发证据与失败记录](docs/daily/2026-12-10-day5.md)已保留；正式 test 评测将在冻结代码后执行。
+
+下文 Day 2–4 数据与状态描述的是各自历史阶段，供证据追溯。
+
 面向受控模拟业务的工具调用数据、执行验证与后训练学习项目。
 
-**当前阶段：Day 4 离线 SFT 输入准备。实际开发日期：2026-12-07。** 在已验证的六工具沙箱与 Day 3 轨迹上，实现消息构造、真实 Qwen tokenizer 编码、逐 assistant 回合 loss mask、右侧 padding 和偏好可用性审计。本轮继续此前“模型实验配置后再运行”的选择；未下载模型权重，未执行模型 forward、LoRA/SFT/DPO 或模型基线。原十天计划中的训练与消融尚未完成。运行证据以[实验索引](docs/experiments/README.md)为准。
+**Day 4 历史阶段：离线 SFT 输入准备，实际开发日期为 2026-12-07。** 当时在已验证的六工具沙箱与 Day 3 轨迹上，实现消息构造、真实 Qwen tokenizer 编码、逐 assistant 回合 loss mask、右侧 padding 和偏好可用性审计。该阶段延续“模型实验配置后再运行”的选择，未下载模型权重、执行模型 forward 或 LoRA/SFT/DPO；Day 5 推理进展见本页顶部与[实验索引](docs/experiments/README.md)。
 
-## Day 4 当前范围
+## Day 4 历史交付范围
 
 - 只接收通过真实回放且关联正确的轨迹，消息不包含私有 goal、fault 或尚未发生的用户补参；工具定义与沙箱同源。
 - 固定官方 `Qwen/Qwen2.5-1.5B-Instruct` tokenizer/profile revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`，八文件约 11.5 MB；[清单与哈希](data/manifests/qwen_tokenizer.json)可查。Windows x64 Python 3.14 的 [20 项固定依赖](requirements/day4.lock.txt)不包含 torch。
@@ -13,7 +40,7 @@
 
 [Day 4 正式记录](reports/runs/20261207T122854613770+0800-day4/run.json)绑定代码 A `61e58b3af15acb8eeecd4ae9d8dca7b08bb890c7`：146 项测试通过；12 个 train 对话转换为 68 个 assistant 回合样本，监督 3,927 个 token，输入共 111,227 个 token，单例长度 1,100–2,475，编码拒绝 0。输入总量包含各回合重复历史，68 例不等于 68 个独立任务。[全新 GitHub 克隆、新环境、新 tokenizer 下载](reports/runs/day4-clean-clone/run.json)完成，11 个准备产物与开发运行逐字节一致。
 
-**训练样本人工 review 仍为 pending；没有模型 forward 或训练。** 实际统计见[正式 summary](reports/runs/20261207T122854613770+0800-day4/dataset/summary.json)，原理、命令与面试追问见 **[Day 4 SFT 输入讲解](docs/day4_walkthrough.md)**。
+**训练样本人工 review 仍为 pending；Day 4 未执行模型 forward 或训练。** 该阶段统计见[正式 summary](reports/runs/20261207T122854613770+0800-day4/dataset/summary.json)，原理、命令与面试追问见 **[Day 4 SFT 输入讲解](docs/day4_walkthrough.md)**。
 
 [独立审计](reports/runs/day4-evidence-audit/audit_result.json)的 10 项检查全部通过：不调用项目 encoder/msg builder 来复核自身，直接用官方 tokenizer 重算训练 token/labels，并核对来源、消息时序、padding 与偏好隔离。完整说明见[正式实验](docs/experiments/20261207T122854613770+0800-day4.md)。
 
@@ -23,7 +50,7 @@
 
 36 个原创任务形成 220 个参考/负对照候选；L1 拒绝 28，L2 拒绝 120，精确去重 36，保留 36（每 split 12）。脚本 reference 严格成功 36/36，no_retry 为 32/36；test 分别 12/12、8/12。保留故障失败与原始观察，**不是 LLM 成绩或人工审核清洗精度**。完整分母及局限见实验报告。
 
-## 先运行，再阅读
+## Day 2–4 历史入口
 
 Day 2/3 离线业务管线仅用 Python 标准库和 Git。Day 4 新增真实 tokenizer 依赖，需要仓库虚拟环境；仍无需 GPU、API Key 或模型权重。当前实测解释器为 Windows x64 Python 3.14.6；Day 4 锁文件针对这一平台的 Python 3.14，不能直接视为其他平台已经验证。
 
@@ -103,7 +130,7 @@ python scripts/run_day3.py --output reports/runs/day3-manual --seed 20261206 --v
 
 Day 4 开发归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --allow-dirty`，记录源码快照和真实退出码。正式归档使用同命令但不加 `--allow-dirty`，要求干净源码；覆盖全套测试、Day 2 演示、Day 3 行为回归、输入准备和骨架检查。Day 3 summary 仅允许源码哈希字段更新，其余行为保持一致。
 
-本轮正式流程已完成：代码 A 推送后，[verify_day4_clone.py](scripts/verify_day4_clone.py) 新克隆 A、新建环境、新下载 tokenizer，在干净克隆内归档，并与开发产物逐文件比较。必填参数为 `--code-commit`、`--reference-run`、`--output`、`--ca-bundle`；[实际运行记录](reports/runs/day4-clean-clone/run.json)为 completed/exit 0，11 个产物全部一致，正式运行前后源码未变。详情见 [Day 4 教程](docs/day4_walkthrough.md)。
+Day 4 正式流程已完成：代码 A 推送后，[verify_day4_clone.py](scripts/verify_day4_clone.py) 新克隆 A、新建环境、新下载 tokenizer，在干净克隆内归档，并与开发产物逐文件比较。必填参数为 `--code-commit`、`--reference-run`、`--output`、`--ca-bundle`；[实际运行记录](reports/runs/day4-clean-clone/run.json)为 completed/exit 0，11 个产物全部一致，正式运行前后源码未变。详情见 [Day 4 教程](docs/day4_walkthrough.md)。
 
 以下保留 Day 2/3 历史入口：
 
@@ -141,6 +168,12 @@ Day 3 归档器运行测试、Day 2 演示回归、离线管线、独立重建�
 | [sft_messages.py](src/agentposttrain/sft_messages.py) | 回放后消息构造、私有信息隔离与偏好审计 |
 | [sft_encoding.py](src/agentposttrain/sft_encoding.py) | 官方模板边界、逐回合 labels、padding 与解析 CE 检查 |
 | [tokenizer_assets.py](src/agentposttrain/tokenizer_assets.py) | 固定官方资产校验、本地 tokenizer 加载 |
+| [runtime.py](src/agentposttrain/runtime.py) | 结构化 Planner、执行门禁、预算及完整失败轨迹 |
+| [memory.py](src/agentposttrain/memory.py) | 全历史、滑窗、带来源的确定性状态摘要 |
+| [retrieval.py](src/agentposttrain/retrieval.py) | 固定 BGE 编码、54 文档 Top-K 与可信工具过滤 |
+| [inference.py](src/agentposttrain/inference.py) | 本地 CUDA 与 HTTP 后端、严格 JSON 和真实调用记录 |
+| [model_assets.py](src/agentposttrain/model_assets.py) | 模型文件白名单、版本和逐文件 SHA-256 校验 |
+| [interview_algorithms.py](src/agentposttrain/interview_algorithms.py) | Day 5 五组题的六个实现 |
 | [test_sandbox.py](tests/test_sandbox.py) | 业务契约与边界测试 |
 | [test_demo.py](tests/test_demo.py) | 真实 CLI 退出码与输出保护测试 |
 | [数据说明](data/README.md) | Day 3 任务/轨迹合同及后续模型数据要求 |
@@ -153,14 +186,16 @@ Day 3 归档器运行测试、Day 2 演示回归、离线管线、独立重建�
 | 六工具受控业务模拟器与异常测试 | 已实现，运行结果见实验索引 |
 | 原创合成状态样例 | 已提供；是开发夹具，不是独立测试集 |
 | 任务契约、分组隔离、回放清洗及脚本对照 | Day 3 已实现；实际验证与计数见实验索引 |
-| 多轮补参和故障恢复 | 固定回复与脚本策略；没有模型驱动的用户模拟器或 Planner |
+| 多轮补参和故障恢复 | 固定用户回复；Day 5 新增模型驱动 Planner 与执行器，实际成功率查正式记录 |
 | API 合成、BGE 语义去重、LLM Judge | 明确延期，等待模型与运行配置 |
 | 真实 Qwen tokenizer 与 SFT 输入编码 | Day 4 正式 146 项测试与新克隆复现通过；人工 review pending |
-| Qwen 模型基线 / SFT / DPO 对比 | 未运行；无权重、无 forward、无训练效果声明 |
+| 原始 Qwen Instruct 的五组推理对照 | Day 5 实现与配置已提供；实际 GPU 运行状态和结果查正式记录 |
+| 本项目 SFT / DPO 训练与对照 | 未运行，无训练权重与训练效果声明 |
 | 15–20% 通用语料混合 | 未实现；来源、许可、去重与隔离待确定 |
-| GRPO、工具检索、vLLM 服务 | 后续扩展 |
+| BGE 工具检索 | Day 5 实现；6 个可执行工具与 48 个发现阶段干扰文档 |
+| GRPO、vLLM 服务与吞吐对照 | 未运行；vLLM 还需兼容 Linux 环境 |
 
-下一步完成人工样本审阅，再配置真实模型基线。当前 tokenizer/profile 身份与模板已经固定，Day 4 正式复现已完成；实际训练权重、资源预算、精度、训练库和通用语料仍须确认。接入后保存真实模型输出与失败率，不能将脚本结果沿用成模型成绩，也不能把四个 test 偏好差异用于训练。
+后续训练仍需人工样本审阅、合法 train 偏好数据及训练配置。Day 4 原生 tool_calls 训练输入与 Day 5 JSON 动作协议的适配尚未验证，详见[接口差异](docs/day5_walkthrough.md)。原始 Instruct 的推理结果不能沿用为 SFT/DPO 成绩，也不能把四个 test 偏好差异用于训练。
 
 ## 来源与协作
 

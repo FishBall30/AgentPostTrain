@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "protocol": "day3-v1",
+  "data_origin": "original_synthetic_scripted",
+  "seed": 20261206,
+  "random_draws": false,
+  "variants_per_family": 4,
+  "tasks": 36,
+  "families": 9,
+  "tasks_by_split": {
+    "test": 12,
+    "train": 12,
+    "validation": 12
+  },
+  "tasks_by_difficulty": {
+    "1": 12,
+    "2": 12,
+    "3": 12
+  },
+  "tasks_canonical_sha256": "b50f81279a00ac69c91555c3aad28d082bda4cba00d2a3cd336ced0a4f887043",
+  "source_sha256": {
+    "scripts/audit_day5_evidence.py": "ccb4f0f6bbfa9a24422cbff503bebddd09489131f86a67349f22cef986976d77",
+    "scripts/check_scaffold.py": "ca33fea0e68da166ce19f8362dd605f6e732914664300b84452f89847ca28c9f",
+    "scripts/demo_sandbox.py": "a35fd48184440730bd8b30f5da3f360e43c783d6ff7f8f87febbed6a1ef9fcc3",
+    "scripts/download_day5_ranges.py": "e090f0e1384afc7e1f04c966bfc4ee19d0fadf5b65e37f78f9a03eea6505a777",
+    "scripts/eval_agent.py": "91302e27b40cdae86135f94459559616b90ce09ee6748cb44143a26452e00ba4",
+    "scripts/fetch_day5_models.py": "143e5838864702bedc494ecce1465c369e7cda6c04509efa2d6ed669440b6854",
+    "scripts/fetch_tokenizer.py": "851feb106ff2b8eace6178bb81501d822143f3f52c6e8a6a15524761aaf821be",
+    "scripts/record_day3.py": "48779fb0785d4c532cf8d9312cf1ef0d19e70632871b82db11217fcbc2fd6b77",
+    "scripts/record_day4.py": "59334f28da81dd123ff1eca2acd65ae098210b7e419dd50586330653d670c23c",
+    "scripts/record_day5.py": "56f9bca389ce706e39f06b97cd73adc9765786d17be8b0bc8316e44b754d7192",
+    "scripts/record_run.py": "86546bc73993b3a4a660ddc8a316cb63d92807c493ecf2d7a2a82844bca844b2",
+    "scripts/run_day3.py": "f7d151475886b46f2567eb2b296707f70744ca7fccbfae6d744dfbeaa309a887",
+    "scripts/run_day4.py": "4a2360c60aff229f97c489533c297a7f3f4a820d4ad065e6701b19ea5c8b5fec",
+    "scripts/run_day5.py": "062a821a29a994ee0dd6f51e93092ec8657aa644b685a1059af0e7da04bcc52a",
+    "scripts/serve_day5.py": "ab5f450d132ac136ccb1e9bc2fcf181f5095f76ec816f93dc765a79ffc2b482e",
+    "scripts/setup_day4.py": "faf9041dfdcd7c781d2ca21c4b4fa59d5a2402e46881371dab5a8bddac898733",
+    "scripts/setup_day5.py": "5fa6af113e074728259422bcd6e254d7ef6569949b7ba5a98f92a68ae164969d",
+    "scripts/show_tools.py": "bbdf8d4a9e58a17e922acf4ea90084dd983012b1b9dd4c87697eaf3d419479b6",
+    "scripts/verify_day4_clone.py": "de822b2deb0d37a0b411253a1a5be6afe39e658357ed543e9be85222a86f6c49",
+    "scripts/verify_day5_clone.py": "83dc74ea903029e68c6e84eada190a9444439a3c305911fd2fea47c1deb8c321",
+    "src/agentposttrain/__init__.py": "18b8f366f9a111b347d7fe180e811a35798a77bdaef1ef14518869438437d3c1",
+    "src/agentposttrain/errors.py": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d",
+    "src/agentposttrain/inference.py": "2a7c7600bfaf6c30706b494d33c6cc642b14c3d5095a989be3e5b70bed198f70",
+    "src/agentposttrain/interview_algorithms.py": "54cd49b80f454354294f66e78db38b2bad50f085898403d14521b6702d29fdb2",
+    "src/agentposttrain/memory.py": "887cf6aa433ef30ecbcccf9024da86e8ada1781b0df2cbd2dc73526ade9f21e9",
+    "src/agentposttrain/model_assets.py": "c3324d2ad117dddef3c76c7e13a26f120725e458f6bceb578a9f71756161556d",
+    "src/agentposttrain/pipeline.py": "b77cb38737bf91dabdd19b3fbec6b219e3099429b2db1938c77dad078a53f8c4",
+    "src/agentposttrain/replay.py": "31f9859e3bd5e45c9ff8606546bdba1f57b2daba8436d68fda3d6cae40940659",
+    "src/agentposttrain/retrieval.py": "252a525556a96e5dfb236f0951b6d5e4988067fd0f6ab44cb5ec26ee9be8d178",
+    "src/agentposttrain/runtime.py": "15e8ff3ac076b4c112d4ddf4a300436c2c057d93015e8b9577653a28cfa1d5d9",
+    "src/agentposttrain/sandbox.py": "d3278e5410a7373e51df049a1e0ee7c6509c74af0740ea7678360f53b17701b2",
+    "src/agentposttrain/schema.py": "3265f86081a78170c53b769cd1676792508032a5af4cd7b6f83f3c8698bdb22f",
+    "src/agentposttrain/scripted.py": "2cfe30fd9a19ef265dbd055708c4ed385c03f78fbbc3c3dc8ca9c680efa98161",
+    "src/agentposttrain/sft_encoding.py": "1357acddf4c7853242c5c1d4c2701884aca43e258341f4a93d533d76e6166810",
+    "src/agentposttrain/sft_messages.py": "f7b81a3570733c82100502156bf53fc26238b3dd40f3405d21f578dce476c1f5",
+    "src/agentposttrain/tasks.py": "92f990aa00f0fd98d62d9f6ea5884c8ef553ee36c4e879b9605ad9d2a2da60fb",
+    "src/agentposttrain/tokenizer_assets.py": "fd2288e43409689652deb4d9b8eb9d5d3a9f20b7f77cfa40cb3a91dc16b03d95"
+  },
+  "cleaning": {
+    "funnel": {
+      "input": 220,
+      "l1_pass": 192,
+      "l2_pass": 72,
+      "accepted": 36,
+      "l1_rejected": 28,
+      "l2_rejected": 120,
+      "l3_duplicates": 36
+    },
+    "by_split": {
+      "train": {
+        "input": 80,
+        "accepted": 12
+      },
+      "validation": {
+        "input": 68,
+        "accepted": 12
+      },
+      "test": {
+        "input": 72,
+        "accepted": 12
+      }
+    },
+    "l3_method": "exact_same_task_transcript_deduplication; no BGE, semantic similarity or judge",
+    "limitations": [
+      "Rule acceptance is not independent human-reviewed precision.",
+      "Natural-language prose is not semantically judged; structured facts are checked.",
+      "Accepted event transcripts are not yet a model-specific SFT/token-label dataset."
+    ]
+  },
+  "control_check": {
+    "positive_means": "candidate should be retained (including duplicate rejection protocol)",
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "tn": 184,
+    "stage_mismatches": [],
+    "label_scope": "controlled corruptions; not human-reviewed cleaning precision"
+  },
+  "evaluations": {
+    "reference": {
+      "overall": {
+        "tasks": 36,
+        "tool_schema_rate": {
+          "numerator": 138,
+          "denominator": 138,
+          "value": 1.0,
+          "undefined_reason": null
+        },
+        "episode_success_rate": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 24,
+          "denominator": 24,
+          "value": 1.0,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 138,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {
+          "EXECUTION_UNKNOWN": 1,
+          "INTERNAL_ERROR": 1,
+          "TOOL_TIMEOUT": 1,
+          "TOOL_UNAVAILABLE": 1
+        },
+        "issue_counts": {}
+      },
+      "by_split": {
+        "train": {
+          "tasks": 12,
+          "tool_schema_rate": {
+            "numerator": 52,
+            "denominator": 52,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 52,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "validation": {
+          "tasks": 12,
+          "tool_schema_rate": {
+            "numerator": 34,
+            "denominator": 34,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 34,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "test": {
+          "tasks": 12,
+          "tool_schema_rate": {
+            "numerator": 52,
+            "denominator": 52,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 52,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {
+            "EXECUTION_UNKNOWN": 1,
+            "INTERNAL_ERROR": 1,
+            "TOOL_TIMEOUT": 1,
+            "TOOL_UNAVAILABLE": 1
+          },
+          "issue_counts": {}
+        }
+      },
+      "by_family": {
+        "business_reject": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "change_success": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "clarify_only": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "fault_recovery": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 28,
+            "denominator": 28,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 28,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {
+            "EXECUTION_UNKNOWN": 1,
+            "INTERNAL_ERROR": 1,
+            "TOOL_TIMEOUT": 1,
+            "TOOL_UNAVAILABLE": 1
+          },
+          "issue_counts": {}
+        },
+        "lookup": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "missing_order": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "missing_quantity": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "missing_target": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "unsupported": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        }
+      },
+      "metric_scope": {
+        "tool_schema_rate": "strict tool name and argument shape/type validity, not semantic argument accuracy",
+        "episode_success_rate": "one scripted/external attempt per task; actual replay, goal, facts and protocol must all pass",
+        "plan_milestone_rate": "difficulty-3 change tasks only: quote exists, state goal reached, result observed; not general planner quality",
+        "unfounded_argument_rate": "unbound argument calls / provenance-checked calls; L1-rejected transcripts are unscored, not zero hallucinations"
+      }
+    },
+    "no_retry": {
+      "overall": {
+        "tasks": 36,
+        "tool_schema_rate": {
+          "numerator": 122,
+          "denominator": 122,
+          "value": 1.0,
+          "undefined_reason": null
+        },
+        "episode_success_rate": {
+          "numerator": 32,
+          "denominator": 36,
+          "value": 0.8888888888888888,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 15,
+          "denominator": 24,
+          "value": 0.625,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 122,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {
+          "EXECUTION_UNKNOWN": 1,
+          "INTERNAL_ERROR": 1,
+          "TOOL_TIMEOUT": 1,
+          "TOOL_UNAVAILABLE": 1
+        },
+        "issue_counts": {
+          "FINAL_FACTS_OR_OUTCOME_INVALID": 4,
+          "GOAL_STATE_NOT_REACHED": 3
+        }
+      },
+      "by_split": {
+        "train": {
+          "tasks": 12,
+          "tool_schema_rate": {
+            "numerator": 52,
+            "denominator": 52,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 52,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "validation": {
+          "tasks": 12,
+          "tool_schema_rate": {
+            "numerator": 34,
+            "denominator": 34,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 34,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "test": {
+          "tasks": 12,
+          "tool_schema_rate": {
+            "numerator": 36,
+            "denominator": 36,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 8,
+            "denominator": 12,
+            "value": 0.6666666666666666,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 3,
+            "denominator": 12,
+            "value": 0.25,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {
+            "EXECUTION_UNKNOWN": 1,
+            "INTERNAL_ERROR": 1,
+            "TOOL_TIMEOUT": 1,
+            "TOOL_UNAVAILABLE": 1
+          },
+          "issue_counts": {
+            "FINAL_FACTS_OR_OUTCOME_INVALID": 4,
+            "GOAL_STATE_NOT_REACHED": 3
+          }
+        }
+      },
+      "by_family": {
+        "business_reject": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "change_success": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "clarify_only": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "fault_recovery": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 3,
+            "denominator": 12,
+            "value": 0.25,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {
+            "EXECUTION_UNKNOWN": 1,
+            "INTERNAL_ERROR": 1,
+            "TOOL_TIMEOUT": 1,
+            "TOOL_UNAVAILABLE": 1
+          },
+          "issue_counts": {
+            "FINAL_FACTS_OR_OUTCOME_INVALID": 4,
+            "GOAL_STATE_NOT_REACHED": 3
+          }
+        },
+        "lookup": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "missing_order": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "missing_quantity": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "missing_target": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        },
+        "unsupported": {
+          "tasks": 4,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {}
+        }
+      },
+      "metric_scope": {
+        "tool_schema_rate": "strict tool name and argument shape/type validity, not semantic argument accuracy",
+        "episode_success_rate": "one scripted/external attempt per task; actual replay, goal, facts and protocol must all pass",
+        "plan_milestone_rate": "difficulty-3 change tasks only: quote exists, state goal reached, result observed; not general planner quality",
+        "unfounded_argument_rate": "unbound argument calls / provenance-checked calls; L1-rejected transcripts are unscored, not zero hallucinations"
+      }
+    }
+  },
+  "limitations": [
+    "No LLM/API generation, Qwen baseline, BGE, semantic deduplication, judge, SFT or DPO was run.",
+    "Structured visible intent/slots are supplied; scripted results do not measure natural-language understanding.",
+    "Only nine hand-authored families with related variants; these are development checks, not independent model performance.",
+    "Natural-language final prose is not semantically judged; only the declared structured facts are grounded.",
+    "Private means evaluator-only, not personal data; all entities and transactions are original synthetic data."
+  ]
+}

@@ -1,5 +1,13 @@
 # 第三方来源与许可
 
+## Day 5 推理资产与参考方法
+
+本阶段配置固定 `Qwen/Qwen2.5-1.5B-Instruct` revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`（Apache-2.0）与 `BAAI/bge-small-zh-v1.5` revision `7999e1d3359715c523056ef9478215996d62a620`（模型卡声明 MIT）。来源为各自 Hugging Face 官方发布页；本地保留模型卡及 Qwen 原 LICENSE，未将第三方权重提交 Git。Qwen 原始指令模型不称为本项目微调成果。
+
+BGE 采用 [官方 Transformers 用法](https://huggingface.co/BAAI/bge-small-zh-v1.5) 的 CLS + L2 归一化和中文查询前缀；目录文档和检索查询均为本项目原创合成样例，非真实公司工具库。PyTorch CUDA wheel 来自 [PyTorch 官方索引](https://download.pytorch.org/whl/cu128/torch/)，其他依赖由官方 PyPI wheels 固定版本及 SHA-256。模型文件由官方固定 Git revision / LFS SHA 校验，再形成项目清单。
+
+DPO、DeepSeekMath/GRPO、ReAct 和 PagedAttention 的方法归因见 [阅读笔记](docs/day5_reading_notes.md) 与 [推理教程](docs/day5_walkthrough.md)。算法练习自行实现，不复制 LeetCode 原题面或答案。
+
 ## Day 4 tokenizer/profile
 
 实际使用 [Qwen/Qwen2.5-1.5B-Instruct 固定版本](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306) 的分词、聊天模板、配置与许可文件；该固定版本声明 Apache-2.0，原 LICENSE 随本地资产保存。没有下载模型权重或调用模型推理/训练。文件来源、官方 Git blob 与实际 SHA-256 见 [清单](data/manifests/qwen_tokenizer.json)。

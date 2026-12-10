@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-10T14:44:35.266370+00:00",
+  "split": "test",
+  "limit": 0,
+  "data_origin": "original_synthetic_scripted_tasks; new real model responses",
+  "training_performed": false,
+  "vllm_served": false,
+  "arms": {},
+  "model_inference_performed": true,
+  "backend_kind": "transformers",
+  "retrieval_only": true,
+  "remote_weights_verified": null,
+  "effective_selection": {
+    "split": "test",
+    "limit": 0,
+    "policy": "all_tasks_in_split_once_per_arm",
+    "formal_test_protocol": true
+  },
+  "assets": {
+    "bge": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "license": "mit",
+      "files_sha256": {
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+      },
+      "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d"
+    }
+  },
+  "bge_backend": {
+    "model_id": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "device": "cuda",
+    "dtype": "float32",
+    "attention": "eager",
+    "pooling": "normalized CLS",
+    "dimension": 512,
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "loading_info": {
+      "missing_keys": 0,
+      "unexpected_keys": 0,
+      "mismatched_keys": 0,
+      "error_msgs": 0
+    },
+    "training": false,
+    "query_instruction": "为这个句子生成表示以用于检索相关文章："
+  },
+  "retrieval": {
+    "catalog_documents": 54,
+    "executable_tools": 6,
+    "discovery_only_documents": 48,
+    "queries": 12,
+    "k": 6,
+    "recall_at_k": 1.0,
+    "scope": "12 original single-tool queries, not a production retrieval benchmark"
+  },
+  "bge_assets_unchanged": true,
+  "cuda_memory": {
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "peak_allocated_bytes": 107308032,
+    "peak_reserved_bytes": 195035136,
+    "scope": "PyTorch allocator peak after BGE indexing, with resident BGE and Qwen; not total system GPU usage"
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-10T14:44:41.566825+00:00"
+}

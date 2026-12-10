@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261210T224559225117+0800-day5",
+  "started_at": "2026-12-10T22:45:59.305424+08:00",
+  "status": "completed",
+  "code_commit": "30263bd556b724428390a99887693b48cb9a835d",
+  "working_tree_clean": false,
+  "source_snapshot_path": "source_snapshot",
+  "source_manifest_path": "source_manifest.json",
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.4.2",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.36.0",
+      "idna": "3.21",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.1.2",
+      "regex": "2026.12.8",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "81.0.0",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.6",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-10T22:45:59.598765+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:46:03.903322+08:00",
+      "passed": true,
+      "tests_run": 245
+    },
+    {
+      "name": "day2_demo",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/demo_sandbox.py"
+      ],
+      "started_at": "2026-12-10T22:46:03.903907+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "day2_demo.stdout.txt",
+      "stderr_path": "day2_demo.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:46:04.016546+08:00",
+      "passed": true
+    },
+    {
+      "name": "day3_regression",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/run_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261210T224559225117+0800-day5\\day3_regression"
+      ],
+      "started_at": "2026-12-10T22:46:04.016910+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "day3_regression.stdout.txt",
+      "stderr_path": "day3_regression.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:46:04.262387+08:00",
+      "passed": true
+    },
+    {
+      "name": "day4_preparation",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/run_day4.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261210T224559225117+0800-day5\\day4_regression"
+      ],
+      "started_at": "2026-12-10T22:46:04.274135+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "day4_preparation.stdout.txt",
+      "stderr_path": "day4_preparation.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:46:26.765054+08:00",
+      "passed": true
+    },
+    {
+      "name": "vllm_platform_preflight",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/serve_day5.py"
+      ],
+      "started_at": "2026-12-10T22:46:26.785167+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "vllm_platform_preflight.stdout.txt",
+      "stderr_path": "vllm_platform_preflight.stderr.txt",
+      "expected_exit": 3,
+      "exit_code": 3,
+      "finished_at": "2026-12-10T22:46:27.042890+08:00",
+      "passed": true
+    },
+    {
+      "name": "inference",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/run_day5.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261210T224559225117+0800-day5\\inference",
+        "--split",
+        "train",
+        "--limit",
+        "3"
+      ],
+      "started_at": "2026-12-10T22:46:27.043483+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "inference.stdout.txt",
+      "stderr_path": "inference.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:46:59.386193+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "started_at": "2026-12-10T22:46:59.386995+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T22:46:59.536060+08:00",
+      "passed": true
+    }
+  ],
+  "training_performed": false,
+  "vllm_served": false,
+  "model_inference_performed": true,
+  "checks_only": false,
+  "evaluation_split": "train",
+  "limit": 3,
+  "day3_regression": {
+    "byte_identical_files": 13,
+    "summary_behavior_identical": true,
+    "source_provenance_matches": true
+  },
+  "day4_regression": {
+    "byte_identical_files": 11
+  },
+  "inference_summary": {
+    "status": "completed",
+    "started_at": "2026-12-10T14:46:27.142525+00:00",
+    "split": "train",
+    "limit": 3,
+    "data_origin": "original_synthetic_scripted_tasks; new real model responses",
+    "training_performed": false,
+    "vllm_served": false,
+    "arms": {
+      "react_full": {
+        "episodes": 3,
+        "model_calls": 4,
+        "metrics": {
+          "tasks": 3,
+          "tool_schema_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "undefined_reason": null
+          },
+          "episode_success_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {
+            "ASKED_ALREADY_KNOWN_SLOT": 2,
+            "FINAL_FACTS_OR_OUTCOME_INVALID": 3,
+            "GOAL_STATE_NOT_REACHED": 2,
+            "MISSING_FINAL": 3,
+            "MISSING_OBSERVATION": 1
+          }
+        },
+        "stop_reasons": {
+          "asked_known_slot": 2,
+          "invalid_direct_step_id": 1
+        },
+        "episode_seconds_median": 2.0364039999985835,
+        "episode_seconds_p95": 2.0364039999985835,
+        "prompt_tokens": 5091,
+        "completion_tokens": 106,
+        "usage_complete": true,
+        "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+      },
+      "plan_full": {
+        "episodes": 3,
+        "model_calls": 3,
+        "metrics": {
+          "tasks": 3,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {
+            "INVALID_EVENTS": 3
+          }
+        },
+        "stop_reasons": {
+          "invalid_plan": 3
+        },
+        "episode_seconds_median": 0.6213719000006677,
+        "episode_seconds_p95": 0.6213719000006677,
+        "prompt_tokens": 3754,
+        "completion_tokens": 60,
+        "usage_complete": true,
+        "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+      },
+      "plan_window": {
+        "episodes": 3,
+        "model_calls": 3,
+        "metrics": {
+          "tasks": 3,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {
+            "INVALID_EVENTS": 3
+          }
+        },
+        "stop_reasons": {
+          "invalid_plan": 3
+        },
+        "episode_seconds_median": 0.6337372999987565,
+        "episode_seconds_p95": 0.6337372999987565,
+        "prompt_tokens": 3754,
+        "completion_tokens": 60,
+        "usage_complete": true,
+        "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+      },
+      "plan_summary": {
+        "episodes": 3,
+        "model_calls": 3,
+        "metrics": {
+          "tasks": 3,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {
+            "INVALID_EVENTS": 3
+          }
+        },
+        "stop_reasons": {
+          "invalid_plan": 3
+        },
+        "episode_seconds_median": 0.6151973999949405,
+        "episode_seconds_p95": 0.6151973999949405,
+        "prompt_tokens": 3754,
+        "completion_tokens": 60,
+        "usage_complete": true,
+        "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+      },
+      "plan_summary_bge": {
+        "episodes": 3,
+        "model_calls": 3,
+        "metrics": {
+          "tasks": 3,
+          "tool_schema_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "episode_success_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "plan_milestone_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "undefined_reason": null
+          },
+          "unfounded_argument_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "undefined_reason": "no_applicable_samples"
+          },
+          "provenance_unscored_calls": 0,
+          "tool_error_counts": {},
+          "issue_counts": {
+            "INVALID_EVENTS": 3
+          }
+        },
+        "stop_reasons": {
+          "invalid_plan": 3
+        },
+        "episode_seconds_median": 0.5833061000012094,
+        "episode_seconds_p95": 0.5833061000012094,
+        "prompt_tokens": 3665,
+        "completion_tokens": 60,
+        "usage_complete": true,
+        "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+      }
+    },
+    "model_inference_performed": true,
+    "backend_kind": "transformers",
+    "retrieval_only": false,
+    "remote_weights_verified": null,
+    "effective_selection": {
+      "split": "train",
+      "limit": 3,
+      "policy": "first_task_per_family_then_source_order",
+      "formal_test_protocol": false
+    },
+    "assets": {
+      "qwen": {
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "apache-2.0",
+        "files_sha256": {
+          "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+          "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+          "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+        },
+        "manifest_sha256": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116"
+      },
+      "bge": {
+        "model_id": "BAAI/bge-small-zh-v1.5",
+        "revision": "7999e1d3359715c523056ef9478215996d62a620",
+        "license": "mit",
+        "files_sha256": {
+          "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+          "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+          "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+          "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+          "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+        },
+        "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d"
+      }
+    },
+    "bge_backend": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "device": "cuda",
+      "dtype": "float32",
+      "attention": "eager",
+      "pooling": "normalized CLS",
+      "dimension": 512,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "loading_info": {
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_keys": 0,
+        "error_msgs": 0
+      },
+      "training": false,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "retrieval": {
+      "catalog_documents": 54,
+      "executable_tools": 6,
+      "discovery_only_documents": 48,
+      "queries": 12,
+      "k": 6,
+      "recall_at_k": 1.0,
+      "scope": "12 original single-tool queries, not a production retrieval benchmark"
+    },
+    "task_source_sha256": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+    "task_ids": [
+      "TASK-df1db8ccb538dc3f84d2",
+      "TASK-1b3c26e90c9b003011eb",
+      "TASK-c60d3648f64d26906089"
+    ],
+    "qwen_backend": {
+      "backend": "transformers_local_cuda",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "device": "cuda",
+      "precision": "bfloat16",
+      "attention": "eager",
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.0,
+      "seed": 20261210,
+      "max_new_tokens": 512,
+      "max_context_tokens": 8192,
+      "protocol": "json_content_action",
+      "local_files_only": true,
+      "trust_remote_code": false,
+      "runtime": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "cuda": "12.8",
+        "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "mismatched_keys": []
+      },
+      "loaded": true
+    },
+    "qwen_assets_unchanged": true,
+    "bge_assets_unchanged": true,
+    "cuda_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "peak_allocated_bytes": 3477201408,
+      "peak_reserved_bytes": 4026531840,
+      "scope": "PyTorch allocator peak after BGE indexing, with resident BGE and Qwen; not total system GPU usage"
+    },
+    "exit_code": 0,
+    "finished_at": "2026-12-10T14:46:58.212716+00:00"
+  },
+  "exit_code": 0,
+  "source_unchanged_during_run": true,
+  "finished_at": "2026-12-10T22:46:59.629242+08:00",
+  "artifacts_sha256": {
+    "day2_demo.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "day2_demo.stdout.txt": "cd015adf88c85d869a378ac870cba5299f03f78bc874a58770c7247d81bc47f0",
+    "day3_regression/accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+    "day3_regression/accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+    "day3_regression/accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+    "day3_regression/control_manifest.jsonl": "05d17702e6923fc4a0b3134341abc79625a3b854a1d079ec112272baf356e14a",
+    "day3_regression/decisions.jsonl": "96affbb44dfe9197b4df1ae30c0389c3bfccbdbe5d4b48e1faeac7e84f736699",
+    "day3_regression/no_retry.evaluation.jsonl": "b4f4e072d3b51ff1c51d8340f0a10853ca74ed8f7f582d3f9ecdcc6d060fdcca",
+    "day3_regression/no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+    "day3_regression/raw_candidates.jsonl": "0f659b822908ae63c56145bde97c5d61e2e61c88466a96b27257db91f0ac8588",
+    "day3_regression/reference.evaluation.jsonl": "9d3a4bb068d3486ad793440cb28e43536f5d20f8a46ec5fc8497fe7402e15c6c",
+    "day3_regression/reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+    "day3_regression/split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+    "day3_regression/summary.json": "5e885fe953c133d8bac705c529825afea97cd576895b5376a3bd0f02f6dcdacb",
+    "day3_regression/tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+    "day3_regression/tasks.public.jsonl": "1e228b86357c0d24c9e84565e1100bd0c2cbde6e2a00a83fcf11f5221bf20f7c",
+    "day3_regression.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "day3_regression.stdout.txt": "945b174003a309a7d150f4a667971bb2c38de716ae738f371762984f9adb0418",
+    "day4_preparation.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "day4_preparation.stdout.txt": "4274073dc5b3f9e057ac28f7b3ec72f44cf9bd73c7412727c2a52a77b05bbdcc",
+    "day4_regression/collator_probe.json": "e72a2bfc9f1aed00b2f74db7dacb4b6cf050e323617acbdaf28b73c02f19327c",
+    "day4_regression/conversations.test.jsonl": "2ed72a75ce79b6d78743777c0c72670d9c448278902fc79f4d387aace58965ee",
+    "day4_regression/conversations.train.jsonl": "18d8c84010d87394914a820496532cd13dbf3c2f5498259e194ed9330580344e",
+    "day4_regression/conversations.validation.jsonl": "6ce857ccdddd472a5f386f1757eb715018bac0f153223cbc2bbb18a35c1903a6",
+    "day4_regression/encoding.decisions.jsonl": "cb99f953ae1d7c9d45be0120c882f38b9ffef70f159e90058ccaca82a8175bfe",
+    "day4_regression/loss_diagnostic.json": "3d36dbfdef910abfc8c3479d8df2878feb72aec48cb4f1b2d1f2e3810520170a",
+    "day4_regression/preference.decisions.jsonl": "2efe0b0225599455741a1b1736f7b5d29b545b4bf768e85684648cb793ddfe8d",
+    "day4_regression/review_samples.json": "14d58e5466559ee93d7bf53390f2d0647da90d8ef59e727ff3926647fda8b9bd",
+    "day4_regression/summary.json": "cd8ee19c98d5956c8377960b34fbf0b52c3ebe20524df7e68c4ffee7ddf382be",
+    "day4_regression/tokenizer_controls.json": "6d20d10b6bd761c0a2a72a6fbe1ddb04896de86c13c70a92f1b5c5e18ff6875f",
+    "day4_regression/train.examples.jsonl": "4b6fa533d4fd36be3a21dfc3fa73898408e7a5d3e9c530bb4eb6e79f3a2c143b",
+    "inference/config.json": "e4b1973871d3496b2283ab95b0f8dfdd8ac7500c85f5b6b854c677499e1f942e",
+    "inference/plan_full/evaluation.json": "ba853986405bce588d405b8208c7a96fd2ba7e249931b571c54d6d1e1538bf49",
+    "inference/plan_full/TASK-1b3c26e90c9b003011eb.json": "1ee1f796c93703697212d5510914f3303bb4ff9a0bb4b8b0c4dc469e491a5868",
+    "inference/plan_full/TASK-c60d3648f64d26906089.json": "3e38de7d55dabe59e6145981459d189fd5228bfef54015a5e4700e1c98bcf45b",
+    "inference/plan_full/TASK-df1db8ccb538dc3f84d2.json": "7644d108d089e1bd14b7d29b4aa24ecc421d31535293b4de9169e851c6b91b19",
+    "inference/plan_full/trajectories.jsonl": "78d32aa8958f63280df0ff56397e7db01675987a60fd203b31b62780edca4475",
+    "inference/plan_summary/evaluation.json": "ed26caca1f413d8502644a4d91619207b31439bd209d81db560152b694f3b428",
+    "inference/plan_summary/TASK-1b3c26e90c9b003011eb.json": "6ca6d5747a0f3957aa1bb61b45a0a01d2b9ce5c3b9c509760a3dabaae970ef40",
+    "inference/plan_summary/TASK-c60d3648f64d26906089.json": "030c23246772e80b5fb5c7bcc52e295fa07f881733eae9dab59bd5fab0b9e1bf",
+    "inference/plan_summary/TASK-df1db8ccb538dc3f84d2.json": "a15b29f81001501b4389ed0834bba6648f7d97c651a4407bf72d5cdd83c21092",
+    "inference/plan_summary/trajectories.jsonl": "f167a53ae54ef063cf81c8446b80e6cba6b2a93eb8a2607856bfce67b49bf1a1",
+    "inference/plan_summary_bge/evaluation.json": "ed26caca1f413d8502644a4d91619207b31439bd209d81db560152b694f3b428",
+    "inference/plan_summary_bge/TASK-1b3c26e90c9b003011eb.json": "cf30bd9c6c9ecb1985a89db84176a4b7572dc83d2e4ec3c913fa83d9d0299f39",
+    "inference/plan_summary_bge/TASK-c60d3648f64d26906089.json": "8efdc18fdaff497d5b98a26f58848e78d7d502980d4d480b0283a9dd56c7ecfa",
+    "inference/plan_summary_bge/TASK-df1db8ccb538dc3f84d2.json": "99fc41061511727c45710aa6096340815eb4c37fe9f19e3f3d98e9d50ded1a75",
+    "inference/plan_summary_bge/trajectories.jsonl": "f167a53ae54ef063cf81c8446b80e6cba6b2a93eb8a2607856bfce67b49bf1a1",
+    "inference/plan_window/evaluation.json": "de34c3e086272c046ee3fbdb5ffe92ffed65ef53a2259c6cea4db4d89aa6ca51",
+    "inference/plan_window/TASK-1b3c26e90c9b003011eb.json": "2a577bee691e5a39e562ebfd74a78491f5614651ebb571c5ff5b055aa87d4e85",
+    "inference/plan_window/TASK-c60d3648f64d26906089.json": "0b9cc8c7b87d5a769cf8f2d76670988e0367705b0fba12e24cc1c4179828869c",
+    "inference/plan_window/TASK-df1db8ccb538dc3f84d2.json": "b0b84234490a5bd198b82ec5ff299e8303eb1764e1806c3968f8f1d90fb52bf7",
+    "inference/plan_window/trajectories.jsonl": "81f9e85054fd4300a8e705826bd2ab7f5907c185555282407c16a81a3ab23916",
+    "inference/react_full/evaluation.json": "b25bb8dc45efc4370ca6e4548c36f11eefe8c7577a9a7ac6a28866b1899621df",
+    "inference/react_full/TASK-1b3c26e90c9b003011eb.json": "31f1da266ed27176d24610c14fc7b41bff2ca20a2c9b66fc79f931b4a804ed5a",
+    "inference/react_full/TASK-c60d3648f64d26906089.json": "0387a6fb0f5745e5df2ff8e555f207059c237a5754fcd242cb1f97255f929db4",
+    "inference/react_full/TASK-df1db8ccb538dc3f84d2.json": "4f0041784941e87f2dd41fff8dfdad5522042355c1721a02bb1bba0783ac9f06",
+    "inference/react_full/trajectories.jsonl": "65dc9195a3ea284fd79cc738c4e32f80cef80abf925320c68b70a53658ffe87a",
+    "inference/results.md": "b77e0136bb0a205f20381f8f6794cbee3b01673d375e7aed89dad677b354914f",
+    "inference/retrieval_index.json": "836da85c7d7b58cbfd1228f9f7674963dd0bc5cda93b2b02f0786f38a8e6aed5",
+    "inference/retrieval_results.jsonl": "5343a9b42a8710e6e205195f51725c7cd8a6722f5af99ae3aad9a8da7e019150",
+    "inference/run.json": "296ef22d478833241fc94fc24db3874dcb5f827ad74508fcab9bef0e48b16134",
+    "inference.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inference.stdout.txt": "9eaed9044c93d6446a8418ac2549b743c192e1affe709cf49a5af639310f7cbc",
+    "scaffold.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scaffold.stdout.txt": "e630e1556c913e606ea9cb9b4fcf2929e877e9ef7105c5c55782c4279f677fae",
+    "source_manifest.json": "3e766c053d42f620fbc7d82cefe32a467eb13de078b347c143c42b5b474849f2",
+    "tests.stderr.txt": "7de6ca814e120de730819ce6717843b0c83e89d1a61b7de6f57da3a7d2adfd1a",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm_platform_preflight.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm_platform_preflight.stdout.txt": "36c4254f14589cd05e9009b99cead11f63484e9cbe6cf1b663e658b03f08df7f"
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "results": [
+    {
+      "trajectory_id": "RUNTIME-bf611b70fda4edf899b7cfbf",
+      "task_id": "TASK-df1db8ccb538dc3f84d2",
+      "split": "train",
+      "scenario_family": "lookup",
+      "difficulty": 1,
+      "l1_pass": false,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L1",
+          "code": "INVALID_EVENTS",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 0,
+      "schema_valid_calls": 0,
+      "grounded_calls": 0,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 0,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-df1db8ccb538dc3f84d2-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-df1db8ccb538dc3f84d2-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-df1db8ccb538dc3f84d2-A": 8,
+          "SKU-df1db8ccb538dc3f84d2-B": 4
+        },
+        "orders": {
+          "ORD-df1db8ccb538dc3f84d2-A": {
+            "order_id": "ORD-df1db8ccb538dc3f84d2-A",
+            "sku": "SKU-df1db8ccb538dc3f84d2-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-df1db8ccb538dc3f84d2-B": {
+            "order_id": "ORD-df1db8ccb538dc3f84d2-B",
+            "sku": "SKU-df1db8ccb538dc3f84d2-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "5c99467a61e07b776c3f0f4c53229d91582c70e6cd8314bc2e129cc6065f44f0",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 0,
+        "score": null
+      },
+      "tool_errors_by_code": {}
+    },
+    {
+      "trajectory_id": "RUNTIME-514bc0c9816edbf8fe17330f",
+      "task_id": "TASK-1b3c26e90c9b003011eb",
+      "split": "train",
+      "scenario_family": "missing_order",
+      "difficulty": 2,
+      "l1_pass": true,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L2",
+          "code": "UNGROUNDED_ARGUMENT",
+          "event_index": 0
+        },
+        {
+          "layer": "L2",
+          "code": "MISSING_OBSERVATION",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "MISSING_FINAL",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "GOAL_STATE_NOT_REACHED",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "FINAL_FACTS_OR_OUTCOME_INVALID",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 1,
+      "schema_valid_calls": 1,
+      "grounded_calls": 0,
+      "unfounded_calls": 1,
+      "provenance_checked_calls": 1,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [
+        {
+          "event_index": 0,
+          "tool": "get_order",
+          "response": {
+            "ok": false,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": null,
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "Unknown orders identifier.",
+              "retryable": false,
+              "details": {
+                "id": "REQUEST-1b3c26e90c9b003011eb"
+              }
+            }
+          }
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-1b3c26e90c9b003011eb-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-1b3c26e90c9b003011eb-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-1b3c26e90c9b003011eb-A": 8,
+          "SKU-1b3c26e90c9b003011eb-B": 4
+        },
+        "orders": {
+          "ORD-1b3c26e90c9b003011eb-A": {
+            "order_id": "ORD-1b3c26e90c9b003011eb-A",
+            "sku": "SKU-1b3c26e90c9b003011eb-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-1b3c26e90c9b003011eb-B": {
+            "order_id": "ORD-1b3c26e90c9b003011eb-B",
+            "sku": "SKU-1b3c26e90c9b003011eb-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "f933abef35ff0f0c75af25139115ce4e43ab1f7b16c2dbf514c408acd0905951",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {
+        "NOT_FOUND": 1
+      }
+    },
+    {
+      "trajectory_id": "RUNTIME-b94c64713a8d1a922b753b64",
+      "task_id": "TASK-c60d3648f64d26906089",
+      "split": "train",
+      "scenario_family": "change_success",
+      "difficulty": 3,
+      "l1_pass": true,
+      "l2_pass": false,
+      "issues": [
+        {
+          "layer": "L2",
+          "code": "MISSING_OBSERVATION",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "MISSING_FINAL",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "GOAL_STATE_NOT_REACHED",
+          "event_index": null
+        },
+        {
+          "layer": "L2",
+          "code": "FINAL_FACTS_OR_OUTCOME_INVALID",
+          "event_index": null
+        }
+      ],
+      "tool_calls": 2,
+      "schema_valid_calls": 2,
+      "grounded_calls": 2,
+      "unfounded_calls": 0,
+      "provenance_checked_calls": 2,
+      "state_success": false,
+      "answer_grounded": false,
+      "protocol_valid": false,
+      "terminal_outcome": null,
+      "actual_observations": [
+        {
+          "event_index": 0,
+          "tool": "get_order",
+          "response": {
+            "ok": true,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": {
+              "order_id": "ORD-c60d3648f64d26906089-A",
+              "sku": "SKU-c60d3648f64d26906089-A",
+              "quantity": 1,
+              "status": "paid",
+              "version": 1
+            },
+            "error": null
+          }
+        },
+        {
+          "event_index": 2,
+          "tool": "get_order",
+          "response": {
+            "ok": true,
+            "tool": "get_order",
+            "call_id": "CALL-0002",
+            "data": {
+              "order_id": "ORD-c60d3648f64d26906089-A",
+              "sku": "SKU-c60d3648f64d26906089-A",
+              "quantity": 1,
+              "status": "paid",
+              "version": 1
+            },
+            "error": null
+          }
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-c60d3648f64d26906089-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-c60d3648f64d26906089-B": {
+            "unit_price_cents": 5000
+          }
+        },
+        "inventory": {
+          "SKU-c60d3648f64d26906089-A": 8,
+          "SKU-c60d3648f64d26906089-B": 4
+        },
+        "orders": {
+          "ORD-c60d3648f64d26906089-A": {
+            "order_id": "ORD-c60d3648f64d26906089-A",
+            "sku": "SKU-c60d3648f64d26906089-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-c60d3648f64d26906089-B": {
+            "order_id": "ORD-c60d3648f64d26906089-B",
+            "sku": "SKU-c60d3648f64d26906089-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "final_state_sha256": "b2096af57b9eeec02448b3dd1c6730b7760bd14ee06625015b272462feeb7c60",
+      "plan": {
+        "completed_steps": 0,
+        "required_steps": 3,
+        "score": 0.0
+      },
+      "tool_errors_by_code": {}
+    }
+  ],
+  "overall": {
+    "tasks": 3,
+    "tool_schema_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "undefined_reason": null
+    },
+    "episode_success_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0,
+      "undefined_reason": null
+    },
+    "plan_milestone_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0,
+      "undefined_reason": null
+    },
+    "unfounded_argument_rate": {
+      "numerator": 1,
+      "denominator": 3,
+      "value": 0.3333333333333333,
+      "undefined_reason": null
+    },
+    "provenance_unscored_calls": 0,
+    "tool_error_counts": {
+      "NOT_FOUND": 1
+    },
+    "issue_counts": {
+      "FINAL_FACTS_OR_OUTCOME_INVALID": 2,
+      "GOAL_STATE_NOT_REACHED": 2,
+      "INVALID_EVENTS": 1,
+      "MISSING_FINAL": 2,
+      "MISSING_OBSERVATION": 2,
+      "UNGROUNDED_ARGUMENT": 1
+    }
+  },
+  "by_split": {
+    "train": {
+      "tasks": 3,
+      "tool_schema_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333,
+        "undefined_reason": null
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {
+        "NOT_FOUND": 1
+      },
+      "issue_counts": {
+        "FINAL_FACTS_OR_OUTCOME_INVALID": 2,
+        "GOAL_STATE_NOT_REACHED": 2,
+        "INVALID_EVENTS": 1,
+        "MISSING_FINAL": 2,
+        "MISSING_OBSERVATION": 2,
+        "UNGROUNDED_ARGUMENT": 1
+      }
+    },
+    "validation": {
+      "tasks": 0,
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {}
+    },
+    "test": {
+      "tasks": 0,
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {}
+    }
+  },
+  "by_family": {
+    "change_success": {
+      "tasks": 1,
+      "tool_schema_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {
+        "FINAL_FACTS_OR_OUTCOME_INVALID": 1,
+        "GOAL_STATE_NOT_REACHED": 1,
+        "MISSING_FINAL": 1,
+        "MISSING_OBSERVATION": 1
+      }
+    },
+    "lookup": {
+      "tasks": 1,
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {},
+      "issue_counts": {
+        "INVALID_EVENTS": 1
+      }
+    },
+    "missing_order": {
+      "tasks": 1,
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "episode_success_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "provenance_unscored_calls": 0,
+      "tool_error_counts": {
+        "NOT_FOUND": 1
+      },
+      "issue_counts": {
+        "FINAL_FACTS_OR_OUTCOME_INVALID": 1,
+        "GOAL_STATE_NOT_REACHED": 1,
+        "MISSING_FINAL": 1,
+        "MISSING_OBSERVATION": 1,
+        "UNGROUNDED_ARGUMENT": 1
+      }
+    }
+  },
+  "metric_scope": {
+    "tool_schema_rate": "strict tool name and argument shape/type validity, not semantic argument accuracy",
+    "episode_success_rate": "one scripted/external attempt per task; actual replay, goal, facts and protocol must all pass",
+    "plan_milestone_rate": "difficulty-3 change tasks only: quote exists, state goal reached, result observed; not general planner quality",
+    "unfounded_argument_rate": "unbound argument calls / provenance-checked calls; L1-rejected transcripts are unscored, not zero hallucinations"
+  }
+}

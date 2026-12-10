@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-10T14:44:35.152891+00:00",
+  "code_commit": "30263bd556b724428390a99887693b48cb9a835d",
+  "working_tree_clean": false,
+  "source_snapshot_path": "source_snapshot",
+  "purpose": "development BGE-only GPU verification; no Qwen inference",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+    "scripts/run_day5.py",
+    "--retrieval-only",
+    "--output",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\day5-bge-gpu\\inference"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-10T14:44:42.482571+00:00",
+  "source_unchanged_during_run": true
+}

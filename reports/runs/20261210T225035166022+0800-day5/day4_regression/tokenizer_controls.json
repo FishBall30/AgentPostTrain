@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "name": "role_marker",
+      "source": "explicit_preprocessing_control_not_a_model_failure",
+      "parent_trajectory_id": "TRAJ-568e9358630989e19901faf3",
+      "expected_reason": "RESERVED_MARKER_IN_MESSAGE",
+      "accepted_examples": 0,
+      "decisions": [
+        {
+          "task_id": "TASK-df1db8ccb538dc3f84d2",
+          "trajectory_id": "TRAJ-568e9358630989e19901faf3",
+          "split": "train",
+          "assistant_message_index": null,
+          "accepted": false,
+          "reason": "RESERVED_MARKER_IN_MESSAGE"
+        }
+      ]
+    },
+    {
+      "name": "non_special_added_token",
+      "source": "explicit_preprocessing_control_not_a_model_failure",
+      "parent_trajectory_id": "TRAJ-568e9358630989e19901faf3",
+      "expected_reason": "RESERVED_MARKER_IN_MESSAGE",
+      "accepted_examples": 0,
+      "decisions": [
+        {
+          "task_id": "TASK-df1db8ccb538dc3f84d2",
+          "trajectory_id": "TRAJ-568e9358630989e19901faf3",
+          "split": "train",
+          "assistant_message_index": null,
+          "accepted": false,
+          "reason": "RESERVED_MARKER_IN_MESSAGE"
+        }
+      ]
+    },
+    {
+      "name": "whole_turn_overlength",
+      "source": "explicit_preprocessing_control_not_a_model_failure",
+      "parent_trajectory_id": "TRAJ-568e9358630989e19901faf3",
+      "expected_reason": "MAX_LENGTH_EXCEEDED",
+      "accepted_examples": 0,
+      "decisions": [
+        {
+          "task_id": "TASK-df1db8ccb538dc3f84d2",
+          "trajectory_id": "TRAJ-568e9358630989e19901faf3",
+          "split": "train",
+          "assistant_message_index": 2,
+          "accepted": false,
+          "reason": "MAX_LENGTH_EXCEEDED"
+        },
+        {
+          "task_id": "TASK-df1db8ccb538dc3f84d2",
+          "trajectory_id": "TRAJ-568e9358630989e19901faf3",
+          "split": "train",
+          "assistant_message_index": 4,
+          "accepted": false,
+          "reason": "MAX_LENGTH_EXCEEDED"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

@@ -1,5 +1,18 @@
 # 运行入口
 
+## Day 5 入口
+
+- `setup_day5.py`：独立CUDA环境、官方wheel锁与实际GPU探针；安装日志保留。
+- `fetch_day5_models.py`：固定官方Qwen/BGE资产，验证Git blob/LFS SHA并生成或核对清单。正常复现不加`--resolve-manifests`。
+- `download_day5_ranges.py --asset qwen|torch`：可选有界分块下载；`--resume-run <已结束run.json>`仅复用再次校验的完成块，`--deadline-seconds`显式限定总时长，失败/部分下载不删除。
+- `run_day5.py --output <新目录>`：真实Qwen/BGE推理与五组消融；`--backend http --base-url <地址>`可连接已有兼容服务，默认本地CUDA。`--split train --limit 3`仅开发连通性检查。
+- `record_day5.py`：完整测试、Day2演示、Day3/4回归、平台前置检查和真实推理，保留源码与输出哈希。`--allow-dirty`归档开发源快照；`--checks-only`明确不运行模型。
+- `serve_day5.py`：Linux vLLM命令/启动入口；Windows明确退出3，表示平台阻塞。
+- `verify_day5_clone.py --code-commit <完整SHA> --output <新日志目录>`：远端新克隆、新CUDA环境、固定资产复核与一次完整正式评测，复制真实报告回主仓，拒绝覆盖已有记录。
+- `audit_day5_evidence.py --run <正式run.json> --output <新审计目录>`：13项独立编排的证据核对，包括来源、真实回放、指标、消息时序与保存向量的点积重算；不重新生成模型输出。
+
+命令在仓库根目录运行。所有输出使用新目录；模型、wheel、venv不提交，日志与清单提交。详细解释见[Day5教程](../docs/day5_walkthrough.md)。
+
 Day 2/3 入口在仓库根目录使用 Python 与 Git，只有标准库依赖。Day 4 额外使用固定版本的真实 tokenizer，先按[环境说明](../requirements/README.md)建立独立 `.venv` 并获取 8 个分词/配置文件；没有模型权重或 API 调用。
 
 ## Day 4 入口

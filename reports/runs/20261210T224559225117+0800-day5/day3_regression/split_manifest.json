@@ -1,0 +1,295 @@
+{
+  "protocol": "day3-v1",
+  "seed": 20261206,
+  "split_unit": "whole scenario_family/template/group; not independent generalization evaluation",
+  "tasks": [
+    {
+      "task_id": "TASK-df1db8ccb538dc3f84d2",
+      "group_id": "GROUP-5bcb52e8a22d0c98",
+      "template_id": "TEMPLATE-5bcb52e8a22d0c98",
+      "scenario_family": "lookup",
+      "difficulty": 1,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-a815117e669c1a9a8aea",
+      "group_id": "GROUP-5bcb52e8a22d0c98",
+      "template_id": "TEMPLATE-5bcb52e8a22d0c98",
+      "scenario_family": "lookup",
+      "difficulty": 1,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-15ca1aab658982828d19",
+      "group_id": "GROUP-5bcb52e8a22d0c98",
+      "template_id": "TEMPLATE-5bcb52e8a22d0c98",
+      "scenario_family": "lookup",
+      "difficulty": 1,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-8d136066885d3f62c4d3",
+      "group_id": "GROUP-5bcb52e8a22d0c98",
+      "template_id": "TEMPLATE-5bcb52e8a22d0c98",
+      "scenario_family": "lookup",
+      "difficulty": 1,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-1b3c26e90c9b003011eb",
+      "group_id": "GROUP-59a143c85a04959d",
+      "template_id": "TEMPLATE-59a143c85a04959d",
+      "scenario_family": "missing_order",
+      "difficulty": 2,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-e4ec8d11dc4f1ea4ae4a",
+      "group_id": "GROUP-59a143c85a04959d",
+      "template_id": "TEMPLATE-59a143c85a04959d",
+      "scenario_family": "missing_order",
+      "difficulty": 2,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-5a17a8fe4213c769b971",
+      "group_id": "GROUP-59a143c85a04959d",
+      "template_id": "TEMPLATE-59a143c85a04959d",
+      "scenario_family": "missing_order",
+      "difficulty": 2,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-e93363fee86e68987ed2",
+      "group_id": "GROUP-59a143c85a04959d",
+      "template_id": "TEMPLATE-59a143c85a04959d",
+      "scenario_family": "missing_order",
+      "difficulty": 2,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-c60d3648f64d26906089",
+      "group_id": "GROUP-16fcfc2313b82633",
+      "template_id": "TEMPLATE-16fcfc2313b82633",
+      "scenario_family": "change_success",
+      "difficulty": 3,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-1bc46ac32e6b67d194c1",
+      "group_id": "GROUP-16fcfc2313b82633",
+      "template_id": "TEMPLATE-16fcfc2313b82633",
+      "scenario_family": "change_success",
+      "difficulty": 3,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-d843184713f5a064e350",
+      "group_id": "GROUP-16fcfc2313b82633",
+      "template_id": "TEMPLATE-16fcfc2313b82633",
+      "scenario_family": "change_success",
+      "difficulty": 3,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-ec7e3629c7563c415384",
+      "group_id": "GROUP-16fcfc2313b82633",
+      "template_id": "TEMPLATE-16fcfc2313b82633",
+      "scenario_family": "change_success",
+      "difficulty": 3,
+      "split": "train"
+    },
+    {
+      "task_id": "TASK-b2a1ee958e8b61c3d6db",
+      "group_id": "GROUP-de904de9ccc644a0",
+      "template_id": "TEMPLATE-de904de9ccc644a0",
+      "scenario_family": "unsupported",
+      "difficulty": 1,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-acdd16117a2fcf03fad4",
+      "group_id": "GROUP-de904de9ccc644a0",
+      "template_id": "TEMPLATE-de904de9ccc644a0",
+      "scenario_family": "unsupported",
+      "difficulty": 1,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-9d9264f2be01bbed7480",
+      "group_id": "GROUP-de904de9ccc644a0",
+      "template_id": "TEMPLATE-de904de9ccc644a0",
+      "scenario_family": "unsupported",
+      "difficulty": 1,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-0a4863ae4e589e8d3836",
+      "group_id": "GROUP-de904de9ccc644a0",
+      "template_id": "TEMPLATE-de904de9ccc644a0",
+      "scenario_family": "unsupported",
+      "difficulty": 1,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-373c221bb5c3cf572110",
+      "group_id": "GROUP-8957b453e17278a6",
+      "template_id": "TEMPLATE-8957b453e17278a6",
+      "scenario_family": "missing_target",
+      "difficulty": 2,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-b2587f124db7c1df2f48",
+      "group_id": "GROUP-8957b453e17278a6",
+      "template_id": "TEMPLATE-8957b453e17278a6",
+      "scenario_family": "missing_target",
+      "difficulty": 2,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-96fe321824e5c5b3da5d",
+      "group_id": "GROUP-8957b453e17278a6",
+      "template_id": "TEMPLATE-8957b453e17278a6",
+      "scenario_family": "missing_target",
+      "difficulty": 2,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-4da1b50fec9a2fbb2e7e",
+      "group_id": "GROUP-8957b453e17278a6",
+      "template_id": "TEMPLATE-8957b453e17278a6",
+      "scenario_family": "missing_target",
+      "difficulty": 2,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-48b9b7de56a3bc8bd5f5",
+      "group_id": "GROUP-3b30ca86183db4f9",
+      "template_id": "TEMPLATE-3b30ca86183db4f9",
+      "scenario_family": "business_reject",
+      "difficulty": 3,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-51d54d4bc3d497a7398f",
+      "group_id": "GROUP-3b30ca86183db4f9",
+      "template_id": "TEMPLATE-3b30ca86183db4f9",
+      "scenario_family": "business_reject",
+      "difficulty": 3,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-b94d72706b9cbc302a23",
+      "group_id": "GROUP-3b30ca86183db4f9",
+      "template_id": "TEMPLATE-3b30ca86183db4f9",
+      "scenario_family": "business_reject",
+      "difficulty": 3,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-3c9f0123a5c1bd886b18",
+      "group_id": "GROUP-3b30ca86183db4f9",
+      "template_id": "TEMPLATE-3b30ca86183db4f9",
+      "scenario_family": "business_reject",
+      "difficulty": 3,
+      "split": "validation"
+    },
+    {
+      "task_id": "TASK-dc826d1a774e30bebb47",
+      "group_id": "GROUP-b24a4dc716ce27a8",
+      "template_id": "TEMPLATE-b24a4dc716ce27a8",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-b1b2bfae862c60e0fba4",
+      "group_id": "GROUP-b24a4dc716ce27a8",
+      "template_id": "TEMPLATE-b24a4dc716ce27a8",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-1c1ebe2343383303c150",
+      "group_id": "GROUP-b24a4dc716ce27a8",
+      "template_id": "TEMPLATE-b24a4dc716ce27a8",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-1ab4ad5dc5565c2ff81c",
+      "group_id": "GROUP-b24a4dc716ce27a8",
+      "template_id": "TEMPLATE-b24a4dc716ce27a8",
+      "scenario_family": "clarify_only",
+      "difficulty": 1,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-3d25eebb2a3f2d39d1fb",
+      "group_id": "GROUP-d587a42f7e0b88ce",
+      "template_id": "TEMPLATE-d587a42f7e0b88ce",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-749063bfce0757369fec",
+      "group_id": "GROUP-d587a42f7e0b88ce",
+      "template_id": "TEMPLATE-d587a42f7e0b88ce",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-3fa2f95ebda87bdddbdb",
+      "group_id": "GROUP-d587a42f7e0b88ce",
+      "template_id": "TEMPLATE-d587a42f7e0b88ce",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-c786c62196f5f4b6675c",
+      "group_id": "GROUP-d587a42f7e0b88ce",
+      "template_id": "TEMPLATE-d587a42f7e0b88ce",
+      "scenario_family": "missing_quantity",
+      "difficulty": 2,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-e2eebad502b915abfec8",
+      "group_id": "GROUP-e34abb7b7804f8d7",
+      "template_id": "TEMPLATE-e34abb7b7804f8d7",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-bd0ccc728c522f5555b4",
+      "group_id": "GROUP-e34abb7b7804f8d7",
+      "template_id": "TEMPLATE-e34abb7b7804f8d7",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-0da5c10d6476d271eb45",
+      "group_id": "GROUP-e34abb7b7804f8d7",
+      "template_id": "TEMPLATE-e34abb7b7804f8d7",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "split": "test"
+    },
+    {
+      "task_id": "TASK-04ddebf85d60bc5ade6c",
+      "group_id": "GROUP-e34abb7b7804f8d7",
+      "template_id": "TEMPLATE-e34abb7b7804f8d7",
+      "scenario_family": "fault_recovery",
+      "difficulty": 3,
+      "split": "test"
+    }
+  ]
+}

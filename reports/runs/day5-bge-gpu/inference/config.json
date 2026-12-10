@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "model_kind": "original_Qwen_instruct_not_project_finetuned",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "max_new_tokens": 512,
+  "max_context_tokens": 8192,
+  "seed": 20261210,
+  "max_steps": 12,
+  "max_plan_steps": 8,
+  "max_repeated_calls": 2,
+  "retrieval_top_k": 6,
+  "arms": [
+    {
+      "name": "react_full",
+      "planner": false,
+      "memory_mode": "full",
+      "retrieval": false
+    },
+    {
+      "name": "plan_full",
+      "planner": true,
+      "memory_mode": "full",
+      "retrieval": false
+    },
+    {
+      "name": "plan_window",
+      "planner": true,
+      "memory_mode": "window",
+      "retrieval": false
+    },
+    {
+      "name": "plan_summary",
+      "planner": true,
+      "memory_mode": "summary",
+      "retrieval": false
+    },
+    {
+      "name": "plan_summary_bge",
+      "planner": true,
+      "memory_mode": "summary",
+      "retrieval": true
+    }
+  ],
+  "evaluation_split": "test",
+  "selection_policy": "all_12_frozen_Day3_test_tasks_once_per_arm; no best_of_n",
+  "training_performed": false,
+  "vllm_served": false
+}

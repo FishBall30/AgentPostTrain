@@ -1,0 +1,12 @@
+{
+  "kind": "analytic_two_class_fixture_not_model_loss",
+  "causal_shift": true,
+  "labels": [
+    -100,
+    1,
+    -100
+  ],
+  "expected_loss": 0.6931471805599453,
+  "actual_loss": 0.6931471805599453,
+  "changed_ignored_position_loss": 0.6931471805599453
+}

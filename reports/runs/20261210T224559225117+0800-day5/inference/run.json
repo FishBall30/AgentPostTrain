@@ -1,0 +1,356 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-10T14:46:27.142525+00:00",
+  "split": "train",
+  "limit": 3,
+  "data_origin": "original_synthetic_scripted_tasks; new real model responses",
+  "training_performed": false,
+  "vllm_served": false,
+  "arms": {
+    "react_full": {
+      "episodes": 3,
+      "model_calls": 4,
+      "metrics": {
+        "tasks": 3,
+        "tool_schema_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "undefined_reason": null
+        },
+        "episode_success_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {},
+        "issue_counts": {
+          "ASKED_ALREADY_KNOWN_SLOT": 2,
+          "FINAL_FACTS_OR_OUTCOME_INVALID": 3,
+          "GOAL_STATE_NOT_REACHED": 2,
+          "MISSING_FINAL": 3,
+          "MISSING_OBSERVATION": 1
+        }
+      },
+      "stop_reasons": {
+        "asked_known_slot": 2,
+        "invalid_direct_step_id": 1
+      },
+      "episode_seconds_median": 2.0364039999985835,
+      "episode_seconds_p95": 2.0364039999985835,
+      "prompt_tokens": 5091,
+      "completion_tokens": 106,
+      "usage_complete": true,
+      "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+    },
+    "plan_full": {
+      "episodes": 3,
+      "model_calls": 3,
+      "metrics": {
+        "tasks": 3,
+        "tool_schema_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "episode_success_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {},
+        "issue_counts": {
+          "INVALID_EVENTS": 3
+        }
+      },
+      "stop_reasons": {
+        "invalid_plan": 3
+      },
+      "episode_seconds_median": 0.6213719000006677,
+      "episode_seconds_p95": 0.6213719000006677,
+      "prompt_tokens": 3754,
+      "completion_tokens": 60,
+      "usage_complete": true,
+      "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+    },
+    "plan_window": {
+      "episodes": 3,
+      "model_calls": 3,
+      "metrics": {
+        "tasks": 3,
+        "tool_schema_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "episode_success_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {},
+        "issue_counts": {
+          "INVALID_EVENTS": 3
+        }
+      },
+      "stop_reasons": {
+        "invalid_plan": 3
+      },
+      "episode_seconds_median": 0.6337372999987565,
+      "episode_seconds_p95": 0.6337372999987565,
+      "prompt_tokens": 3754,
+      "completion_tokens": 60,
+      "usage_complete": true,
+      "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+    },
+    "plan_summary": {
+      "episodes": 3,
+      "model_calls": 3,
+      "metrics": {
+        "tasks": 3,
+        "tool_schema_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "episode_success_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {},
+        "issue_counts": {
+          "INVALID_EVENTS": 3
+        }
+      },
+      "stop_reasons": {
+        "invalid_plan": 3
+      },
+      "episode_seconds_median": 0.6151973999949405,
+      "episode_seconds_p95": 0.6151973999949405,
+      "prompt_tokens": 3754,
+      "completion_tokens": 60,
+      "usage_complete": true,
+      "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+    },
+    "plan_summary_bge": {
+      "episodes": 3,
+      "model_calls": 3,
+      "metrics": {
+        "tasks": 3,
+        "tool_schema_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "episode_success_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "plan_milestone_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "undefined_reason": null
+        },
+        "unfounded_argument_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "undefined_reason": "no_applicable_samples"
+        },
+        "provenance_unscored_calls": 0,
+        "tool_error_counts": {},
+        "issue_counts": {
+          "INVALID_EVENTS": 3
+        }
+      },
+      "stop_reasons": {
+        "invalid_plan": 3
+      },
+      "episode_seconds_median": 0.5833061000012094,
+      "episode_seconds_p95": 0.5833061000012094,
+      "prompt_tokens": 3665,
+      "completion_tokens": 60,
+      "usage_complete": true,
+      "timing_scope": "sequential local requests including runtime overhead; first episode of first arm includes cold Qwen load; not server throughput or TTFT"
+    }
+  },
+  "model_inference_performed": true,
+  "backend_kind": "transformers",
+  "retrieval_only": false,
+  "remote_weights_verified": null,
+  "effective_selection": {
+    "split": "train",
+    "limit": 3,
+    "policy": "first_task_per_family_then_source_order",
+    "formal_test_protocol": false
+  },
+  "assets": {
+    "qwen": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "license": "apache-2.0",
+      "files_sha256": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      },
+      "manifest_sha256": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116"
+    },
+    "bge": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "license": "mit",
+      "files_sha256": {
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+      },
+      "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d"
+    }
+  },
+  "bge_backend": {
+    "model_id": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "device": "cuda",
+    "dtype": "float32",
+    "attention": "eager",
+    "pooling": "normalized CLS",
+    "dimension": 512,
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "loading_info": {
+      "missing_keys": 0,
+      "unexpected_keys": 0,
+      "mismatched_keys": 0,
+      "error_msgs": 0
+    },
+    "training": false,
+    "query_instruction": "为这个句子生成表示以用于检索相关文章："
+  },
+  "retrieval": {
+    "catalog_documents": 54,
+    "executable_tools": 6,
+    "discovery_only_documents": 48,
+    "queries": 12,
+    "k": 6,
+    "recall_at_k": 1.0,
+    "scope": "12 original single-tool queries, not a production retrieval benchmark"
+  },
+  "task_source_sha256": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+  "task_ids": [
+    "TASK-df1db8ccb538dc3f84d2",
+    "TASK-1b3c26e90c9b003011eb",
+    "TASK-c60d3648f64d26906089"
+  ],
+  "qwen_backend": {
+    "backend": "transformers_local_cuda",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "device": "cuda",
+    "precision": "bfloat16",
+    "attention": "eager",
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "seed": 20261210,
+    "max_new_tokens": 512,
+    "max_context_tokens": 8192,
+    "protocol": "json_content_action",
+    "local_files_only": true,
+    "trust_remote_code": false,
+    "runtime": {
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "cuda": "12.8",
+      "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "mismatched_keys": []
+    },
+    "loaded": true
+  },
+  "qwen_assets_unchanged": true,
+  "bge_assets_unchanged": true,
+  "cuda_memory": {
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "peak_allocated_bytes": 3477201408,
+    "peak_reserved_bytes": 4026531840,
+    "scope": "PyTorch allocator peak after BGE indexing, with resident BGE and Qwen; not total system GPU usage"
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-10T14:46:58.212716+00:00"
+}

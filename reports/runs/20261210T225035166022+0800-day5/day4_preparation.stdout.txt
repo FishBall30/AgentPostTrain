@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "protocol": "day4-sft-preparation-v1",
+  "source": {
+    "schema_version": 1,
+    "source_run_id": "20261206T123429164852+0800-day3",
+    "source_code_commit": "ec3250333565395d7c4a410ab786e709bcc01b1e",
+    "source_evidence_commit": "ba3e96ae778a0ca456d70a2714d9d8d48ee6faeb",
+    "data_origin": "original_synthetic_scripted",
+    "files": {
+      "tasks.private.jsonl": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/tasks.private.jsonl",
+        "size_bytes": 55365,
+        "sha256": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e"
+      },
+      "accepted_train.jsonl": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_train.jsonl",
+        "size_bytes": 34440,
+        "sha256": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83"
+      },
+      "accepted_validation.jsonl": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_validation.jsonl",
+        "size_bytes": 23300,
+        "sha256": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c"
+      },
+      "accepted_test.jsonl": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_test.jsonl",
+        "size_bytes": 34616,
+        "sha256": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34"
+      },
+      "reference.trajectories.jsonl": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/reference.trajectories.jsonl",
+        "size_bytes": 92356,
+        "sha256": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f"
+      },
+      "no_retry.trajectories.jsonl": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/no_retry.trajectories.jsonl",
+        "size_bytes": 82581,
+        "sha256": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41"
+      },
+      "split_manifest.json": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/dataset/split_manifest.json",
+        "size_bytes": 8880,
+        "sha256": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f"
+      },
+      "run.json": {
+        "path": "reports/runs/20261206T123429164852+0800-day3/run.json",
+        "size_bytes": 5796,
+        "sha256": "c6f69fbc97afce8b753cbaec58a6325ae64a2b8c5ef9ef966260774e5cfbcc80"
+      }
+    }
+  },
+  "input_sha256": {
+    "reports/runs/20261206T123429164852+0800-day3/dataset/tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+    "reports/runs/20261206T123429164852+0800-day3/dataset/split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+    "reports/runs/20261206T123429164852+0800-day3/run.json": "c6f69fbc97afce8b753cbaec58a6325ae64a2b8c5ef9ef966260774e5cfbcc80"
+  },
+  "input_manifest_sha256": "7f920770995409d3e41d34fddc0da8c3bab5e2e6c53890e90e43f6eed7dbcf4c",
+  "config_sha256": "393939097d742ac64b6e63b1c838a723c7551184d22b01798a3375b0e0fbfbe0",
+  "input_unchanged_during_run": true,
+  "data_origin": "original_synthetic_scripted",
+  "tokenizer": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size_bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 4917,
+        "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94"
+      },
+      {
+        "path": "config.json",
+        "size_bytes": 660,
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10"
+      },
+      {
+        "path": "generation_config.json",
+        "size_bytes": 242,
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+      },
+      {
+        "path": "merges.txt",
+        "size_bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      },
+      {
+        "path": "tokenizer.json",
+        "size_bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size_bytes": 7305,
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+      },
+      {
+        "path": "vocab.json",
+        "size_bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    ],
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "class": "Qwen2TokenizerFast",
+    "eos_token_id": 151645,
+    "pad_token_id": 151643,
+    "versions": {
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "jinja2": "3.1.6"
+    }
+  },
+  "conversations_by_split": {
+    "train": 12,
+    "validation": 12,
+    "test": 12
+  },
+  "encoding": {
+    "split": "train",
+    "input_conversations": 36,
+    "selected_conversations": 12,
+    "skipped_other_split_conversations": 24,
+    "accepted_examples": 68,
+    "rejected_decisions": 0,
+    "rejection_reasons": {},
+    "target_tokens": 3927,
+    "input_tokens": 111227,
+    "mask_policy": "current_assistant_content_and_eos; prompt_and_trailing_template_newlines_ignored; no_truncation_or_packing",
+    "scope": "tokenizer encoding only; no model forward pass or training"
+  },
+  "preference": {
+    "task_count": 36,
+    "eligible_training_pairs": 0,
+    "heldout_differences": 4,
+    "reason_counts": {
+      "heldout_not_training": 4,
+      "tie_success": 32
+    },
+    "by_split": {
+      "train": {
+        "tasks": 12,
+        "eligible": 0,
+        "strict_advantages": 0
+      },
+      "validation": {
+        "tasks": 12,
+        "eligible": 0,
+        "strict_advantages": 0
+      },
+      "test": {
+        "tasks": 12,
+        "eligible": 0,
+        "strict_advantages": 4
+      }
+    },
+    "candidate_source": "scripted_reference_and_scripted_no_retry; not model sampling",
+    "limitations": [
+      "No forced preference for ties; no new rejected policy is generated.",
+      "Held-out differences are not training data; no SFT or DPO was performed.",
+      "Natural-language text is not semantically judged; structured evidence is checked."
+    ]
+  },
+  "train_examples": 68,
+  "model_training_performed": false,
+  "model_inference_performed": false,
+  "human_review_status": "pending",
+  "limitations": [
+    "Only fixed tokenizer/chat-template preprocessing was executed; no model weights, SFT or DPO training.",
+    "Scripted trajectories are not model-generated samples or independent human labels.",
+    "Only train assistant turns are training examples; held-out preference differences cannot become training pairs.",
+    "One target assistant turn per sample, no sequence packing; earlier context is visible but loss-masked.",
+    "No generic-corpus mixture or forgetting measurement; no model performance or improvement claim.",
+    "Toy analytic loss checks masking/causal shift, not a Qwen training loss."
+  ]
+}

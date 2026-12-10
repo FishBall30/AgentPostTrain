@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-12-10T14:50:08.526564+00:00",
+  "finished_at": "2026-12-10T14:50:09.374985+00:00",
+  "command": [
+    "nvidia-smi",
+    "--query-gpu=name,driver_version,memory.total,compute_cap",
+    "--format=csv"
+  ],
+  "exit_code": 0,
+  "scope": "hardware inventory; not a throughput or utilization benchmark"
+}

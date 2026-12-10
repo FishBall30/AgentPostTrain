@@ -1,0 +1,8 @@
+{
+  "status": "interrupted",
+  "actual_time": "2026-12-10T13:21:03.9760297Z",
+  "reason": "Single stream throughput measured below 1 MB/s; replaced by bounded verified HTTP ranges",
+  "stopped_process_id": 21628,
+  "partial_directory": "artifacts/downloads/day5-interrupted-single-stream",
+  "original_record_preserved": true
+}

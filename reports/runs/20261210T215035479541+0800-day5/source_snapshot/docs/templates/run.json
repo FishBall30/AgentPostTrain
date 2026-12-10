@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "is_template": true,
+  "run_id": null,
+  "run_type": null,
+  "status": "not_run",
+  "started_at": null,
+  "finished_at": null,
+  "code_commit": null,
+  "working_tree_clean": null,
+  "command": [],
+  "exit_code": null,
+  "config_path": null,
+  "config_sha256": null,
+  "seed": null,
+  "environment": {
+    "python": null,
+    "os": null,
+    "gpu": null,
+    "driver": null,
+    "pytorch": null,
+    "cuda": null,
+    "dependency_lock_path": null
+  },
+  "data": {
+    "dataset_id": null,
+    "revision": null,
+    "source_url": null,
+    "split_manifest_path": null,
+    "split_manifest_sha256": null,
+    "retrieval_or_rebuild_instructions": null
+  },
+  "model": {
+    "model_id": null,
+    "revision": null,
+    "adapter_sha256": null
+  },
+  "artifacts": {
+    "stdout_path": null,
+    "stderr_path": null,
+    "predictions_path": null,
+    "metrics_path": null,
+    "external_artifacts": []
+  },
+  "metrics": {},
+  "limitations": [],
+  "notes": "模板，不是实际运行。复制后填写真实值；不适用字段保留 null 并说明。"
+}

@@ -1,0 +1,96 @@
+{
+  "started_at": "2026-12-10T13:28:46.639898+00:00",
+  "status": "completed",
+  "tls_verification": true,
+  "models": {
+    "bge": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "license": "mit",
+      "files_sha256": {
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "README.md": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+      },
+      "manifest_sha256": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d"
+    }
+  },
+  "steps": [
+    {
+      "model": "bge",
+      "file": "config.json",
+      "started_at": "2026-12-10T13:28:50.013299+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/config.json",
+      "action": "downloaded_verified",
+      "sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+      "size_bytes": 776,
+      "finished_at": "2026-12-10T13:28:56.567423+00:00"
+    },
+    {
+      "model": "bge",
+      "file": "tokenizer.json",
+      "started_at": "2026-12-10T13:28:56.567844+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/tokenizer.json",
+      "action": "downloaded_verified",
+      "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "size_bytes": 439125,
+      "finished_at": "2026-12-10T13:29:09.468309+00:00"
+    },
+    {
+      "model": "bge",
+      "file": "tokenizer_config.json",
+      "started_at": "2026-12-10T13:29:09.468719+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/tokenizer_config.json",
+      "action": "downloaded_verified",
+      "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+      "size_bytes": 367,
+      "finished_at": "2026-12-10T13:29:16.715462+00:00"
+    },
+    {
+      "model": "bge",
+      "file": "special_tokens_map.json",
+      "started_at": "2026-12-10T13:29:16.715934+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/special_tokens_map.json",
+      "action": "downloaded_verified",
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "size_bytes": 125,
+      "finished_at": "2026-12-10T13:29:23.405541+00:00"
+    },
+    {
+      "model": "bge",
+      "file": "vocab.txt",
+      "started_at": "2026-12-10T13:29:23.405976+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/vocab.txt",
+      "action": "downloaded_verified",
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "size_bytes": 109540,
+      "finished_at": "2026-12-10T13:29:31.719650+00:00"
+    },
+    {
+      "model": "bge",
+      "file": "README.md",
+      "started_at": "2026-12-10T13:29:31.720059+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/README.md",
+      "action": "downloaded_verified",
+      "sha256": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+      "size_bytes": 27670,
+      "finished_at": "2026-12-10T13:29:38.258000+00:00"
+    },
+    {
+      "model": "bge",
+      "file": "model.safetensors",
+      "started_at": "2026-12-10T13:29:38.258350+00:00",
+      "source_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/model.safetensors",
+      "action": "downloaded_verified",
+      "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "size_bytes": 95827648,
+      "finished_at": "2026-12-10T13:49:58.065724+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-10T13:49:58.177162+00:00"
+}

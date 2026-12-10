@@ -1,0 +1,30 @@
+{
+  "asset": "qwen",
+  "attempts_sha256": "6297a8e8847a6f0dce518ebf010165611400656caf5c0275828be7020a97ac3f",
+  "ca_bundle": "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+  "ca_bundle_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "chunk_bytes": 33554432,
+  "chunks": [],
+  "chunks_directory": "artifacts/downloads/20261210T132104413732Z-qwen",
+  "deadline_seconds": 1800,
+  "elapsed_seconds": 2.046065800001088,
+  "error_code": "REDIRECT_HOST_REJECTED",
+  "error_type": "DownloadError",
+  "exit_code": 1,
+  "finished_at": "2026-12-10T13:21:06.460375+00:00",
+  "max_attempts_per_chunk": 3,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "schema_version": 1,
+  "script_sha256": "4b508bf6ccbe950534b5f553807a0e52eb3732746d487f27ac1d7eab5bc5d526",
+  "specification": {
+    "hash_source": "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/revision/989aa7980e4cf806f80c7fef2b1adb7bc71aa306?blobs=true",
+    "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "size_bytes": 3087467144,
+    "target": "artifacts/models/qwen/model.safetensors",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors"
+  },
+  "started_at": "2026-12-10T13:21:04.414071+00:00",
+  "status": "failed",
+  "tls_verification": true,
+  "workers": 8
+}

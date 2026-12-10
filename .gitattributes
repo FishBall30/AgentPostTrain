@@ -7,3 +7,4 @@
 reports/runs/*day3*/** -text whitespace=cr-at-eol
 # Day 4 keeps captured logs and execution snapshots byte-for-byte.
 reports/runs/*day4*/** -text whitespace=cr-at-eol
+reports/runs/*day5*/** -text whitespace=cr-at-eol

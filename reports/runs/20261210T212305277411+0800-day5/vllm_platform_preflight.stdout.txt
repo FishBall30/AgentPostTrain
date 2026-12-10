@@ -1,0 +1,1 @@
+{"status": "blocked", "reason": "vLLM requires Linux; native Windows is unsupported", "platform": "Windows", "server_started": false}

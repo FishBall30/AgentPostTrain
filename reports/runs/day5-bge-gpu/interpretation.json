@@ -1,0 +1,6 @@
+{
+  "recorded_at": "2026-12-10T14:45:26.596002+00:00",
+  "kind": "log_description_correction",
+  "original_records_preserved": true,
+  "correction": "This was BGE-only GPU inference. Original results.md and cuda_memory.scope inherited Qwen wording from the shared writer; no Qwen model was loaded. Counts, vectors, rankings and measured BGE memory values are unchanged. The writer is corrected in the subsequent source snapshot."
+}

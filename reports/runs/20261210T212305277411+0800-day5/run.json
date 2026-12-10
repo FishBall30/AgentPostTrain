@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261210T212305277411+0800-day5",
+  "started_at": "2026-12-10T21:23:05.339720+08:00",
+  "status": "completed",
+  "code_commit": "30263bd556b724428390a99887693b48cb9a835d",
+  "working_tree_clean": false,
+  "source_snapshot_path": "source_snapshot",
+  "source_manifest_path": "source_manifest.json",
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.3.3",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.36.0",
+      "idna": "3.21",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.1.2",
+      "regex": "2026.12.6",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.6",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-10T21:23:05.492596+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T21:23:10.106878+08:00",
+      "passed": true,
+      "tests_run": 233
+    },
+    {
+      "name": "day2_demo",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "scripts/demo_sandbox.py"
+      ],
+      "started_at": "2026-12-10T21:23:10.107855+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "day2_demo.stdout.txt",
+      "stderr_path": "day2_demo.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T21:23:10.230230+08:00",
+      "passed": true
+    },
+    {
+      "name": "day3_regression",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "scripts/run_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261210T212305277411+0800-day5\\day3_regression"
+      ],
+      "started_at": "2026-12-10T21:23:10.230737+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "day3_regression.stdout.txt",
+      "stderr_path": "day3_regression.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T21:23:10.562063+08:00",
+      "passed": true
+    },
+    {
+      "name": "day4_preparation",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "scripts/run_day4.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\20261210T212305277411+0800-day5\\day4_regression"
+      ],
+      "started_at": "2026-12-10T21:23:10.575173+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "day4_preparation.stdout.txt",
+      "stderr_path": "day4_preparation.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T21:23:12.762313+08:00",
+      "passed": true
+    },
+    {
+      "name": "vllm_platform_preflight",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "scripts/serve_day5.py"
+      ],
+      "started_at": "2026-12-10T21:23:12.779479+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "vllm_platform_preflight.stdout.txt",
+      "stderr_path": "vllm_platform_preflight.stderr.txt",
+      "expected_exit": 3,
+      "exit_code": 3,
+      "finished_at": "2026-12-10T21:23:13.112897+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "started_at": "2026-12-10T21:23:13.113373+08:00",
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T21:23:13.287637+08:00",
+      "passed": true
+    }
+  ],
+  "training_performed": false,
+  "vllm_served": false,
+  "model_inference_performed": false,
+  "checks_only": true,
+  "evaluation_split": "test",
+  "limit": 0,
+  "day3_regression": {
+    "byte_identical_files": 13,
+    "summary_behavior_identical": true
+  },
+  "day4_regression": {
+    "byte_identical_files": 11
+  },
+  "exit_code": 0,
+  "source_unchanged_during_run": true,
+  "finished_at": "2026-12-10T21:23:13.393787+08:00",
+  "artifacts_sha256": {
+    "day2_demo.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "day2_demo.stdout.txt": "cd015adf88c85d869a378ac870cba5299f03f78bc874a58770c7247d81bc47f0",
+    "day3_regression/accepted_test.jsonl": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34",
+    "day3_regression/accepted_train.jsonl": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83",
+    "day3_regression/accepted_validation.jsonl": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c",
+    "day3_regression/control_manifest.jsonl": "05d17702e6923fc4a0b3134341abc79625a3b854a1d079ec112272baf356e14a",
+    "day3_regression/decisions.jsonl": "96affbb44dfe9197b4df1ae30c0389c3bfccbdbe5d4b48e1faeac7e84f736699",
+    "day3_regression/no_retry.evaluation.jsonl": "b4f4e072d3b51ff1c51d8340f0a10853ca74ed8f7f582d3f9ecdcc6d060fdcca",
+    "day3_regression/no_retry.trajectories.jsonl": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41",
+    "day3_regression/raw_candidates.jsonl": "0f659b822908ae63c56145bde97c5d61e2e61c88466a96b27257db91f0ac8588",
+    "day3_regression/reference.evaluation.jsonl": "9d3a4bb068d3486ad793440cb28e43536f5d20f8a46ec5fc8497fe7402e15c6c",
+    "day3_regression/reference.trajectories.jsonl": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f",
+    "day3_regression/split_manifest.json": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f",
+    "day3_regression/summary.json": "cf7588d50efc1be464f41f92c89c1ab8f784a7d6d5a3664b7f8524b8b79bd4f0",
+    "day3_regression/tasks.private.jsonl": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e",
+    "day3_regression/tasks.public.jsonl": "1e228b86357c0d24c9e84565e1100bd0c2cbde6e2a00a83fcf11f5221bf20f7c",
+    "day3_regression.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "day3_regression.stdout.txt": "44e20dc9d31122c98f06e858e846635184bcb4762b45ae21b4581100013a8446",
+    "day4_preparation.stderr.txt": "2fc2d6eca60f52686b55717939dda3552ec7430c2b66ef8970ebc4514566c06e",
+    "day4_preparation.stdout.txt": "4274073dc5b3f9e057ac28f7b3ec72f44cf9bd73c7412727c2a52a77b05bbdcc",
+    "day4_regression/collator_probe.json": "e72a2bfc9f1aed00b2f74db7dacb4b6cf050e323617acbdaf28b73c02f19327c",
+    "day4_regression/conversations.test.jsonl": "2ed72a75ce79b6d78743777c0c72670d9c448278902fc79f4d387aace58965ee",
+    "day4_regression/conversations.train.jsonl": "18d8c84010d87394914a820496532cd13dbf3c2f5498259e194ed9330580344e",
+    "day4_regression/conversations.validation.jsonl": "6ce857ccdddd472a5f386f1757eb715018bac0f153223cbc2bbb18a35c1903a6",
+    "day4_regression/encoding.decisions.jsonl": "cb99f953ae1d7c9d45be0120c882f38b9ffef70f159e90058ccaca82a8175bfe",
+    "day4_regression/loss_diagnostic.json": "3d36dbfdef910abfc8c3479d8df2878feb72aec48cb4f1b2d1f2e3810520170a",
+    "day4_regression/preference.decisions.jsonl": "2efe0b0225599455741a1b1736f7b5d29b545b4bf768e85684648cb793ddfe8d",
+    "day4_regression/review_samples.json": "14d58e5466559ee93d7bf53390f2d0647da90d8ef59e727ff3926647fda8b9bd",
+    "day4_regression/summary.json": "cd8ee19c98d5956c8377960b34fbf0b52c3ebe20524df7e68c4ffee7ddf382be",
+    "day4_regression/tokenizer_controls.json": "6d20d10b6bd761c0a2a72a6fbe1ddb04896de86c13c70a92f1b5c5e18ff6875f",
+    "day4_regression/train.examples.jsonl": "4b6fa533d4fd36be3a21dfc3fa73898408e7a5d3e9c530bb4eb6e79f3a2c143b",
+    "scaffold.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scaffold.stdout.txt": "703b8b62693e5ee32fec89ed2018403fc7f5f1efdcafe6f093cf91497bc889f5",
+    "source_manifest.json": "64ad7dc3d757ace95f9ce6ad1240abcb427cb9654d9aaa3a3a9a9a5b6bcbe2c2",
+    "tests.stderr.txt": "14aa39be46dbaef465afca3d566fcebfcd46c5fcc21a2ae622e3295220c93a08",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm_platform_preflight.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm_platform_preflight.stdout.txt": "36c4254f14589cd05e9009b99cead11f63484e9cbe6cf1b663e658b03f08df7f"
+  }
+}
