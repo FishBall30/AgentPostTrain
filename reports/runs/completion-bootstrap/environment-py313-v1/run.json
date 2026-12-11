@@ -1,0 +1,78 @@
+{
+  "started_at": "2026-12-11T15:30:28.676338+00:00",
+  "status": "completed",
+  "environment": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training",
+  "steps": [
+    {
+      "name": "venv",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "venv",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training"
+      ],
+      "started_at": "2026-12-11T15:30:30.224904+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:30:32.724579+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "install",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--only-binary=:all:",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--cert",
+        "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--require-hashes",
+        "-r",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\environment-py313-v1\\install.lock.txt"
+      ],
+      "started_at": "2026-12-11T15:30:32.727440+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:34:20.200043+00:00",
+      "stdout_sha256": "a62ee615b613acb8c87d3064b74293a7b095414214b1ec62151ac9475eee5975",
+      "stderr_sha256": "7fc33af2a6f5acdcd917057178eebd535ec16467e487156bf3267f6dfdeb7293"
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-12-11T15:34:20.204288+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:34:20.852790+00:00",
+      "stdout_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "import_smoke",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "import json,torch,transformers,peft,bitsandbytes,accelerate,trl,llamafactory; from datasets import Dataset; assert Dataset.from_dict({\"probe\":[1]})[0][\"probe\"]==1; import importlib.metadata as m; print(json.dumps({\"torch\":torch.__version__,\"transformers\":transformers.__version__,\"peft\":peft.__version__,\"bitsandbytes\":bitsandbytes.__version__,\"accelerate\":accelerate.__version__,\"trl\":trl.__version__,\"llamafactory\":m.version(\"llamafactory\"),\"scope\":\"import only; no GPU model run\"}))"
+      ],
+      "started_at": "2026-12-11T15:34:20.855950+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:34:39.587262+00:00",
+      "stdout_sha256": "f6cee0ce559f99fb04e9e4a1a4a7fbcf5ae1dd7f69909fa907e139dbcb100463",
+      "stderr_sha256": "2779e391009adc8fec991820dac69b739f690d5c2a6b53f924305410886870f0"
+    }
+  ],
+  "source_sha256": "1b1dcd29b08ce8587abbb8ce0b4209ea83d7fccf960c7e6fc465ef63021a42c2",
+  "lock_sha256": "b09488b1dd37bc1a048ab49e79ebd59ffabe3c5c3fcba1e2354f9862684bc9df",
+  "cached_cuda_wheel_sha256": "a980c9af25fbe3f5d8cf3880dd66628bcb45ad5aaf82ee380fd04f35d5e2e96b",
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:34:39.594264+00:00"
+}

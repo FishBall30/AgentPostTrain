@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T15:19:39.289544+00:00",
+  "driver_sha256": "cca309ca0aaad8f06c30207c0a818a74ed71daa2d6aad70d9fd8b947bbbf9f78",
+  "download_script_sha256": "1034412b5392dfbc0e1785e928b0a85025d6084853d2624c992fedb3d05c1622",
+  "steps": [
+    {
+      "name": "qwen7b-3",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\download_day5_ranges.py",
+        "--asset",
+        "qwen7b-3",
+        "--deadline-seconds",
+        "10800",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v3\\qwen7b-3",
+        "--resume-run",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v2\\qwen7b-3\\run.json"
+      ],
+      "started_at": "2026-12-11T15:19:39.296588+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:25:22.977591+00:00",
+      "stdout_sha256": "1f075a11565fa11ff7fa02aafffbf7afd27d21893cd587443953cfa773230794",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "qwen7b-4",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\download_day5_ranges.py",
+        "--asset",
+        "qwen7b-4",
+        "--deadline-seconds",
+        "10800",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v3\\qwen7b-4"
+      ],
+      "started_at": "2026-12-11T15:25:22.982774+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:33:57.753513+00:00",
+      "stdout_sha256": "696f623d0759546e68d1649ba3d24041edacf32e2456729ee368a2e831e3f5ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "purpose": "Resume verified shard-3 chunks after preserved first-run failure, then download shard 4; CPU only",
+  "previous_driver_sha256": "18d81884143274bfe5d9aa6d5975ba1ee9eb04493c7a4bfff749cfa6a11577f2",
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:33:57.759244+00:00"
+}

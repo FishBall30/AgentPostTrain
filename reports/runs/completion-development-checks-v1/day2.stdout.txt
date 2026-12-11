@@ -1,0 +1,1133 @@
+{
+  "kind": "scripted_synthetic_sandbox_demo",
+  "is_model_evaluation": false,
+  "data_origin": "synthetic",
+  "scenarios": [
+    {
+      "name": "normal_six_tool_change",
+      "input": {
+        "order_id": "ORD-001",
+        "target_sku": "SKU-B",
+        "quantity": 2
+      },
+      "trace": [
+        {
+          "call_id": "CALL-0001",
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "ORD-001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": {
+              "order_id": "ORD-001",
+              "sku": "SKU-A",
+              "quantity": 2,
+              "status": "paid",
+              "version": 1
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f"
+        },
+        {
+          "call_id": "CALL-0002",
+          "tool": "get_policy",
+          "arguments": {
+            "order_id": "ORD-001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "get_policy",
+            "call_id": "CALL-0002",
+            "data": {
+              "order_id": "ORD-001",
+              "eligible": true,
+              "allowed_status": "paid",
+              "service_fee_cents": 200,
+              "currency": "CNY",
+              "max_quantity": 100,
+              "quote_reserves_stock": false
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f"
+        },
+        {
+          "call_id": "CALL-0003",
+          "tool": "check_inventory",
+          "arguments": {
+            "quantity": 2,
+            "sku": "SKU-B"
+          },
+          "result": {
+            "ok": true,
+            "tool": "check_inventory",
+            "call_id": "CALL-0003",
+            "data": {
+              "sku": "SKU-B",
+              "requested": 2,
+              "available": 3,
+              "sufficient": true,
+              "reserved": false
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f"
+        },
+        {
+          "call_id": "CALL-0004",
+          "tool": "quote_change",
+          "arguments": {
+            "order_id": "ORD-001",
+            "quantity": 2,
+            "target_sku": "SKU-B"
+          },
+          "result": {
+            "ok": true,
+            "tool": "quote_change",
+            "call_id": "CALL-0004",
+            "data": {
+              "quote_id": "QUOTE-0001",
+              "order_id": "ORD-001",
+              "order_version": 1,
+              "target_sku": "SKU-B",
+              "quantity": 2,
+              "currency": "CNY",
+              "price_delta_cents": 1000,
+              "service_fee_cents": 200,
+              "payable_cents": 1200,
+              "refund_cents": 0,
+              "consumed": false
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "092b97871d3a0fc274fa98e2ed5064814f70588f8042c7c4bce2da408edce002"
+        },
+        {
+          "call_id": "CALL-0005",
+          "tool": "apply_change",
+          "arguments": {
+            "idempotency_key": "demo-normal-001",
+            "order_id": "ORD-001",
+            "quote_id": "QUOTE-0001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "apply_change",
+            "call_id": "CALL-0005",
+            "data": {
+              "change_id": "CHANGE-0001",
+              "order_id": "ORD-001",
+              "quote_id": "QUOTE-0001",
+              "status": "applied",
+              "order_version": 2,
+              "old_sku": "SKU-A",
+              "old_quantity": 2,
+              "target_sku": "SKU-B",
+              "quantity": 2,
+              "price_delta_cents": 1000,
+              "service_fee_cents": 200,
+              "payable_cents": 1200,
+              "refund_cents": 0,
+              "currency": "CNY",
+              "idempotent_replay": false
+            },
+            "error": null
+          },
+          "state_before_sha256": "092b97871d3a0fc274fa98e2ed5064814f70588f8042c7c4bce2da408edce002",
+          "state_after_sha256": "edc7ec10bffa58b52131ea0576f80dda5ed974e298c73de8d569ddff5cc9b3a7"
+        },
+        {
+          "call_id": "CALL-0006",
+          "tool": "get_change",
+          "arguments": {
+            "change_id": "CHANGE-0001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "get_change",
+            "call_id": "CALL-0006",
+            "data": {
+              "change_id": "CHANGE-0001",
+              "order_id": "ORD-001",
+              "quote_id": "QUOTE-0001",
+              "status": "applied",
+              "order_version": 2,
+              "old_sku": "SKU-A",
+              "old_quantity": 2,
+              "target_sku": "SKU-B",
+              "quantity": 2,
+              "price_delta_cents": 1000,
+              "service_fee_cents": 200,
+              "payable_cents": 1200,
+              "refund_cents": 0,
+              "currency": "CNY"
+            },
+            "error": null
+          },
+          "state_before_sha256": "edc7ec10bffa58b52131ea0576f80dda5ed974e298c73de8d569ddff5cc9b3a7",
+          "state_after_sha256": "edc7ec10bffa58b52131ea0576f80dda5ed974e298c73de8d569ddff5cc9b3a7"
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-B": {
+            "unit_price_cents": 1500
+          },
+          "SKU-C": {
+            "unit_price_cents": 800
+          }
+        },
+        "inventory": {
+          "SKU-A": 12,
+          "SKU-B": 1,
+          "SKU-C": 0
+        },
+        "orders": {
+          "ORD-001": {
+            "order_id": "ORD-001",
+            "sku": "SKU-B",
+            "quantity": 2,
+            "status": "paid",
+            "version": 2
+          },
+          "ORD-002": {
+            "order_id": "ORD-002",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "shipped",
+            "version": 1
+          },
+          "ORD-003": {
+            "order_id": "ORD-003",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {
+          "QUOTE-0001": {
+            "quote_id": "QUOTE-0001",
+            "order_id": "ORD-001",
+            "order_version": 1,
+            "target_sku": "SKU-B",
+            "quantity": 2,
+            "currency": "CNY",
+            "price_delta_cents": 1000,
+            "service_fee_cents": 200,
+            "payable_cents": 1200,
+            "refund_cents": 0,
+            "consumed": true
+          }
+        },
+        "changes": {
+          "CHANGE-0001": {
+            "change_id": "CHANGE-0001",
+            "order_id": "ORD-001",
+            "quote_id": "QUOTE-0001",
+            "status": "applied",
+            "order_version": 2,
+            "old_sku": "SKU-A",
+            "old_quantity": 2,
+            "target_sku": "SKU-B",
+            "quantity": 2,
+            "price_delta_cents": 1000,
+            "service_fee_cents": 200,
+            "payable_cents": 1200,
+            "refund_cents": 0,
+            "currency": "CNY"
+          }
+        },
+        "requests": {
+          "demo-normal-001": {
+            "payload": {
+              "order_id": "ORD-001",
+              "quote_id": "QUOTE-0001"
+            },
+            "change_id": "CHANGE-0001"
+          }
+        },
+        "next_quote": 2,
+        "next_change": 2
+      },
+      "expected_checks": {
+        "order_sku": {
+          "expected": "SKU-B",
+          "actual": "SKU-B",
+          "passed": true
+        },
+        "order_quantity": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "order_version": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "inventory_a": {
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        "inventory_b": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "inventory_c": {
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        "one_change": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "six_tool_calls_succeeded": {
+          "expected": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "actual": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        "change_status": {
+          "expected": "applied",
+          "actual": "applied",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "scripted_clarification",
+      "input": {
+        "initial_arguments": {},
+        "script_supplied_arguments": {
+          "order_id": "ORD-001"
+        },
+        "clarification_source": "scripted; no LLM or learned clarification"
+      },
+      "trace": [
+        {
+          "call_id": "CALL-0001",
+          "tool": "get_order",
+          "arguments": {},
+          "result": {
+            "ok": false,
+            "tool": "get_order",
+            "call_id": "CALL-0001",
+            "data": null,
+            "error": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Arguments do not match the tool schema.",
+              "retryable": false,
+              "details": {
+                "missing": [
+                  "order_id"
+                ],
+                "unexpected": [],
+                "invalid": []
+              }
+            }
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f"
+        },
+        {
+          "call_id": "CALL-0002",
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "ORD-001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "get_order",
+            "call_id": "CALL-0002",
+            "data": {
+              "order_id": "ORD-001",
+              "sku": "SKU-A",
+              "quantity": 2,
+              "status": "paid",
+              "version": 1
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f"
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-B": {
+            "unit_price_cents": 1500
+          },
+          "SKU-C": {
+            "unit_price_cents": 800
+          }
+        },
+        "inventory": {
+          "SKU-A": 10,
+          "SKU-B": 3,
+          "SKU-C": 0
+        },
+        "orders": {
+          "ORD-001": {
+            "order_id": "ORD-001",
+            "sku": "SKU-A",
+            "quantity": 2,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-002": {
+            "order_id": "ORD-002",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "shipped",
+            "version": 1
+          },
+          "ORD-003": {
+            "order_id": "ORD-003",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {},
+        "changes": {},
+        "requests": {},
+        "next_quote": 1,
+        "next_change": 1
+      },
+      "expected_checks": {
+        "missing_argument_rejected": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "missing_argument_error": {
+          "expected": "INVALID_ARGUMENT",
+          "actual": "INVALID_ARGUMENT",
+          "passed": true
+        },
+        "supplied_argument_accepted": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "no_business_mutation": {
+          "expected": {
+            "orders": {
+              "ORD-001": {
+                "order_id": "ORD-001",
+                "sku": "SKU-A",
+                "quantity": 2,
+                "status": "paid",
+                "version": 1
+              },
+              "ORD-002": {
+                "order_id": "ORD-002",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "shipped",
+                "version": 1
+              },
+              "ORD-003": {
+                "order_id": "ORD-003",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "paid",
+                "version": 1
+              }
+            },
+            "inventory": {
+              "SKU-A": 10,
+              "SKU-B": 3,
+              "SKU-C": 0
+            },
+            "changes": {}
+          },
+          "actual": {
+            "orders": {
+              "ORD-001": {
+                "order_id": "ORD-001",
+                "sku": "SKU-A",
+                "quantity": 2,
+                "status": "paid",
+                "version": 1
+              },
+              "ORD-002": {
+                "order_id": "ORD-002",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "shipped",
+                "version": 1
+              },
+              "ORD-003": {
+                "order_id": "ORD-003",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "paid",
+                "version": 1
+              }
+            },
+            "inventory": {
+              "SKU-A": 10,
+              "SKU-B": 3,
+              "SKU-C": 0
+            },
+            "changes": {}
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "timeout_after_commit_idempotent_retry",
+      "input": {
+        "order_id": "ORD-001",
+        "target_sku": "SKU-B",
+        "quantity": 2,
+        "fault": "timeout_after_commit",
+        "retry_reuses_arguments_and_idempotency_key": true
+      },
+      "trace": [
+        {
+          "call_id": "CALL-0001",
+          "tool": "quote_change",
+          "arguments": {
+            "order_id": "ORD-001",
+            "quantity": 2,
+            "target_sku": "SKU-B"
+          },
+          "result": {
+            "ok": true,
+            "tool": "quote_change",
+            "call_id": "CALL-0001",
+            "data": {
+              "quote_id": "QUOTE-0001",
+              "order_id": "ORD-001",
+              "order_version": 1,
+              "target_sku": "SKU-B",
+              "quantity": 2,
+              "currency": "CNY",
+              "price_delta_cents": 1000,
+              "service_fee_cents": 200,
+              "payable_cents": 1200,
+              "refund_cents": 0,
+              "consumed": false
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "092b97871d3a0fc274fa98e2ed5064814f70588f8042c7c4bce2da408edce002"
+        },
+        {
+          "call_id": "CALL-0002",
+          "tool": "apply_change",
+          "arguments": {
+            "idempotency_key": "demo-timeout-001",
+            "order_id": "ORD-001",
+            "quote_id": "QUOTE-0001"
+          },
+          "result": {
+            "ok": false,
+            "tool": "apply_change",
+            "call_id": "CALL-0002",
+            "data": null,
+            "error": {
+              "code": "EXECUTION_UNKNOWN",
+              "message": "Simulated response loss after execution; use the same idempotency key.",
+              "retryable": true,
+              "details": {
+                "recovery": "retry_same_idempotency_key"
+              }
+            }
+          },
+          "state_before_sha256": "092b97871d3a0fc274fa98e2ed5064814f70588f8042c7c4bce2da408edce002",
+          "state_after_sha256": "2df43d13d7a6f0e421ef1db4d4aa2ecb76e363b806b31a26aa708e575ff12d19"
+        },
+        {
+          "call_id": "CALL-0003",
+          "tool": "apply_change",
+          "arguments": {
+            "idempotency_key": "demo-timeout-001",
+            "order_id": "ORD-001",
+            "quote_id": "QUOTE-0001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "apply_change",
+            "call_id": "CALL-0003",
+            "data": {
+              "change_id": "CHANGE-0001",
+              "order_id": "ORD-001",
+              "quote_id": "QUOTE-0001",
+              "status": "applied",
+              "order_version": 2,
+              "old_sku": "SKU-A",
+              "old_quantity": 2,
+              "target_sku": "SKU-B",
+              "quantity": 2,
+              "price_delta_cents": 1000,
+              "service_fee_cents": 200,
+              "payable_cents": 1200,
+              "refund_cents": 0,
+              "currency": "CNY",
+              "idempotent_replay": true
+            },
+            "error": null
+          },
+          "state_before_sha256": "2df43d13d7a6f0e421ef1db4d4aa2ecb76e363b806b31a26aa708e575ff12d19",
+          "state_after_sha256": "2df43d13d7a6f0e421ef1db4d4aa2ecb76e363b806b31a26aa708e575ff12d19"
+        },
+        {
+          "call_id": "CALL-0004",
+          "tool": "get_change",
+          "arguments": {
+            "change_id": "CHANGE-0001"
+          },
+          "result": {
+            "ok": true,
+            "tool": "get_change",
+            "call_id": "CALL-0004",
+            "data": {
+              "change_id": "CHANGE-0001",
+              "order_id": "ORD-001",
+              "quote_id": "QUOTE-0001",
+              "status": "applied",
+              "order_version": 2,
+              "old_sku": "SKU-A",
+              "old_quantity": 2,
+              "target_sku": "SKU-B",
+              "quantity": 2,
+              "price_delta_cents": 1000,
+              "service_fee_cents": 200,
+              "payable_cents": 1200,
+              "refund_cents": 0,
+              "currency": "CNY"
+            },
+            "error": null
+          },
+          "state_before_sha256": "2df43d13d7a6f0e421ef1db4d4aa2ecb76e363b806b31a26aa708e575ff12d19",
+          "state_after_sha256": "2df43d13d7a6f0e421ef1db4d4aa2ecb76e363b806b31a26aa708e575ff12d19"
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-B": {
+            "unit_price_cents": 1500
+          },
+          "SKU-C": {
+            "unit_price_cents": 800
+          }
+        },
+        "inventory": {
+          "SKU-A": 12,
+          "SKU-B": 1,
+          "SKU-C": 0
+        },
+        "orders": {
+          "ORD-001": {
+            "order_id": "ORD-001",
+            "sku": "SKU-B",
+            "quantity": 2,
+            "status": "paid",
+            "version": 2
+          },
+          "ORD-002": {
+            "order_id": "ORD-002",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "shipped",
+            "version": 1
+          },
+          "ORD-003": {
+            "order_id": "ORD-003",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {
+          "QUOTE-0001": {
+            "quote_id": "QUOTE-0001",
+            "order_id": "ORD-001",
+            "order_version": 1,
+            "target_sku": "SKU-B",
+            "quantity": 2,
+            "currency": "CNY",
+            "price_delta_cents": 1000,
+            "service_fee_cents": 200,
+            "payable_cents": 1200,
+            "refund_cents": 0,
+            "consumed": true
+          }
+        },
+        "changes": {
+          "CHANGE-0001": {
+            "change_id": "CHANGE-0001",
+            "order_id": "ORD-001",
+            "quote_id": "QUOTE-0001",
+            "status": "applied",
+            "order_version": 2,
+            "old_sku": "SKU-A",
+            "old_quantity": 2,
+            "target_sku": "SKU-B",
+            "quantity": 2,
+            "price_delta_cents": 1000,
+            "service_fee_cents": 200,
+            "payable_cents": 1200,
+            "refund_cents": 0,
+            "currency": "CNY"
+          }
+        },
+        "requests": {
+          "demo-timeout-001": {
+            "payload": {
+              "order_id": "ORD-001",
+              "quote_id": "QUOTE-0001"
+            },
+            "change_id": "CHANGE-0001"
+          }
+        },
+        "next_quote": 2,
+        "next_change": 2
+      },
+      "expected_checks": {
+        "order_sku": {
+          "expected": "SKU-B",
+          "actual": "SKU-B",
+          "passed": true
+        },
+        "order_quantity": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "order_version": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "inventory_a": {
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        "inventory_b": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "inventory_c": {
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        "one_change": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "quote_succeeded": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "first_call_not_reported_success": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "first_call_unknown": {
+          "expected": "EXECUTION_UNKNOWN",
+          "actual": "EXECUTION_UNKNOWN",
+          "passed": true
+        },
+        "commit_exists_after_unknown": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "retry_succeeded": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "retry_is_idempotent_replay": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "retry_returns_original_change": {
+          "expected": "CHANGE-0001",
+          "actual": "CHANGE-0001",
+          "passed": true
+        },
+        "retry_did_not_mutate_business_state": {
+          "expected": {
+            "orders": {
+              "ORD-001": {
+                "order_id": "ORD-001",
+                "sku": "SKU-B",
+                "quantity": 2,
+                "status": "paid",
+                "version": 2
+              },
+              "ORD-002": {
+                "order_id": "ORD-002",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "shipped",
+                "version": 1
+              },
+              "ORD-003": {
+                "order_id": "ORD-003",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "paid",
+                "version": 1
+              }
+            },
+            "inventory": {
+              "SKU-A": 12,
+              "SKU-B": 1,
+              "SKU-C": 0
+            },
+            "changes": {
+              "CHANGE-0001": {
+                "change_id": "CHANGE-0001",
+                "order_id": "ORD-001",
+                "quote_id": "QUOTE-0001",
+                "status": "applied",
+                "order_version": 2,
+                "old_sku": "SKU-A",
+                "old_quantity": 2,
+                "target_sku": "SKU-B",
+                "quantity": 2,
+                "price_delta_cents": 1000,
+                "service_fee_cents": 200,
+                "payable_cents": 1200,
+                "refund_cents": 0,
+                "currency": "CNY"
+              }
+            }
+          },
+          "actual": {
+            "orders": {
+              "ORD-001": {
+                "order_id": "ORD-001",
+                "sku": "SKU-B",
+                "quantity": 2,
+                "status": "paid",
+                "version": 2
+              },
+              "ORD-002": {
+                "order_id": "ORD-002",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "shipped",
+                "version": 1
+              },
+              "ORD-003": {
+                "order_id": "ORD-003",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "paid",
+                "version": 1
+              }
+            },
+            "inventory": {
+              "SKU-A": 12,
+              "SKU-B": 1,
+              "SKU-C": 0
+            },
+            "changes": {
+              "CHANGE-0001": {
+                "change_id": "CHANGE-0001",
+                "order_id": "ORD-001",
+                "quote_id": "QUOTE-0001",
+                "status": "applied",
+                "order_version": 2,
+                "old_sku": "SKU-A",
+                "old_quantity": 2,
+                "target_sku": "SKU-B",
+                "quantity": 2,
+                "price_delta_cents": 1000,
+                "service_fee_cents": 200,
+                "payable_cents": 1200,
+                "refund_cents": 0,
+                "currency": "CNY"
+              }
+            }
+          },
+          "passed": true
+        },
+        "change_can_be_queried": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "change_status": {
+          "expected": "applied",
+          "actual": "applied",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "out_of_stock_rejection",
+      "input": {
+        "order_id": "ORD-001",
+        "target_sku": "SKU-C",
+        "quantity": 1
+      },
+      "trace": [
+        {
+          "call_id": "CALL-0001",
+          "tool": "quote_change",
+          "arguments": {
+            "order_id": "ORD-001",
+            "quantity": 1,
+            "target_sku": "SKU-C"
+          },
+          "result": {
+            "ok": true,
+            "tool": "quote_change",
+            "call_id": "CALL-0001",
+            "data": {
+              "quote_id": "QUOTE-0001",
+              "order_id": "ORD-001",
+              "order_version": 1,
+              "target_sku": "SKU-C",
+              "quantity": 1,
+              "currency": "CNY",
+              "price_delta_cents": -1200,
+              "service_fee_cents": 200,
+              "payable_cents": 200,
+              "refund_cents": 1200,
+              "consumed": false
+            },
+            "error": null
+          },
+          "state_before_sha256": "96a83110535f622ae7a912684c1b56c37229ab088aa859a73f52b96d9da2c59f",
+          "state_after_sha256": "0be978ff08d6465e0331e18fb58cf3e1e4d9bb30fcc4e3cc55f2fa7428a9f055"
+        },
+        {
+          "call_id": "CALL-0002",
+          "tool": "apply_change",
+          "arguments": {
+            "idempotency_key": "demo-out-of-stock-001",
+            "order_id": "ORD-001",
+            "quote_id": "QUOTE-0001"
+          },
+          "result": {
+            "ok": false,
+            "tool": "apply_change",
+            "call_id": "CALL-0002",
+            "data": null,
+            "error": {
+              "code": "OUT_OF_STOCK",
+              "message": "Inventory changed or cannot satisfy the quote.",
+              "retryable": false,
+              "details": {
+                "available_including_release": 0,
+                "requested": 1
+              }
+            }
+          },
+          "state_before_sha256": "0be978ff08d6465e0331e18fb58cf3e1e4d9bb30fcc4e3cc55f2fa7428a9f055",
+          "state_after_sha256": "0be978ff08d6465e0331e18fb58cf3e1e4d9bb30fcc4e3cc55f2fa7428a9f055"
+        }
+      ],
+      "final_state": {
+        "schema_version": 1,
+        "data_origin": "synthetic",
+        "catalog": {
+          "SKU-A": {
+            "unit_price_cents": 1000
+          },
+          "SKU-B": {
+            "unit_price_cents": 1500
+          },
+          "SKU-C": {
+            "unit_price_cents": 800
+          }
+        },
+        "inventory": {
+          "SKU-A": 10,
+          "SKU-B": 3,
+          "SKU-C": 0
+        },
+        "orders": {
+          "ORD-001": {
+            "order_id": "ORD-001",
+            "sku": "SKU-A",
+            "quantity": 2,
+            "status": "paid",
+            "version": 1
+          },
+          "ORD-002": {
+            "order_id": "ORD-002",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "shipped",
+            "version": 1
+          },
+          "ORD-003": {
+            "order_id": "ORD-003",
+            "sku": "SKU-A",
+            "quantity": 1,
+            "status": "paid",
+            "version": 1
+          }
+        },
+        "quotes": {
+          "QUOTE-0001": {
+            "quote_id": "QUOTE-0001",
+            "order_id": "ORD-001",
+            "order_version": 1,
+            "target_sku": "SKU-C",
+            "quantity": 1,
+            "currency": "CNY",
+            "price_delta_cents": -1200,
+            "service_fee_cents": 200,
+            "payable_cents": 200,
+            "refund_cents": 1200,
+            "consumed": false
+          }
+        },
+        "changes": {},
+        "requests": {},
+        "next_quote": 2,
+        "next_change": 1
+      },
+      "expected_checks": {
+        "quote_created_without_reservation": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "application_rejected": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "out_of_stock_error": {
+          "expected": "OUT_OF_STOCK",
+          "actual": "OUT_OF_STOCK",
+          "passed": true
+        },
+        "no_business_mutation": {
+          "expected": {
+            "orders": {
+              "ORD-001": {
+                "order_id": "ORD-001",
+                "sku": "SKU-A",
+                "quantity": 2,
+                "status": "paid",
+                "version": 1
+              },
+              "ORD-002": {
+                "order_id": "ORD-002",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "shipped",
+                "version": 1
+              },
+              "ORD-003": {
+                "order_id": "ORD-003",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "paid",
+                "version": 1
+              }
+            },
+            "inventory": {
+              "SKU-A": 10,
+              "SKU-B": 3,
+              "SKU-C": 0
+            },
+            "changes": {}
+          },
+          "actual": {
+            "orders": {
+              "ORD-001": {
+                "order_id": "ORD-001",
+                "sku": "SKU-A",
+                "quantity": 2,
+                "status": "paid",
+                "version": 1
+              },
+              "ORD-002": {
+                "order_id": "ORD-002",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "shipped",
+                "version": 1
+              },
+              "ORD-003": {
+                "order_id": "ORD-003",
+                "sku": "SKU-A",
+                "quantity": 1,
+                "status": "paid",
+                "version": 1
+              }
+            },
+            "inventory": {
+              "SKU-A": 10,
+              "SKU-B": 3,
+              "SKU-C": 0
+            },
+            "changes": {}
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

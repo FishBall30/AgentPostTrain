@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "D:\learning\interview_prep\projects\AgentPostTrain\reports\runs\completion-framework-preflight-v1\check.py", line 33, in <module>
+    DatasetDict(train=Dataset.from_list(arrays),validation=Dataset.from_list(arrays[:1])).save_to_disk(str(cache))
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\arrow_dataset.py", line 1055, in from_list
+    return cls.from_dict(mapping, features, info, split)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\arrow_dataset.py", line 1022, in from_dict
+    return cls(pa_table, info=info, split=split)
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\arrow_dataset.py", line 745, in __init__
+    self._fingerprint = generate_fingerprint(self)
+                        ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\fingerprint.py", line 216, in generate_fingerprint
+    hasher.update(state[key])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\fingerprint.py", line 192, in update
+    value_for_update = self.hash(value)
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\fingerprint.py", line 188, in hash
+    return cls.hash_bytes(dumps(value))
+                          ~~~~~^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\utils\_dill.py", line 109, in dumps
+    dump(obj, file)
+    ~~~~^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\utils\_dill.py", line 103, in dump
+    Pickler(file, recurse=True).dump(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\dill\_dill.py", line 420, in dump
+    StockPickler.dump(self, obj)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\43441\AppData\Local\Python\pythoncore-3.14-64\Lib\pickle.py", line 498, in dump
+    self.save(obj)
+    ~~~~~~~~~^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\utils\_dill.py", line 70, in save
+    dill.Pickler.save(self, obj, save_persistent_id=save_persistent_id)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\dill\_dill.py", line 414, in save
+    StockPickler.save(self, obj, save_persistent_id)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\43441\AppData\Local\Python\pythoncore-3.14-64\Lib\pickle.py", line 615, in save
+    self.save_reduce(obj=obj, *rv)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\43441\AppData\Local\Python\pythoncore-3.14-64\Lib\pickle.py", line 761, in save_reduce
+    save(state)
+    ~~~~^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\datasets\utils\_dill.py", line 70, in save
+    dill.Pickler.save(self, obj, save_persistent_id=save_persistent_id)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\dill\_dill.py", line 414, in save
+    StockPickler.save(self, obj, save_persistent_id)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\43441\AppData\Local\Python\pythoncore-3.14-64\Lib\pickle.py", line 572, in save
+    f(self, obj)  # Call unbound method with explicit self
+    ~^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion\Lib\site-packages\dill\_dill.py", line 1217, in save_module_dict
+    StockPickler.save_dict(pickler, obj)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\43441\AppData\Local\Python\pythoncore-3.14-64\Lib\pickle.py", line 1058, in save_dict
+    self._batch_setitems(obj.items(), obj)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+TypeError: Pickler._batch_setitems() takes 2 positional arguments but 3 were given
+when serializing datasets.table.InMemoryTable state
+when serializing datasets.table.InMemoryTable object

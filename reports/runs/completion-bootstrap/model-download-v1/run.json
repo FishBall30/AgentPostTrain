@@ -1,0 +1,66 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-11T14:34:06.381266+00:00",
+  "driver_sha256": "e677e2c422436163e5cabfcd153931d758c2a0b2a60d2b1ee8492cf783f35fb1",
+  "download_script_sha256": "ab8fade73ff9441f24d48f24e1269a7e1fe6ce57a9a928d19994c5732d265c1e",
+  "steps": [
+    {
+      "name": "qwen7b-1",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\download_day5_ranges.py",
+        "--asset",
+        "qwen7b-1",
+        "--deadline-seconds",
+        "10800",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v1\\qwen7b-1"
+      ],
+      "started_at": "2026-12-11T14:34:06.384195+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T14:49:37.540023+00:00",
+      "stdout_sha256": "65827c5a376a0156e0e5d376f3bd7d6a81de0654872087caafc8f5dd521869b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "qwen7b-2",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\download_day5_ranges.py",
+        "--asset",
+        "qwen7b-2",
+        "--deadline-seconds",
+        "10800",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v1\\qwen7b-2"
+      ],
+      "started_at": "2026-12-11T14:49:37.545064+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:03:52.035569+00:00",
+      "stdout_sha256": "db6d17125bc3656685ac0547bc73aa3056ac84c73379c1d05083109d52019711",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "qwen7b-3",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\download_day5_ranges.py",
+        "--asset",
+        "qwen7b-3",
+        "--deadline-seconds",
+        "10800",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v1\\qwen7b-3"
+      ],
+      "started_at": "2026-12-11T15:03:52.039446+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-11T15:11:32.576825+00:00",
+      "stdout_sha256": "7cc956ce90685fd536e743b5bf8b12b70feb100697ffd3e1dc5a46025ac43bbf",
+      "stderr_sha256": "f8e47a6a4d0152107842b7604acfdf7b5358835041afdda5ec746e040b773ca9"
+    }
+  ],
+  "purpose": "Pinned official Qwen2.5-7B-Instruct shards; CPU download only",
+  "exit_code": 1,
+  "error_type": "RuntimeError",
+  "finished_at": "2026-12-11T15:11:32.582003+00:00"
+}

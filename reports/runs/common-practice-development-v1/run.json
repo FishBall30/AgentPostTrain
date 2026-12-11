@@ -1,0 +1,96 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-11T14:41:13.661343+00:00",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\EmbodiedData-AutoPipe\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\tests",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T14:41:13.805847+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T14:41:18.081041+00:00",
+      "elapsed_seconds": 4.2752016999875195
+    },
+    {
+      "name": "float32_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\EmbodiedData-AutoPipe\\.venv\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\common-development-v1\\float32"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T14:41:18.081462+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T14:41:20.609545+00:00",
+      "elapsed_seconds": 2.5280923999962397
+    },
+    {
+      "name": "cpu_bfloat16_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\EmbodiedData-AutoPipe\\.venv\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\common-development-v1\\cpu-bfloat16",
+        "--amp"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T14:41:20.609876+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 1,
+      "finished_at": "2026-12-11T14:41:23.096855+00:00",
+      "elapsed_seconds": 2.48699299999862
+    }
+  ],
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_sha256": {
+    "__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "algorithms.py": "1104dfe84b17e8d34045ba97cd267fcdc7de1c7fd5c55af920fc71c79cb9e041",
+    "neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "record.py": "a29ff0ab31773721fad85fc234414ba62909dd0d7462549373d2dea9f9291899",
+    "tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "tests/test_common.py": "62a8e06676b53f891f26f5c675d5edea7ed08e13fb90f13f78115f42ecc1e05e",
+    "train.py": "60c5c135eab10256e4e91914f1a2f9e7b28fdf8e161a2b13a778fe38564ec3b0"
+  },
+  "scope": "Day 1-2 reference implementations and synthetic training only",
+  "user_unaided_practice_performed": false,
+  "exit_code": 1,
+  "error": {
+    "type": "RuntimeError",
+    "message": "cpu_bfloat16_training failed; original streams preserved"
+  },
+  "finished_at": "2026-12-11T14:41:23.097207+00:00",
+  "elapsed_seconds": 9.291368600010173,
+  "artifact_sha256": {
+    "cpu_bfloat16_training.stderr.txt": "c5876dc37130cc4756a789ea79211079d249053e941e9d4988c5da1d18489dd9",
+    "cpu_bfloat16_training.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "float32/best.pt": "368ebf6e71fae2ede131f7d167f7138ec6ea630e569b36e35f7efd9f29f7a02d",
+    "float32/metrics.json": "829f901b6f1696699ccb5d02aef2c0181df7417147b5c714b08cad1257e6286a",
+    "float32/updates.jsonl": "93f07eb5df69c7fe1bbfd08fa1e25f1f7459d89bec02acc04fbeea734bd743f7",
+    "float32_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "float32_training.stdout.txt": "829f901b6f1696699ccb5d02aef2c0181df7417147b5c714b08cad1257e6286a",
+    "source_manifest.json": "22587242959d6048364928da640c23beb8c2eaa105c31d12c9a63d30ea68bd54",
+    "source_snapshot/__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "source_snapshot/algorithms.py": "1104dfe84b17e8d34045ba97cd267fcdc7de1c7fd5c55af920fc71c79cb9e041",
+    "source_snapshot/neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "source_snapshot/numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "source_snapshot/record.py": "a29ff0ab31773721fad85fc234414ba62909dd0d7462549373d2dea9f9291899",
+    "source_snapshot/tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "source_snapshot/tests/test_common.py": "62a8e06676b53f891f26f5c675d5edea7ed08e13fb90f13f78115f42ecc1e05e",
+    "source_snapshot/train.py": "60c5c135eab10256e4e91914f1a2f9e7b28fdf8e161a2b13a778fe38564ec3b0",
+    "tests.stderr.txt": "e5b3ada3f324481f56cae921b9df5636a9b676a7b8a1a6c7cb6f3ffafe6fa941",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

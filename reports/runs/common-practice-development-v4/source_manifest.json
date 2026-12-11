@@ -1,0 +1,12 @@
+{
+  "__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+  "algorithms.py": "5ff2df53271c74b19f51373cb92bf4b7ccf1faaf798877cd05f6838bc833966e",
+  "neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+  "numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+  "README.md": "a0a5f24d3a6f87d242d3b3106e044be55440f613e5e522a5c9b2b9a7a4facc96",
+  "record.py": "36e4d6267172a30c2b63e7e3fd7370ae1d3c8fcbe4feb7b88b4c65f00368a5a6",
+  "tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+  "tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+  "tests/test_linked_lru.py": "36e39dc3405f09090800ad3b68bacf5541d2afced041a05514df836715f9cdb0",
+  "train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177"
+}

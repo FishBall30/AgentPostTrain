@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_run_id": "20261206T123429164852+0800-day3",
+  "source_code_commit": "ec3250333565395d7c4a410ab786e709bcc01b1e",
+  "source_evidence_commit": "ba3e96ae778a0ca456d70a2714d9d8d48ee6faeb",
+  "data_origin": "original_synthetic_scripted",
+  "files": {
+    "tasks.private.jsonl": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/tasks.private.jsonl",
+      "size_bytes": 55365,
+      "sha256": "4bed4b9d498e038dc9b57be6a721cc4ecda87aa6965c3cf31ca9b7512aaa2e2e"
+    },
+    "accepted_train.jsonl": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_train.jsonl",
+      "size_bytes": 34440,
+      "sha256": "75bb20dced87bc4b23d641a93df345dd200b69c155ec908bca79385ee1e48e83"
+    },
+    "accepted_validation.jsonl": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_validation.jsonl",
+      "size_bytes": 23300,
+      "sha256": "4dbea86121588c15a66cf6d3b438421074bc667ff66e8374f771db05db1eb21c"
+    },
+    "accepted_test.jsonl": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/accepted_test.jsonl",
+      "size_bytes": 34616,
+      "sha256": "539fe62222a8f1bb94600e6be444dbfad76e158ac0f5dd6ea1d7434a41e04b34"
+    },
+    "reference.trajectories.jsonl": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/reference.trajectories.jsonl",
+      "size_bytes": 92356,
+      "sha256": "90d8114394fe320c1fddd9583ad8563644a95551a32113cd0f158eb932907a4f"
+    },
+    "no_retry.trajectories.jsonl": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/no_retry.trajectories.jsonl",
+      "size_bytes": 82581,
+      "sha256": "a965cf44cde2499bf789d6b482516fa1697db2eb119094073032807b32babe41"
+    },
+    "split_manifest.json": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/dataset/split_manifest.json",
+      "size_bytes": 8880,
+      "sha256": "e4a352b0c7d81fd99717150dcd9b086a84046441227bcae88741d5529f9e189f"
+    },
+    "run.json": {
+      "path": "reports/runs/20261206T123429164852+0800-day3/run.json",
+      "size_bytes": 5796,
+      "sha256": "c6f69fbc97afce8b753cbaec58a6325ae64a2b8c5ef9ef966260774e5cfbcc80"
+    }
+  }
+}

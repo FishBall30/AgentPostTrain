@@ -1,0 +1,1 @@
+{"scope": "real official tokenizer and real LLaMA-Factory collator, scripted controls only, no GPU/LLM generation", "conversations": 13, "total_assistant_turns": 61, "total_supervised_tokens": 2280, "length_min": 1732, "length_max": 2782, "batch_shape": [2, 2784], "real_collator_preserves_precomputed_labels": true}

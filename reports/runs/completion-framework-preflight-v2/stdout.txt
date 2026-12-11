@@ -1,0 +1,5 @@
+[WARNING|2026-12-11 23:35:01] llamafactory.hparams.parser:149 >> We recommend enable `upcast_layernorm` in quantized training.
+[INFO|2026-12-11 23:35:01] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[WARNING|2026-12-11 23:35:01] llamafactory.data.loader:149 >> Loading dataset from disk will ignore other data arguments.
+[INFO|2026-12-11 23:35:01] llamafactory.data.loader:144 >> Loaded tokenized dataset from D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-framework-preflight-v2\arrow.
+{"scope": "SCRIPTED controls; actual HF tokenizer/LF parser/Arrow loader/collator and TRL configurations; no model load/forward/training", "conversations": 13, "assistant_turns": 61, "supervised_tokens": 2280, "lf_loaded_arrays_exact": true, "lf_collator_labels_exact": true, "dpo_same_prompt_full_tokenization": true, "trl_configurations_constructed": true, "batch_shape": [2, 2784]}

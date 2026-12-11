@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "D:\learning\interview_prep\projects\portfolio_delivery\common_practice\train.py", line 162, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\common_practice\train.py", line 159, in main
+    run(args.output,amp=args.amp,device_name=args.device)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\common_practice\train.py", line 115, in run
+    loss,samples=accumulate_mean_gradient(model,group,device,amp=amp,scaler=scaler)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\common_practice\train.py", line 64, in accumulate_mean_gradient
+    else:scaler.scale(loss).backward()
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\learning\interview_prep\projects\EmbodiedData-AutoPipe\.venv\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\learning\interview_prep\projects\EmbodiedData-AutoPipe\.venv\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\learning\interview_prep\projects\EmbodiedData-AutoPipe\.venv\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+RuntimeError: DNNL does not support bf16/f16 backward on the platform with avx2_vnni_2

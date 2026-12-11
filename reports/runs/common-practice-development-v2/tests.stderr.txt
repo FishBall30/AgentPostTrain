@@ -1,0 +1,38 @@
+test_cycle_entry_by_node_identity (test_common.AlgorithmTests.test_cycle_entry_by_node_identity) ... ok
+test_intervals_endpoint_and_containment (test_common.AlgorithmTests.test_intervals_endpoint_and_containment) ... ok
+test_list_reverse_round_trip_and_identity (test_common.AlgorithmTests.test_list_reverse_round_trip_and_identity) ... ok
+test_lru_reads_and_updates_refresh_recency (test_common.AlgorithmTests.test_lru_reads_and_updates_refresh_recency) ... ok
+test_merge_disjoint_sorted_lists (test_common.AlgorithmTests.test_merge_disjoint_sorted_lists) ... ok
+test_order_statistics_against_sort_without_input_mutation (test_common.AlgorithmTests.test_order_statistics_against_sort_without_input_mutation) ... ok
+test_three_sum_against_combinations (test_common.AlgorithmTests.test_three_sum_against_combinations) ... ok
+test_top_k_tie_contract (test_common.AlgorithmTests.test_top_k_tie_contract) ... ok
+test_unique_substring_against_exhaustive_substrings (test_common.AlgorithmTests.test_unique_substring_against_exhaustive_substrings) ... ok
+test_water_against_per_position_envelope (test_common.AlgorithmTests.test_water_against_per_position_envelope) ... ok
+test_attention_against_pytorch_math_reference (test_common.NeuralTests.test_attention_against_pytorch_math_reference) ... ok
+test_causal_attention_hand_prefix_means (test_common.NeuralTests.test_causal_attention_hand_prefix_means) ... ok
+test_fully_masked_rows_and_gradients_are_finite (test_common.NeuralTests.test_fully_masked_rows_and_gradients_are_finite) ... D:\learning\interview_prep\projects\portfolio_delivery\common_practice\tests\test_common.py:204: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  self.assertEqual(float(weights[0,0,0].sum()),0)
+ok
+test_gqa_and_mha_projected_reference_and_no_future_leak (test_common.NeuralTests.test_gqa_and_mha_projected_reference_and_no_future_leak) ... ok
+test_lora_initial_identity_and_gradient_flow (test_common.NeuralTests.test_lora_initial_identity_and_gradient_flow) ... ok
+test_rmsnorm_hand_example_and_zero (test_common.NeuralTests.test_rmsnorm_hand_example_and_zero) ... ok
+test_auc_ties_against_pairwise_definition (test_common.NumericalTests.test_auc_ties_against_pairwise_definition) ... ok
+test_cross_entropy_against_logsumexp_and_torch (test_common.NumericalTests.test_cross_entropy_against_logsumexp_and_torch) ... ok
+test_info_nce_independent_two_pair_oracle (test_common.NumericalTests.test_info_nce_independent_two_pair_oracle) ... ok
+test_kmeans_hand_clusters_final_labels_and_empty_clusters (test_common.NumericalTests.test_kmeans_hand_clusters_final_labels_and_empty_clusters) ... ok
+test_kmeans_overflow_and_invalid_budget (test_common.NumericalTests.test_kmeans_overflow_and_invalid_budget) ... ok
+test_numeric_inputs_reject_invalid_shapes_and_values (test_common.NumericalTests.test_numeric_inputs_reject_invalid_shapes_and_values) ... ok
+test_sampling_crossing_token_and_determinism (test_common.NumericalTests.test_sampling_crossing_token_and_determinism) ... ok
+test_softmax_large_offset_extremes_and_invariance (test_common.NumericalTests.test_softmax_large_offset_extremes_and_invariance) ... ok
+test_analytic_dataset_seed_and_label_rule (test_common.TrainingTests.test_analytic_dataset_seed_and_label_rule) ... ok
+test_native_cpu_bfloat16_autocast_backward (test_common.TrainingTests.test_native_cpu_bfloat16_autocast_backward) ... D:\learning\interview_prep\projects\EmbodiedData-AutoPipe\.venv\Lib\site-packages\torch\backends\mkldnn\__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:265.)
+  torch._C._set_onednn_allow_tf32(_allow_tf32)
+ok
+test_scheduler_endpoints (test_common.TrainingTests.test_scheduler_endpoints) ... ok
+test_unequal_microbatches_match_full_batch_gradient (test_common.TrainingTests.test_unequal_microbatches_match_full_batch_gradient) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.614s
+
+OK

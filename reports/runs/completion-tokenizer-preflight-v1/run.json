@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-12-11T15:04:30.479912+00:00",
+  "scope": "development real-tokenizer contract, not model training",
+  "script_sha256": "76f5aa4fb7e5e5cc8ac4dd4445d462f8cf18bf113658b08a14aee179d8ebef74",
+  "finished_at": "2026-12-11T15:04:52.268916+00:00",
+  "exit_code": 0,
+  "status": "completed"
+}

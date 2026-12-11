@@ -27,6 +27,29 @@ class Response(io.BytesIO):
 
 
 class RangeDownloadTests(unittest.TestCase):
+    def test_early_eof_retries_new_files_and_never_accepts_partial(self):
+        for payloads, succeeds in (([b"ab", b"abcd"], True), ([b"ab"] * 3, False)):
+            with self.subTest(succeeds=succeeds), tempfile.TemporaryDirectory() as temporary:
+                calls, events = [], []
+                class Opener:
+                    def open(self, req, timeout):
+                        data = payloads[len(calls)]
+                        calls.append(1)
+                        return Response(data)
+                stop = threading.Event()
+                with patch.object(stop, "wait", return_value=False):
+                    invoke = lambda: download.fetch_chunk({**download.ASSETS["qwen"], "size_bytes": 4},
+                        (0, 0, 3), Path(temporary), time.monotonic()+5, stop, Opener, events.append)
+                    if succeeds:
+                        result = invoke()
+                        self.assertEqual(result["sha256"], hashlib.sha256(b"abcd").hexdigest())
+                    else:
+                        with self.assertRaisesRegex(download.DownloadError, "CHUNK_SIZE_MISMATCH"):
+                            invoke()
+                self.assertEqual(len(calls), len(payloads))
+                self.assertEqual((Path(temporary)/"chunk-0000-attempt-1.part").read_bytes(), b"ab")
+                self.assertEqual(events[0]["status"], "failed")
+
     def make_resume_fixture(self, root, *, omit_summary=False):
         """Construct a four-byte last chunk; the first 32 MiB is deliberately missing."""
         old = root / "artifacts/downloads/old"

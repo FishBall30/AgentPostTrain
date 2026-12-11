@@ -1,0 +1,2 @@
+qwen7b-3: 41 existing chunks reverified and copied
+{"status": "failed", "record": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v2\\qwen7b-3\\run.json"}

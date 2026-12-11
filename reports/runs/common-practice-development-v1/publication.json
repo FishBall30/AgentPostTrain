@@ -1,0 +1,9 @@
+{
+  "source_repository_folder": "portfolio_delivery",
+  "source_run": "common-development-v1",
+  "copied_original_logs_without_editing_git_identity": true,
+  "checkpoint_not_published": [
+    "float32\\best.pt"
+  ],
+  "checkpoint_hash_retained_in_original_run": true
+}

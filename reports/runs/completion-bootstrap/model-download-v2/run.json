@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-11T15:15:24.717055+00:00",
+  "driver_sha256": "2f3ad30441a5fa3bce735e7b96969db63cbc17b8e3bc5ac6331966eb8f4dabae",
+  "download_script_sha256": "ab8fade73ff9441f24d48f24e1269a7e1fe6ce57a9a928d19994c5732d265c1e",
+  "steps": [
+    {
+      "name": "qwen7b-3",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\download_day5_ranges.py",
+        "--asset",
+        "qwen7b-3",
+        "--deadline-seconds",
+        "10800",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v2\\qwen7b-3",
+        "--resume-run",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\model-download-v1\\qwen7b-3\\run.json"
+      ],
+      "started_at": "2026-12-11T15:15:24.724071+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-11T15:18:32.074605+00:00",
+      "stdout_sha256": "79a70bca36c8bccbd1606e7299998aacd2f6e1de9c2684d2abc47d6aec364fca",
+      "stderr_sha256": "f8e47a6a4d0152107842b7604acfdf7b5358835041afdda5ec746e040b773ca9"
+    }
+  ],
+  "purpose": "Resume verified shard-3 chunks after preserved first-run failure, then download shard 4; CPU only",
+  "previous_driver_sha256": "4e9a7b0cd58a148cddc2c3c7e1faca9df509aa0a85336931bb7abe47f03f8e15",
+  "exit_code": 1,
+  "error_type": "RuntimeError",
+  "finished_at": "2026-12-11T15:18:32.079753+00:00"
+}

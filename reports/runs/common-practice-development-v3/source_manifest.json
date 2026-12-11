@@ -1,0 +1,11 @@
+{
+  "__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+  "algorithms.py": "1104dfe84b17e8d34045ba97cd267fcdc7de1c7fd5c55af920fc71c79cb9e041",
+  "neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+  "numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+  "README.md": "ac78efb1bbb63c438fc88d611400b02a271a65aa0b7ac8b079d1bb16a3361071",
+  "record.py": "36e4d6267172a30c2b63e7e3fd7370ae1d3c8fcbe4feb7b88b4c65f00368a5a6",
+  "tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+  "tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+  "train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177"
+}

@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-12-11T14:33:36.338920+00:00",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "--isolated",
+    "install",
+    "--dry-run",
+    "--only-binary=:all:",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--cert",
+    "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+    "--report",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\llamafactory-resolve-v1\\resolver.json",
+    "llamafactory==0.9.5",
+    "bitsandbytes==0.50.2",
+    "transformers==4.57.6",
+    "torch==2.11.0+cu128",
+    "torchvision==0.26.0",
+    "torchaudio==2.11.0"
+  ],
+  "scope": "dry-run dependency resolution only; does not modify Day5 environment",
+  "finished_at": "2026-12-11T14:34:41.761549+00:00",
+  "exit_code": 0,
+  "status": "completed",
+  "stdout.txt_sha256": "14a1fe831c9638bb686d15929f010efb502831bdc30743704ea47c8b429e019a",
+  "stderr.txt_sha256": "6f3c57110961bd88903e09b2692b42eb5f412e1e1e60d4668be417227c785561"
+}

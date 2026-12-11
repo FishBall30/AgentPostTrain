@@ -39,6 +39,9 @@ class Sandbox:
     Faults are controlled by the test harness, never by the six exposed tools.
     """
 
+    _tool_specs = TOOL_SPECS
+    _response_loss_tools = frozenset({"apply_change"})
+
     def __init__(self, fixture: dict[str, Any], max_calls: int = 32) -> None:
         if type(max_calls) is not int or not 1 <= max_calls <= 1000:
             raise ValueError("max_calls must be an integer between 1 and 1000")
@@ -46,7 +49,7 @@ class Sandbox:
         self._max_calls = max_calls
         self._calls_used = 0
         self._trace: list[dict[str, Any]] = []
-        self._faults: dict[str, deque[str]] = {name: deque() for name in TOOL_SPECS}
+        self._faults: dict[str, deque[str]] = {name: deque() for name in self._tool_specs}
         self._lock = RLock()
         self._handlers = {
             "get_order": self._get_order, "get_policy": self._get_policy,
@@ -120,11 +123,11 @@ class Sandbox:
 
     def inject_fault(self, tool: str, kind: str, times: int = 1) -> None:
         """Queue deterministic simulated faults, without sleeping or network I/O."""
-        if (type(tool) is not str or tool not in TOOL_SPECS
+        if (type(tool) is not str or tool not in self._tool_specs
                 or type(kind) is not str or kind not in FAULT_KINDS):
             raise ValueError("unknown tool or fault kind")
-        if kind == "timeout_after_commit" and tool != "apply_change":
-            raise ValueError("response-loss injection applies only to apply_change")
+        if kind == "timeout_after_commit" and tool not in self._response_loss_tools:
+            raise ValueError("response-loss injection requires an idempotent write tool")
         if type(times) is not int or not 1 <= times <= self._max_calls:
             raise ValueError("invalid fault count")
         with self._lock:
@@ -154,7 +157,7 @@ class Sandbox:
                 safe_arguments = json.loads(encoded)
                 if not isinstance(tool_name, str) or tool_name not in self._handlers:
                     raise ToolError("UNKNOWN_TOOL", "Tool name is not in the allowlist.")
-                args = validate_arguments(tool_name, arguments)
+                args = validate_arguments(tool_name, arguments, specs=self._tool_specs)
                 fault = self._faults[tool_name].popleft() if self._faults[tool_name] else None
                 if fault == "timeout_before":
                     raise ToolError("TOOL_TIMEOUT", "Simulated timeout before execution.", retryable=True)

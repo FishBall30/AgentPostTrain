@@ -41,10 +41,10 @@ def tool_schemas() -> list[dict[str, Any]]:
             for name, spec in TOOL_SPECS.items()]
 
 
-def validate_arguments(tool_name: str, arguments: Any) -> dict[str, Any]:
+def validate_arguments(tool_name: str, arguments: Any, *, specs=None) -> dict[str, Any]:
     if not isinstance(arguments, dict):
         raise ToolError("INVALID_ARGUMENT", "Arguments must be a JSON object.")
-    schema = TOOL_SPECS[tool_name]["parameters"]
+    schema = (TOOL_SPECS if specs is None else specs)[tool_name]["parameters"]
     properties = schema["properties"]
     missing = [key for key in schema["required"] if key not in arguments]
     unexpected = [str(key) for key in arguments if key not in properties]

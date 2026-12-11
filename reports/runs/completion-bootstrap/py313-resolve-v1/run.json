@@ -1,0 +1,52 @@
+{
+  "started_at": "2026-12-11T15:29:13.534834+00:00",
+  "status": "completed",
+  "base_interpreter": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+  "torch_wheel_sha256": "a980c9af25fbe3f5d8cf3880dd66628bcb45ad5aaf82ee380fd04f35d5e2e96b",
+  "steps": [
+    {
+      "name": "venv",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "venv",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313"
+      ],
+      "started_at": "2026-12-11T15:29:13.534946+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:29:15.961134+00:00"
+    },
+    {
+      "name": "resolve",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--only-binary=:all:",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--cert",
+        "C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt",
+        "--report",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-bootstrap\\py313-resolve-v1\\pip-report.json",
+        "llamafactory==0.9.5",
+        "peft==0.18.1",
+        "trl==0.24.0",
+        "accelerate==1.11.0",
+        "bitsandbytes==0.50.2",
+        "transformers==4.57.6",
+        "datasets==4.0.0",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\downloads\\torch-2.14.0+cu130-cp313-cp313-win_amd64.whl"
+      ],
+      "started_at": "2026-12-11T15:29:15.961213+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:29:48.308758+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:29:48.308780+00:00"
+}

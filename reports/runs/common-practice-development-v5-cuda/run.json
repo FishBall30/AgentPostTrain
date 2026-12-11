@@ -1,0 +1,151 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T15:01:04.671150+00:00",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\tests",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T15:01:04.842839+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:01:08.187205+00:00",
+      "elapsed_seconds": 3.344377600005828
+    },
+    {
+      "name": "float32_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\common-development-v5-cuda\\float32"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T15:01:08.187629+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:01:11.152887+00:00",
+      "elapsed_seconds": 2.965272900008131
+    },
+    {
+      "name": "cpu_bfloat16_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\common-development-v5-cuda\\cpu-bfloat16",
+        "--amp"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T15:01:11.153338+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:01:14.101513+00:00",
+      "elapsed_seconds": 2.9481872000033036
+    },
+    {
+      "name": "cuda_float32_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\common-development-v5-cuda\\cuda-float32",
+        "--device",
+        "cuda"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T15:01:14.101914+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:01:17.899446+00:00",
+      "elapsed_seconds": 3.7975429999933112
+    },
+    {
+      "name": "cuda_float16_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\common-development-v5-cuda\\cuda-float16",
+        "--device",
+        "cuda",
+        "--amp"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\portfolio_delivery",
+      "started_at": "2026-12-11T15:01:17.902668+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T15:01:21.867472+00:00",
+      "elapsed_seconds": 3.964808599994285
+    }
+  ],
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_sha256": {
+    "__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "algorithms.py": "5ff2df53271c74b19f51373cb92bf4b7ccf1faaf798877cd05f6838bc833966e",
+    "neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "README.md": "a0a5f24d3a6f87d242d3b3106e044be55440f613e5e522a5c9b2b9a7a4facc96",
+    "record.py": "795211c2e3a7a8c2b0d4bd497b17cc0d65b37f693384c402b4ce640d7c1bf9ca",
+    "tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+    "tests/test_linked_lru.py": "36e39dc3405f09090800ad3b68bacf5541d2afced041a05514df836715f9cdb0",
+    "train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177"
+  },
+  "scope": "Day 1-2 reference implementations and synthetic training only",
+  "user_unaided_practice_performed": false,
+  "git_commit": null,
+  "working_tree_clean": null,
+  "identity_note": "standalone development package; source snapshot is the identity",
+  "cuda_determinism_environment": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "exit_code": 0,
+  "source_unchanged": true,
+  "finished_at": "2026-12-11T15:01:21.868456+00:00",
+  "elapsed_seconds": 17.025626899994677,
+  "artifact_sha256": {
+    "cpu-bfloat16/best.pt": "7eae04a8007dee377b49834c64427d7040c3ed9c4ed0e100dd76ee495fd0fe38",
+    "cpu-bfloat16/metrics.json": "73dfcd7ae3babe5871ed81b03d60f591db8970cb41e57ccf38d465b0f4ff2114",
+    "cpu-bfloat16/updates.jsonl": "59a9ca9ce4526e06fcd2fbb11bd4dc193d6eb5b078d890572eb079157106933d",
+    "cpu_bfloat16_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu_bfloat16_training.stdout.txt": "73dfcd7ae3babe5871ed81b03d60f591db8970cb41e57ccf38d465b0f4ff2114",
+    "cuda-float16/best.pt": "8182fb4dc47c047acfd315b37e86ff9a6b1cde9eb72cf833bf99aacb740be856",
+    "cuda-float16/metrics.json": "fcf5e2d0ed7ded0fdd94979df5f18e049a45760d697db3c49d1bbea76abd669a",
+    "cuda-float16/updates.jsonl": "479b6802db00a01f9db6d1bdd535d998becbb0399b9cefe7a89665bb3c6a04f7",
+    "cuda-float32/best.pt": "d813592e53e6c470a6cdafd1591650a18fa55476b91de4ce5670714549b2d9cf",
+    "cuda-float32/metrics.json": "a76f39bfcc3fe1bd85e50fecc24e3d609d77b017c07a79edea875f8081de73ce",
+    "cuda-float32/updates.jsonl": "b2e9421ca367b7d03fec6d29c379562ab57d8cc0522c1ee421b370c41c9552a6",
+    "cuda_float16_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuda_float16_training.stdout.txt": "fcf5e2d0ed7ded0fdd94979df5f18e049a45760d697db3c49d1bbea76abd669a",
+    "cuda_float32_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuda_float32_training.stdout.txt": "a76f39bfcc3fe1bd85e50fecc24e3d609d77b017c07a79edea875f8081de73ce",
+    "float32/best.pt": "368ebf6e71fae2ede131f7d167f7138ec6ea630e569b36e35f7efd9f29f7a02d",
+    "float32/metrics.json": "d7db1ad9570f6dd2b5dfa9a5d6b9036d565c823f638b721122bd0ebc24e42e6b",
+    "float32/updates.jsonl": "93f07eb5df69c7fe1bbfd08fa1e25f1f7459d89bec02acc04fbeea734bd743f7",
+    "float32_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "float32_training.stdout.txt": "d7db1ad9570f6dd2b5dfa9a5d6b9036d565c823f638b721122bd0ebc24e42e6b",
+    "source_manifest.json": "40b66fc2eb919ba769ff2b0a3786241cede74c09963bee08fb60606dd11fab93",
+    "source_snapshot/__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "source_snapshot/algorithms.py": "5ff2df53271c74b19f51373cb92bf4b7ccf1faaf798877cd05f6838bc833966e",
+    "source_snapshot/neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "source_snapshot/numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "source_snapshot/README.md": "a0a5f24d3a6f87d242d3b3106e044be55440f613e5e522a5c9b2b9a7a4facc96",
+    "source_snapshot/record.py": "795211c2e3a7a8c2b0d4bd497b17cc0d65b37f693384c402b4ce640d7c1bf9ca",
+    "source_snapshot/tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "source_snapshot/tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+    "source_snapshot/tests/test_linked_lru.py": "36e39dc3405f09090800ad3b68bacf5541d2afced041a05514df836715f9cdb0",
+    "source_snapshot/train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177",
+    "tests.stderr.txt": "10eabdb30fd5785f3b48ec890c75ce16eb3bdbf40288da70cc55df0af364030d",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

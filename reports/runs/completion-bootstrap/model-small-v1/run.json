@@ -1,0 +1,88 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "LICENSE",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/LICENSE",
+      "started_at": "2026-12-11T14:32:44.500110+00:00",
+      "finished_at": "2026-12-11T14:32:46.326503+00:00",
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "size_bytes": 11343,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "README.md",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/README.md",
+      "started_at": "2026-12-11T14:32:46.326526+00:00",
+      "finished_at": "2026-12-11T14:32:48.007415+00:00",
+      "sha256": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+      "size_bytes": 6240,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "config.json",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/config.json",
+      "started_at": "2026-12-11T14:32:48.007439+00:00",
+      "finished_at": "2026-12-11T14:32:49.787580+00:00",
+      "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "size_bytes": 663,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "generation_config.json",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/generation_config.json",
+      "started_at": "2026-12-11T14:32:49.787602+00:00",
+      "finished_at": "2026-12-11T14:32:52.121645+00:00",
+      "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "size_bytes": 243,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "merges.txt",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/merges.txt",
+      "started_at": "2026-12-11T14:32:52.121673+00:00",
+      "finished_at": "2026-12-11T14:33:07.908864+00:00",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "size_bytes": 1671839,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model.safetensors.index.json",
+      "started_at": "2026-12-11T14:33:07.908908+00:00",
+      "finished_at": "2026-12-11T14:33:10.830552+00:00",
+      "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "size_bytes": 27752,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "tokenizer.json",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer.json",
+      "started_at": "2026-12-11T14:33:10.830587+00:00",
+      "finished_at": "2026-12-11T14:34:32.872740+00:00",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "size_bytes": 7031645,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer_config.json",
+      "started_at": "2026-12-11T14:34:32.872768+00:00",
+      "finished_at": "2026-12-11T14:34:34.587025+00:00",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "size_bytes": 7305,
+      "action": "downloaded_verified"
+    },
+    {
+      "path": "vocab.json",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/vocab.json",
+      "started_at": "2026-12-11T14:34:34.587051+00:00",
+      "finished_at": "2026-12-11T14:34:37.094412+00:00",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "size_bytes": 2776833,
+      "action": "downloaded_verified"
+    }
+  ],
+  "weights_downloaded": false
+}

@@ -1,0 +1,1 @@
+{"torch": "2.11.0+cu128", "transformers": "4.57.6", "peft": "0.18.1", "bitsandbytes": "0.50.2", "accelerate": "1.11.0", "trl": "0.24.0", "llamafactory": "0.9.5", "scope": "import only; no GPU model run"}

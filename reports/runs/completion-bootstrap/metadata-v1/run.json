@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "records": [
+    {
+      "name": "qwen7b",
+      "source_url": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct?blobs=true",
+      "started_at": "2026-12-11T14:30:47.074497+00:00",
+      "finished_at": "2026-12-11T14:30:48.515448+00:00",
+      "sha256": "3c198f29c78cde4ca963102e600132e04816d58bd89ffceac67504b5228fd51d",
+      "size_bytes": 9266
+    },
+    {
+      "name": "bitsandbytes",
+      "source_url": "https://pypi.org/pypi/bitsandbytes/json",
+      "started_at": "2026-12-11T14:30:48.515592+00:00",
+      "finished_at": "2026-12-11T14:30:49.617539+00:00",
+      "sha256": "529600d1d8785e233ac23cae90d1cb902f3ac7675b781c03b93535f11c30c150",
+      "size_bytes": 134036
+    },
+    {
+      "name": "peft",
+      "source_url": "https://pypi.org/pypi/peft/json",
+      "started_at": "2026-12-11T14:30:49.617628+00:00",
+      "finished_at": "2026-12-11T14:30:50.597153+00:00",
+      "sha256": "2dce10da105d98a4cf4f6a14767aeeec6a56535456704254ed55304f2d273dc5",
+      "size_bytes": 79804
+    },
+    {
+      "name": "accelerate",
+      "source_url": "https://pypi.org/pypi/accelerate/json",
+      "started_at": "2026-12-11T14:30:50.597292+00:00",
+      "finished_at": "2026-12-11T14:30:52.069732+00:00",
+      "sha256": "fb6812dcb1870363b29b071747124ac6bd321fac337427d96d662c5c0062fc99",
+      "size_bytes": 150134
+    },
+    {
+      "name": "llamafactory",
+      "source_url": "https://pypi.org/pypi/llamafactory/json",
+      "started_at": "2026-12-11T14:30:52.069896+00:00",
+      "finished_at": "2026-12-11T14:30:55.792627+00:00",
+      "sha256": "311baf4e617e9b3690ca53742c50f7f3de9f3faa9eb5a23c856d06eaaf60c6b8",
+      "size_bytes": 89614
+    },
+    {
+      "name": "trl",
+      "source_url": "https://pypi.org/pypi/trl/json",
+      "started_at": "2026-12-11T14:30:55.792815+00:00",
+      "finished_at": "2026-12-11T14:31:01.477504+00:00",
+      "sha256": "49bb7fb880b8299e551ec9953a1a2ee3e42d0eb8627dfcf8a3518fad34f901e5",
+      "size_bytes": 181846
+    }
+  ]
+}

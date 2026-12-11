@@ -1,4 +1,4 @@
-"""Download one of two pinned official assets in bounded, verified HTTP ranges.
+"""Download pinned official assets in bounded, verified HTTP ranges.
 
 This helper never installs packages, resolves versions, replaces final assets,
 or resumes an unknown partial. Failed attempts and completed chunks are kept.
@@ -44,6 +44,22 @@ ASSETS = {
         "hash_source": "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/revision/989aa7980e4cf806f80c7fef2b1adb7bc71aa306?blobs=true",
     },
 }
+
+# Original 7B target restored for the completion phase. Official fixed-revision
+# LFS content identities were fetched into completion-bootstrap/metadata-v1.
+for _index, _size, _sha in (
+    (1, 3945441440, "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"),
+    (2, 3864726352, "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"),
+    (3, 3864726424, "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"),
+    (4, 3556377672, "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"),
+):
+    _filename = f"model-{_index:05d}-of-00004.safetensors"
+    ASSETS[f"qwen7b-{_index}"] = {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/" + _filename,
+        "size_bytes": _size, "sha256": _sha,
+        "target": "artifacts/models/qwen7b/" + _filename,
+        "hash_source": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct/revision/a09a35458c702b33eeacc393d103063234e8bc28?blobs=true",
+    }
 
 
 class DownloadError(RuntimeError):
@@ -115,6 +131,12 @@ def _safe_error(exc):
 
 
 def _retryable(exc):
+    if isinstance(exc, DownloadError):
+        # A valid 206 response that closes before its declared final byte is a
+        # transport interruption. Start a NEW bounded attempt; never append the
+        # partial or weaken final length/SHA verification. Header/hash failures
+        # remain terminal.
+        return str(exc) == "CHUNK_SIZE_MISMATCH"
     if isinstance(exc, error.HTTPError):
         return exc.code in (408, 429, 500, 502, 503, 504)
     reason = exc.reason if isinstance(exc, error.URLError) else exc
