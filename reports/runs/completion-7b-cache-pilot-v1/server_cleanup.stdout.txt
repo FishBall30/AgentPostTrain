@@ -1,0 +1,2 @@
+SUCCESS: The process with PID 37640 (child process of PID 43352) has been terminated.
+SUCCESS: The process with PID 43352 (child process of PID 44984) has been terminated.

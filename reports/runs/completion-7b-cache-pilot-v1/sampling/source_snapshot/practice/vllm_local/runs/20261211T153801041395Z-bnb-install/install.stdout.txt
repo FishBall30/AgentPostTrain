@@ -1,0 +1,7 @@
+Collecting vllm-bnb-plugin==0.0.3 (from -r D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runs\20261211T153801041395Z-bnb-install\requirements.txt (line 1))
+  Downloading vllm_bnb_plugin-0.0.3-py3-none-any.whl (24 kB)
+Collecting bitsandbytes==0.50.2 (from -r D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runs\20261211T153801041395Z-bnb-install\requirements.txt (line 2))
+  Using cached bitsandbytes-0.50.2-py3-none-win_amd64.whl (39.1 MB)
+Installing collected packages: vllm-bnb-plugin, bitsandbytes
+
+Successfully installed bitsandbytes-0.50.2 vllm-bnb-plugin-0.0.3

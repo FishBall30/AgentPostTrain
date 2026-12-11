@@ -4,7 +4,7 @@
 
 正在推进真实 Qwen2.5-7B 后训练链，**项目 SFT/DPO/GRPO 尚未正式运行**。已扩展到 15 个实际有状态工具、13 类任务、1500 train / 100 validation / 200 test，并固定 [任务与评价协议](data/manifests/completion_protocol.json)。[完整合同与边界](docs/completion_contract.md)区分已经实现、实际运行和仍待验收的内容。
 
-首次真实 7B train 侧 13 类多回合 pilot 为 **6/13 严格成功**，47 次模型输出、32 次实际工具调用；[原始记录](reports/runs/completion-7b-pilot-v1/run.json)和[逐项说明](docs/experiments/completion-7b-pilot-v1.md)保留全部失败。新的连续补位与显式 prefix cache 采样将单独归档，不能把代码优化当作已实测加速。
+首次真实 7B train 侧 13 类多回合 pilot 为 **6/13 严格成功**，47 次模型输出、32 次实际工具调用；[原始记录](reports/runs/completion-7b-pilot-v1/run.json)和[逐项说明](docs/experiments/completion-7b-pilot-v1.md)保留全部失败。第二次[连续补位与显式 cache 探针](docs/experiments/completion-7b-cache-pilot-v1.md)也为 6/13，完整动作结构 46/47，真实生成 100.593 秒；同时改变了多个条件，不冒称单变量加速或模型收益。
 
 独立 CPU 开发检查 [v9](reports/runs/completion-development-checks-v9/run.json)实际通过 **347 项测试**及 Day 2/3 回归；此前 v8 的断言层级错误与实际 named-policy DPO checkpoint 控制失败均保留。小模型数值/控制测试、一次 7B LoRA 参数更新、通用合成教学训练，都不等于完整项目训练完成。
 

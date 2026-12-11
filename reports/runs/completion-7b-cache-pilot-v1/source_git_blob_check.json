@@ -1,0 +1,7 @@
+{
+  "code_commit": "a1a2c618a12f927cb86c296cf0705a0cb0fcc872",
+  "files_checked": 352,
+  "all_git_blob_bytes_equal": true,
+  "mismatches": [],
+  "method": "SHA256 actual captured bytes and Git blob SHA1 of blob header plus exact same bytes; no EOL normalization"
+}
