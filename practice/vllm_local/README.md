@@ -18,6 +18,22 @@
 
 ## 复现
 
+另一个独立真实运行 `runs/api-probe-7b-nf4-v1/run.json` 已验证官方 `Qwen2.5-7B-Instruct`（revision `a09a35458c702b33eeacc393d103063234e8bc28`）通过插件进行 NF4 双重量化加载：启动 57.1958 秒；各 16 个请求、各 1,024 输出 token，单并发 25.7551 token/s，四并发 95.1993 token/s，中位延迟分别 2.4929 / 2.6320 秒。它使用 BF16 计算、4,096 上下文、0.75 显存预算；同样是基座服务，尚无适配器。该轮的权重与 config 哈希前后一致，记录中的 `adapter_inputs_unchanged=true` 对空适配器集合成立，**不表示已经测试了适配器**。
+
+vLLM 0.34 的 bitsandbytes 支持通过官方 `vllm-bnb-plugin` 提供，独立 `install_bnb.py` 锁定并校验了插件 0.0.3 与 bitsandbytes 0.50.2；安装和 `pip check` 均有原始记录。后续 `serve_probe.py --adapter` 实现对每个请求显式传入 `LoRARequest`，2 个 CPU 合同测试验证转发和拒绝时不回落基座；真实 GPU 适配器结果仍须后续独立日志。
+
+## 轨迹生成专用原始 Token 接口
+
+`serve_raw.py` 的 `/generate` 不使用社区聊天端点的文本后处理。它校验官方 7B 的全部 13 个文件，按官方模板生成 Token IDs，直接送入 vLLM，再逐个返回实际输出 ID。请求只接受 `messages / temperature / max_new_tokens / seed`；响应保留 `output_ids / prompt_ids_sha256 / raw_text / finish_reason / input_tokens / output_tokens`，以及对应的服务身份哈希。所有角色控制 Token 均保留，禁止 JSON 修补或截断上下文。输入与输出内容是否符合工具任务，由上层沙箱单独判断。
+
+`runs/raw-api-probe-v3/run.json` 是实际 7B GPU 四并发验证：输入均为 46 Token，输出依次 18 / 24 / 17 / 22 Token，均自然停止；客户端独立重算模板 ID 哈希和原始解码，全部一致。此前 v1/v2 因 Transformers 5.22 把 `return_dict` 默认改为 `True` 导致接口拒绝，失败日志保留；服务与客户端显式指定 `return_dict=False` 后重跑成功。当前 15 项 CPU 合同测试覆盖下载、适配器转发和 HTTP 输入/超长/身份错配/超时路径，不能把这些控制测试称作模型准确率。
+
+```powershell
+& ./runtime/python.exe serve_raw.py --model <本地7B目录> --manifest <completion_qwen7b.json> --identity-output <新的identity.json路径>
+```
+
+只监听 `127.0.0.1:18732`。`GET /health` 返回模型 revision、各资产 SHA、环境、服务源码哈希及适配器身份；无适配器时 `adapter_files_sha256={}`。输入 ID 的哈希算法为整数列表的紧凑 JSON `json.dumps(ids, separators=(',',':'))` 的 UTF-8 SHA-256。采样参数显式固定 top_p=0.95、top_k=20、repetition_penalty=1.05；温度和随机种子来自各次请求。Windows vLLM 与 Transformers 即使使用同一权重和种子，也不承诺浮点运算与采样结果逐位一致；公平评测必须固定后端。
+
 在 Windows PowerShell 中，以本目录为当前目录，已有可用 Python 执行：
 
 ```powershell
@@ -26,6 +42,8 @@ python prepare.py --stage install
 & ./runtime/python.exe -m unittest test_ranges -v
 & ./runtime/python.exe record_probe.py --model <已校验的本地Qwen目录> --output runs/api-probe-new
 ```
+
+7B NF4 另需先运行 `runtime/python.exe install_bnb.py`，再给录制器增加 `--quantization bitsandbytes --dtype bfloat16 --memory 0.75 --context 4096`。`install_bnb.py` 的预解析报告是可审计的历史来源，已安装环境仍由实际 `pip check` 验证。
 
 `prepare.py` 使用独立 `runtime/`，下载数 GB 文件；每次产生新的日志目录，已有输出不会覆盖。当前 CA 路径是本机 Git for Windows 的证书包，其他机器应显式配置正确的 CA。模型需要先按 AgentPostTrain 的 `data/manifests/day5_qwen.json` 获取并校验；不使用外部推理 API。模型资产及环境不纳入 Git。
 

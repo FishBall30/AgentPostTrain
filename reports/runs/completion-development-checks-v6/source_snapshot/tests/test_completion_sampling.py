@@ -1,0 +1,81 @@
+"""Batched driver with an explicit queued backend double; never model evidence."""
+from copy import deepcopy
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts')]
+from agentposttrain.completion_tasks import generate_tasks,canonical
+from agentposttrain.completion_evidence import read_jsonl
+from sample_completion import sample_tasks
+from test_completion_dialogue import complete_with_test_policy
+
+
+class LengthTokenizer:
+    def apply_chat_template(self,messages,**kwargs):
+        return canonical(messages)
+    def __call__(self,text,**kwargs):
+        return {'input_ids':list(text)}
+
+
+class QueuedEngine:
+    def __init__(self,tasks,*,truncated=False,fail=False):
+        self.tokenizer=LengthTokenizer();self.max_context=100000;self.invocations=0
+        self.truncated,self.fail=truncated,fail
+        self.controls={canonical(t['visible']):complete_with_test_policy(t).record()['events'] for t in tasks}
+    def generate(self,conversations,**kwargs):
+        self.invocations+=1
+        if self.fail: raise RuntimeError('deliberate fixture backend failure')
+        result=[]
+        for messages in conversations:
+            key=messages[1]['content'];index=sum(m['role']=='assistant' for m in messages)
+            raw=self.controls[key][index]['raw_response']
+            result.append({'text':raw,'finish_reason':'length' if self.truncated else 'stop',
+                'batch_seconds':0.,'input_tokens':len(canonical(messages)),'output_tokens':len(raw)})
+        return result
+
+
+class SamplingTests(unittest.TestCase):
+    def tasks(self):
+        all_tasks=generate_tasks(counts={'train':13,'validation':1,'test':1})
+        return [all_tasks[0],all_tasks[8]]
+
+    def test_different_episode_lengths_keep_separate_state_and_complete_records(self):
+        tasks=self.tasks();before=deepcopy(tasks);engine=QueuedEngine(tasks)
+        with tempfile.TemporaryDirectory() as tmp:
+            rows,batches=sample_tasks(engine,tasks,Path(tmp),batch_size=2)
+            self.assertTrue(all(r['evaluation']['success'] for r in rows))
+            self.assertEqual(read_jsonl(Path(tmp)/'batch-00000.jsonl.gz'),rows)
+            self.assertEqual(batches[0]['task_count'],2)
+            self.assertEqual(batches[-1]['task_count'],1)
+            self.assertEqual(tasks,before)
+
+    def test_preflight_context_failure_has_no_backend_or_tool_execution(self):
+        tasks=self.tasks();engine=QueuedEngine(tasks);engine.max_context=1
+        with tempfile.TemporaryDirectory() as tmp:
+            rows,batches=sample_tasks(engine,tasks,Path(tmp),batch_size=2)
+            self.assertEqual(engine.invocations,0);self.assertFalse(batches)
+            self.assertTrue(all(not r['evaluation']['success'] for r in rows))
+            self.assertTrue(all(r['evaluation']['actual_tool_calls']==0 for r in rows))
+
+    def test_valid_looking_truncated_json_is_retained_but_not_executed(self):
+        tasks=self.tasks();engine=QueuedEngine(tasks,truncated=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            rows,_=sample_tasks(engine,tasks,Path(tmp),batch_size=2)
+            self.assertTrue(all(r['evaluation']['stop_reason']=='OUTPUT_TRUNCATED' for r in rows))
+            self.assertTrue(all(r['events'][0]['raw_response'].startswith('{') for r in rows))
+            self.assertTrue(all(r['evaluation']['actual_tool_calls']==0 for r in rows))
+
+    def test_backend_exception_preserves_failed_batch_and_does_not_fake_completion(self):
+        tasks=self.tasks();engine=QueuedEngine(tasks,fail=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError): sample_tasks(engine,tasks,Path(tmp),batch_size=2)
+            rows=read_jsonl(Path(tmp)/'failed-batch-00000.jsonl.gz')
+            self.assertEqual(len(rows),2)
+            self.assertTrue(all(not r['events'] for r in rows))
+            self.assertFalse((Path(tmp)/'batch-00000.jsonl.gz').exists())
+
+
+if __name__=='__main__': unittest.main()

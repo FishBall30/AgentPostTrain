@@ -27,6 +27,7 @@ def build_config(data, output, *, rank, learning_rate, epochs=2, seed=20261211):
         "dataset": "completion_train", "eval_dataset": "completion_validation",
         "train_on_prompt": False, "cutoff_len": 4096, "packing": False, "neat_packing": False,
         "flash_attn": "sdpa", "bf16": True, "fp16": False,
+        "use_reentrant_gc": False, "upcast_layernorm": True, "prediction_loss_only": True,
         "output_dir": str(output), "overwrite_output_dir": False,
         "per_device_train_batch_size": 1, "per_device_eval_batch_size": 1,
         "gradient_accumulation_steps": 8, "learning_rate": learning_rate,
@@ -40,9 +41,47 @@ def build_config(data, output, *, rank, learning_rate, epochs=2, seed=20261211):
     }
 
 
+def build_lf_trainer(config, callbacks=None):
+    """Official LF loading/trainer with the documented local loss-position collator."""
+    from llamafactory.hparams import get_train_args
+    from llamafactory.model import load_model,load_tokenizer
+    from llamafactory.data import get_dataset,get_template_and_fix_tokenizer
+    from llamafactory.data.collator import SFTDataCollatorWith4DAttentionMask
+    from llamafactory.train.sft.trainer import CustomSeq2SeqTrainer
+    from llamafactory.train.callbacks import LogCallback
+    from agentposttrain.loss_selection import SupervisedPositionCollator
+    model_args,data_args,training_args,finetuning_args,generating_args=get_train_args(config)
+    if training_args.per_device_train_batch_size != 1 or training_args.per_device_eval_batch_size != 1:
+        raise ValueError('supervised-position extension explicitly supports microbatch one only')
+    tokenizer_module=load_tokenizer(model_args)
+    tokenizer=tokenizer_module['tokenizer']
+    template=get_template_and_fix_tokenizer(tokenizer,data_args)
+    dataset_module=get_dataset(template,model_args,data_args,training_args,stage='sft',**tokenizer_module)
+    model=load_model(tokenizer,model_args,finetuning_args,training_args.do_train)
+    base_collator=SFTDataCollatorWith4DAttentionMask(template=template,model=model,pad_to_multiple_of=8,
+        label_pad_token_id=-100,block_diag_attn=False,neat_packing=False,
+        attn_implementation=getattr(model.config,'_attn_implementation',None),
+        compute_dtype=model_args.compute_dtype,**tokenizer_module)
+    return CustomSeq2SeqTrainer(model=model,args=training_args,finetuning_args=finetuning_args,
+        model_args=model_args,data_collator=SupervisedPositionCollator(base_collator),
+        callbacks=[*(callbacks or []),LogCallback()],**dataset_module,**tokenizer_module)
+
+
+def run_lf_exact(config, callbacks=None):
+    from llamafactory.extras.ploting import plot_loss
+    trainer=build_lf_trainer(config,callbacks)
+    result=trainer.train()
+    trainer.save_model();trainer.log_metrics('train',result.metrics);trainer.save_metrics('train',result.metrics)
+    trainer.save_state()
+    metrics=trainer.evaluate(metric_key_prefix='eval')
+    trainer.log_metrics('eval',metrics);trainer.save_metrics('eval',metrics)
+    plot_loss(config['output_dir'],keys=['loss','eval_loss'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-run",type=Path,required=True)
+    parser.add_argument("--profile-run",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--rank",type=int,choices=[16,32],required=True)
     parser.add_argument("--learning-rate",type=float,choices=[1e-4,2e-5],required=True)
@@ -57,6 +96,7 @@ def main():
     record = {"status":"running","started_at":now(),**identity,"framework":"LLaMA-Factory",
               "framework_version":"0.9.5","training_performed":False,
               "label_policy":"pretokenized official full chat, all assistant turns supervised, other tokens=-100",
+              "local_extension":"official LF trainer + exact supervised-position vocabulary projection; full causal context, batch one",
               "reference_data_human_review":"pending; isolated original synthetic research dataset, not a production deployment"}
     write_json(folder / "run.json",record)
     try:
@@ -65,6 +105,12 @@ def main():
             raise ValueError("data source must be an actually completed unchanged-source run")
         if not .15 <= source["general_conversation_fraction"] <= .20:
             raise ValueError("general mixture outside predeclared range")
+        profile=json.loads(args.profile_run.read_text(encoding='utf-8'))
+        if (profile.get('status')!='completed' or profile.get('exit_code')!=0 or not profile.get('source_unchanged')
+                or not profile.get('parameters_changed') or profile.get('rank')!=32
+                or profile.get('data_run_sha256')!=sha256(args.data_run/'run.json')):
+            raise ValueError('actual successful rank32 longest-row profile on this exact data required before full training')
+        record['longest_row_profile_sha256']=sha256(args.profile_run)
         tokenized = Path(source["tokenized_path"])
         for name,value in source["tokenized_sha256"].items():
             if sha256(tokenized / name) != value:
@@ -95,7 +141,6 @@ def main():
         torch.backends.cuda.matmul.allow_tf32 = False
         import hashlib
         from transformers import TrainerCallback
-        from llamafactory.train.tuner import run_exp
         def parameter_identity(model):
             h = hashlib.sha256()
             count = 0
@@ -114,7 +159,7 @@ def main():
             def on_train_end(self, args, state, control, model=None, **kwargs):
                 record["adapter_after"] = parameter_identity(model)
                 write_json(folder / "run.json",record)
-        run_exp(config,callbacks=[ParameterAudit()])
+        run_lf_exact(config,callbacks=[ParameterAudit()])
         state = json.loads((output / "trainer_state.json").read_text(encoding="utf-8"))
         if state["global_step"] <= 0 or not state.get("best_model_checkpoint"):
             raise ValueError("no real optimizer updates or validation-selected checkpoint")

@@ -1,0 +1,141 @@
+"""Record actual loopback inference with bounded startup and owned-process cleanup."""
+from __future__ import annotations
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+import hashlib
+import importlib.metadata
+import json
+import math
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import time
+from urllib import request,error
+
+ROOT=Path(__file__).resolve().parent
+
+
+def now():return datetime.now(timezone.utc).isoformat()
+def sha(path):
+    with Path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+def save(path,data):path.write_text(json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--port',type=int,default=18731)
+    parser.add_argument('--startup-seconds',type=int,default=240)
+    args=parser.parse_args()
+    if not 30<=args.startup_seconds<=600:parser.error('startup budget 30..600 seconds')
+    output=args.output.resolve();output.mkdir(parents=True,exist_ok=False)
+    model=args.model.resolve()
+    files=[ROOT/'serve_probe.py',ROOT/'record_probe.py',ROOT/'vendor/vllm_launcher.py',ROOT/'vendor/engine_dispatcher.py']
+    source={p.relative_to(ROOT).as_posix():sha(p) for p in files}
+    for p in files:
+        target=output/'source_snapshot'/p.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(p.read_bytes())
+    # Weight hashing is deliberate and occurs before the timing window.
+    weights=sorted(model.glob('*.safetensors'))
+    if not weights:raise ValueError('local safetensors required')
+    inputs={p.name:sha(p) for p in [model/'config.json',*weights]}
+    record={'status':'running','started_at':now(),'model_directory':str(model),'input_sha256':inputs,
+        'source_sha256':source,'community_windows_vllm':True,'official_linux_deployment':False,
+        'scope':'bounded local API/runtime probe; not Agent task success or trained adapter evaluation',
+        'environment':{name:importlib.metadata.version(name) for name in ('torch','vllm','transformers','triton-windows')},
+        'prefix_caching':False,'quantization':None,'adapter':None,'dtype':'float16',
+        'startup_budget_seconds':args.startup_seconds,'responses':[]}
+    save(output/'run.json',record)
+    # Binding is only a preflight. The process must actually launch its own listener.
+    with socket.socket() as sock:sock.bind(('127.0.0.1',args.port))
+    env=os.environ.copy()
+    env['PYTHONUTF8']='1'
+    env['PYTHONDONTWRITEBYTECODE']='1'
+    for key in list(env):
+        if key.startswith(('OPENAI_','ANTHROPIC_')) or key in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN'):
+            env.pop(key,None)
+    command=[str(ROOT/'runtime/python.exe'),str(ROOT/'serve_probe.py'),'--model',str(model),'--port',str(args.port)]
+    record['argv']=command
+    process=None
+    opener=request.build_opener(request.ProxyHandler({}))
+    base=f'http://127.0.0.1:{args.port}'
+    try:
+        with (output/'server.stdout.txt').open('wb') as out,(output/'server.stderr.txt').open('wb') as err:
+            process=subprocess.Popen(command,cwd=ROOT,env=env,stdout=out,stderr=err,
+                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            record['server_pid']=process.pid
+            started=time.monotonic();ready=False
+            while time.monotonic()-started<args.startup_seconds:
+                if process.poll() is not None:raise RuntimeError(f'server exited before readiness: {process.returncode}')
+                try:
+                    with opener.open(base+'/v1/models',timeout=2) as response:
+                        models=json.load(response)
+                    if models.get('data'):
+                        record['models_response']=models;ready=True;break
+                except (OSError,error.URLError,ValueError):pass
+                time.sleep(1)
+            record['startup_seconds']=time.monotonic()-started
+            if not ready:raise TimeoutError('server startup budget exceeded')
+            def ask(index):
+                prompt=f'编号 {index}。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？'
+                payload={'model':'portfolio-local-qwen','messages':[{'role':'user','content':prompt}],
+                    'temperature':0,'max_tokens':64,'stream':False}
+                began=time.perf_counter()
+                req=request.Request(base+'/v1/chat/completions',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
+                with request.build_opener(request.ProxyHandler({})).open(req,timeout=90) as response:
+                    raw=response.read()
+                result=json.loads(raw)
+                if not result.get('choices') or type(result.get('usage',{}).get('completion_tokens')) is not int:
+                    raise ValueError('missing actual completion or token usage')
+                return {'index':index,'request':payload,'response':result,'latency_seconds':time.perf_counter()-began}
+            record['warmup']=ask(-1)
+            save(output/'run.json',record)
+            for concurrency in (1,4):
+                began=time.perf_counter()
+                with ThreadPoolExecutor(max_workers=concurrency) as pool:
+                    responses=list(pool.map(ask,range(16)))
+                elapsed=time.perf_counter()-began
+                values=sorted(r['latency_seconds'] for r in responses)
+                record['responses'].append({'concurrency':concurrency,'requests':16,'wall_seconds':elapsed,
+                    'completion_tokens':sum(r['response']['usage']['completion_tokens'] for r in responses),
+                    'output_tokens_per_second':sum(r['response']['usage']['completion_tokens'] for r in responses)/elapsed,
+                    'p50_seconds':(values[7]+values[8])/2,'p99_nearest_rank_seconds':values[math.ceil(.99*len(values))-1],
+                    'p99_note':'16 samples only: nearest-rank P99 equals maximum; not production tail-latency evidence',
+                    'raw_responses':responses})
+                save(output/'run.json',record)
+            record['status']='completed'
+    except Exception as exc:
+        record.update(status='failed',error={'type':type(exc).__name__,'message':str(exc)})
+    finally:
+        if process is not None:
+            # Only this Popen process and its current descendants are owned here.
+            import psutil
+            try:
+                parent=psutil.Process(process.pid)
+                children=parent.children(recursive=True)
+                record['cleanup_owned_pids']=[p.pid for p in children]+[parent.pid]
+                for child in children:
+                    try:child.terminate()
+                    except psutil.NoSuchProcess:pass
+                try:parent.terminate()
+                except psutil.NoSuchProcess:pass
+                _,alive=psutil.wait_procs(children+[parent],timeout=5)
+                for child in alive:
+                    try:child.kill()
+                    except psutil.NoSuchProcess:pass
+            except psutil.NoSuchProcess:pass
+            try:record['server_exit_code_after_cleanup']=process.wait(timeout=5)
+            except subprocess.TimeoutExpired:record['server_exit_code_after_cleanup']=None
+        record.update(finished_at=now(),source_unchanged=all(sha(ROOT/n)==h for n,h in source.items()),
+            model_inputs_unchanged=all(sha(model/n)==h for n,h in inputs.items()))
+        if not record['model_inputs_unchanged']:record.update(status='failed',error={'type':'InputChanged','message':'model input hash changed during probe'})
+        record['artifact_sha256']={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file() and p.name!='run.json'}
+        save(output/'run.json',record)
+    print(json.dumps({k:record[k] for k in ('status','started_at','finished_at','source_unchanged')},ensure_ascii=False))
+    return 0 if record['status']=='completed' and record['source_unchanged'] else 1
+
+
+if __name__=='__main__':raise SystemExit(main())

@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--backend", choices=['hf','vllm'], default='hf')
+    parser.add_argument("--endpoint", default='http://127.0.0.1:18732')
     parser.add_argument("--timeout", type=int, default=7200)
     args = parser.parse_args()
     if not 60 <= args.timeout <= 86400:
@@ -84,7 +86,7 @@ def main():
         else:
             command = [sys.executable, "-X", "utf8", "scripts/sample_completion.py", "--output", str(folder / "sampling"),
                        "--split", args.split, "--limit", str(args.limit), "--batch-size", str(args.batch_size),
-                       "--temperature", str(args.temperature)]
+                       "--temperature", str(args.temperature),"--backend",args.backend,"--endpoint",args.endpoint]
             # Creating this evidence directory makes the tree nonempty but does
             # not change the already captured source. Child still snapshots and
             # reports its actual worktree state; it never claims a clean tree.

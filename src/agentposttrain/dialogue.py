@@ -14,6 +14,7 @@ from .errors import ToolError
 from .schema import validate_arguments
 
 PROTOCOL = """你是合成商店的工具助手。每回合只输出一个严格 JSON 对象，不要 Markdown、解释或思维链。
+顶层 kind 只能逐字填写三个固定值之一："tool"、"ask"、"final"。调用任意工具时 kind 都固定填写 "tool"，具体工具名称只填写在 tool 字段。
 工具动作格式：{"kind":"tool","tool":"工具名称","arguments":{"参数名":"公开值"}}。
 补参格式：{"kind":"ask","slots":["缺失字段名"]}。只问尚缺的字段；等待用户回答后再用。
 完成格式：{"kind":"final","status":"success","facts":{"字段名":"实际工具返回的值"}}。

@@ -8,6 +8,7 @@ import importlib.metadata
 import json
 import math
 import os
+import platform
 from pathlib import Path
 import socket
 import subprocess
@@ -30,6 +31,11 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--port',type=int,default=18731)
     parser.add_argument('--startup-seconds',type=int,default=240)
+    parser.add_argument('--adapter',type=Path)
+    parser.add_argument('--quantization',choices=('none','bitsandbytes'),default='none')
+    parser.add_argument('--dtype',choices=('float16','bfloat16'),default='float16')
+    parser.add_argument('--memory',type=float,default=.5)
+    parser.add_argument('--context',type=int,default=2048)
     args=parser.parse_args()
     if not 30<=args.startup_seconds<=600:parser.error('startup budget 30..600 seconds')
     output=args.output.resolve();output.mkdir(parents=True,exist_ok=False)
@@ -41,13 +47,23 @@ def main():
     # Weight hashing is deliberate and occurs before the timing window.
     weights=sorted(model.glob('*.safetensors'))
     if not weights:raise ValueError('local safetensors required')
-    inputs={p.name:sha(p) for p in [model/'config.json',*weights]}
+    model_files=sorted({*weights,*(p for p in model.iterdir() if p.is_file() and p.suffix in ('.json','.txt','.jinja'))})
+    inputs={p.name:sha(p) for p in model_files}
+    adapter_inputs={name:sha(args.adapter/name) for name in ('adapter_config.json','adapter_model.safetensors')} if args.adapter else {}
     record={'status':'running','started_at':now(),'model_directory':str(model),'input_sha256':inputs,
         'source_sha256':source,'community_windows_vllm':True,'official_linux_deployment':False,
-        'scope':'bounded local API/runtime probe; not Agent task success or trained adapter evaluation',
+        'scope':'bounded local API/runtime probe; not Agent task-success evaluation',
         'environment':{name:importlib.metadata.version(name) for name in ('torch','vllm','transformers','triton-windows')},
-        'prefix_caching':False,'quantization':None,'adapter':None,'dtype':'float16',
+        'prefix_caching':False,'quantization':args.quantization,'adapter':str(args.adapter.resolve()) if args.adapter else None,'dtype':args.dtype,
+        'adapter_sha256':adapter_inputs,'memory_fraction':args.memory,'max_context':args.context,
         'startup_budget_seconds':args.startup_seconds,'responses':[]}
+    record['environment'].update(python=sys.version,platform=platform.platform())
+    for name in ('bitsandbytes','vllm-bnb-plugin'):
+        try:record['environment'][name]=importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:record['environment'][name]=None
+    hardware=subprocess.run(['nvidia-smi','--query-gpu=name,driver_version,memory.total,memory.used,memory.free','--format=csv,noheader'],capture_output=True,text=True,timeout=15,check=False)
+    record['gpu_before_launch']={'exit_code':hardware.returncode,'stdout':hardware.stdout,'stderr':hardware.stderr,
+        'scope':'single pre-launch reading; not peak GPU memory'}
     save(output/'run.json',record)
     # Binding is only a preflight. The process must actually launch its own listener.
     with socket.socket() as sock:sock.bind(('127.0.0.1',args.port))
@@ -57,7 +73,9 @@ def main():
     for key in list(env):
         if key.startswith(('OPENAI_','ANTHROPIC_')) or key in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN'):
             env.pop(key,None)
-    command=[str(ROOT/'runtime/python.exe'),str(ROOT/'serve_probe.py'),'--model',str(model),'--port',str(args.port)]
+    command=[str(ROOT/'runtime/python.exe'),str(ROOT/'serve_probe.py'),'--model',str(model),'--port',str(args.port),
+        '--quantization',args.quantization,'--dtype',args.dtype,'--memory',str(args.memory),'--context',str(args.context)]
+    if args.adapter:command+=['--adapter',str(args.adapter.resolve())]
     record['argv']=command
     process=None
     opener=request.build_opener(request.ProxyHandler({}))
@@ -79,6 +97,8 @@ def main():
                 time.sleep(1)
             record['startup_seconds']=time.monotonic()-started
             if not ready:raise TimeoutError('server startup budget exceeded')
+            if args.adapter and 'EXPLICIT_ADAPTER_PRELOADED_AND_BOUND_TO_ALL_REQUESTS' not in (output/'server.stdout.txt').read_text(encoding='utf-8'):
+                raise RuntimeError('adapter service readiness marker missing')
             def ask(index):
                 prompt=f'编号 {index}。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？'
                 payload={'model':'portfolio-local-qwen','messages':[{'role':'user','content':prompt}],
@@ -130,8 +150,10 @@ def main():
             try:record['server_exit_code_after_cleanup']=process.wait(timeout=5)
             except subprocess.TimeoutExpired:record['server_exit_code_after_cleanup']=None
         record.update(finished_at=now(),source_unchanged=all(sha(ROOT/n)==h for n,h in source.items()),
-            model_inputs_unchanged=all(sha(model/n)==h for n,h in inputs.items()))
+            model_inputs_unchanged=all(sha(model/n)==h for n,h in inputs.items()),
+            adapter_inputs_unchanged=all(sha(args.adapter/n)==h for n,h in adapter_inputs.items()))
         if not record['model_inputs_unchanged']:record.update(status='failed',error={'type':'InputChanged','message':'model input hash changed during probe'})
+        if not record['adapter_inputs_unchanged']:record.update(status='failed',error={'type':'InputChanged','message':'adapter input hash changed during probe'})
         record['artifact_sha256']={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file() and p.name!='run.json'}
         save(output/'run.json',record)
     print(json.dumps({k:record[k] for k in ('status','started_at','finished_at','source_unchanged')},ensure_ascii=False))

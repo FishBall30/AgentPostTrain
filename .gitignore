@@ -26,6 +26,9 @@ htmlcov/
 /checkpoints/
 /outputs/
 /artifacts/
+/practice/vllm_local/runtime/
+/practice/vllm_local/downloads/
+/practice/vllm_local/artifacts/
 /wandb/
 /runs/
 *.pt

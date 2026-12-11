@@ -22,11 +22,11 @@ class LengthTokenizer:
 
 class QueuedEngine:
     def __init__(self,tasks,*,truncated=False,fail=False):
-        self.tokenizer=LengthTokenizer();self.max_context=100000;self.calls=0
+        self.tokenizer=LengthTokenizer();self.max_context=100000;self.invocations=0
         self.truncated,self.fail=truncated,fail
         self.controls={canonical(t['visible']):complete_with_test_policy(t).record()['events'] for t in tasks}
     def generate(self,conversations,**kwargs):
-        self.calls+=1
+        self.invocations+=1
         if self.fail: raise RuntimeError('deliberate fixture backend failure')
         result=[]
         for messages in conversations:
@@ -56,7 +56,7 @@ class SamplingTests(unittest.TestCase):
         tasks=self.tasks();engine=QueuedEngine(tasks);engine.max_context=1
         with tempfile.TemporaryDirectory() as tmp:
             rows,batches=sample_tasks(engine,tasks,Path(tmp),batch_size=2)
-            self.assertEqual(engine.calls,0);self.assertFalse(batches)
+            self.assertEqual(engine.invocations,0);self.assertFalse(batches)
             self.assertTrue(all(not r['evaluation']['success'] for r in rows))
             self.assertTrue(all(r['evaluation']['actual_tool_calls']==0 for r in rows))
 

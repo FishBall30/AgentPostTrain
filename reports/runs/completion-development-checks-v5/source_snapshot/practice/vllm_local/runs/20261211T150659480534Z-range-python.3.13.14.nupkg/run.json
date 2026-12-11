@@ -1,0 +1,30 @@
+{
+  "asset": "python.3.13.14.nupkg",
+  "attempts_sha256": "22522c65a0f60dd45032ddb485d9b6f029969e8abe91e638cb59d5190a26ce47",
+  "ca_bundle": "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+  "ca_bundle_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "chunk_bytes": 33554432,
+  "chunks": [],
+  "chunks_directory": "artifacts/downloads/20261211T150659480845Z-python.3.13.14.nupkg",
+  "deadline_seconds": 900,
+  "elapsed_seconds": 0.4358582999848295,
+  "error_code": "REDIRECT_HOST_REJECTED",
+  "error_type": "DownloadError",
+  "exit_code": 1,
+  "finished_at": "2026-12-11T15:06:59.917281+00:00",
+  "max_attempts_per_chunk": 3,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "schema_version": 1,
+  "script_sha256": "b9d6d21cd9993cb31551f03db11cec9705d3ce30ccec38296966f3233f107051",
+  "specification": {
+    "hash_source": "https://github.com/aivrar/vllm-windows-build/blob/v0.34.0-win-cu130/install.bat",
+    "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c",
+    "size_bytes": 14345376,
+    "target": "downloads/python.3.13.14.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.14/python.3.13.14.nupkg"
+  },
+  "started_at": "2026-12-11T15:06:59.481179+00:00",
+  "status": "failed",
+  "tls_verification": true,
+  "workers": 8
+}

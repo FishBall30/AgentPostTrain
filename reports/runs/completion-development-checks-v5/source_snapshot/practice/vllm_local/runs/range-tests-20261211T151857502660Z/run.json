@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-12-11T15:18:57.505245+00:00",
+  "completed_at": "2026-12-11T15:18:57.731445+00:00",
+  "exit_code": 0,
+  "source_sha256": {
+    "range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127"
+  },
+  "scope": "offline range-contract controls, not download throughput",
+  "source_unchanged": true
+}

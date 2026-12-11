@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "model_id": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "license": "mit",
+  "files": [
+    {
+      "path": "config.json",
+      "size_bytes": 776,
+      "upstream_blob_id": "f79ec8dfc5812a1d5d7d2e69253eb9054be2246d",
+      "upstream_lfs_sha256": null,
+      "sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 439125,
+      "upstream_blob_id": "cdb3043fc938fc918c06e66cf704c2ba58f88747",
+      "upstream_lfs_sha256": null,
+      "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 367,
+      "upstream_blob_id": "3a59388f0fd1bd22dec2ce7902c1be8e1fb84107",
+      "upstream_lfs_sha256": null,
+      "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size_bytes": 125,
+      "upstream_blob_id": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "upstream_lfs_sha256": null,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+      "path": "vocab.txt",
+      "size_bytes": 109540,
+      "upstream_blob_id": "ca4f9781030019ab9b253c6dcb8c7878b6dc87a5",
+      "upstream_lfs_sha256": null,
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 27670,
+      "upstream_blob_id": "20e39cd51a31d3afb1d003a9a4239f527530b1c0",
+      "upstream_lfs_sha256": null,
+      "sha256": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369"
+    },
+    {
+      "path": "model.safetensors",
+      "size_bytes": 95827648,
+      "upstream_blob_id": "f0a3ffbd80eb817ece290d57976319a542d3ce00",
+      "upstream_lfs_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+    }
+  ]
+}

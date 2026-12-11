@@ -12,6 +12,7 @@ from agentposttrain.completion_evidence import (now, source_identity, verify_sou
                                                read_jsonl, aggregate)
 from agentposttrain.dialogue import DialogueSession, replay_dialogue
 from agentposttrain.local_model import LocalQuantizedModel
+from agentposttrain.local_vllm import LocalVLLMModel
 from agentposttrain.model_assets import sha256
 
 
@@ -37,6 +38,7 @@ def sample_tasks(engine, tasks, output, *, temperature=0.0, batch_size=4, max_ne
             if not active:
                 break
             messages = [s.messages() for s in active]
+            backend_call_start = len(getattr(engine,'calls',[]))
             try:
                 outputs = engine.generate(messages, temperature=temperature, max_new_tokens=max_new_tokens)
             except Exception as exc:
@@ -44,7 +46,8 @@ def sample_tasks(engine, tasks, output, *, temperature=0.0, batch_size=4, max_ne
                 # no smaller-model or CPU fallback and no fabricated raw text.
                 for session in active:
                     session.abort(type(exc).__name__, attempted=True)
-                batch_logs.append({"status": "failed", "error_type": type(exc).__name__, "task_count": len(active)})
+                batch_logs.append({"status": "failed", "error_type": type(exc).__name__, "task_count": len(active),
+                                   "actual_backend_records":getattr(engine,'calls',[])[backend_call_start:]})
                 write_jsonl(output / f"failed-batch-{start:05d}.jsonl.gz", [s.record() for s in sessions])
                 write_json(output / f"failed-batch-{start:05d}.json", batch_logs)
                 raise
@@ -77,6 +80,8 @@ def main():
     parser.add_argument("--max-context", type=int, default=4096)
     parser.add_argument("--memory-mode", choices=["full", "window", "summary"], default="full")
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--backend", choices=['hf','vllm'], default='hf')
+    parser.add_argument("--endpoint", default='http://127.0.0.1:18732')
     parser.add_argument("--seed", type=int, default=20261211)
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
@@ -105,8 +110,10 @@ def main():
               "task_split_counts": dict(Counter(t["split"] for t in tasks)), "training_performed": False}
     write_json(folder / "run.json", record)
     try:
-        engine = LocalQuantizedModel(ROOT / "artifacts/models/qwen7b", ROOT / "data/manifests/completion_qwen7b.json",
-                                     adapter_path=args.adapter, seed=args.seed, max_context=args.max_context)
+        engine_class=LocalQuantizedModel if args.backend=='hf' else LocalVLLMModel
+        extra={} if args.backend=='hf' else {'endpoint':args.endpoint}
+        engine = engine_class(ROOT / "artifacts/models/qwen7b", ROOT / "data/manifests/completion_qwen7b.json",
+                              adapter_path=args.adapter, seed=args.seed, max_context=args.max_context,**extra)
         record["model"] = engine.metadata()
         write_json(folder / "run.json", record)
         rows, batch_logs = sample_tasks(engine, tasks, episodes, temperature=args.temperature,

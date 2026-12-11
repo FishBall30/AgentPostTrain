@@ -39,7 +39,13 @@
 
 实际预检已发现 Python 3.14 与 LLaMA-Factory 0.9.5 所约束的 datasets 4.0.0 / dill 0.3.8 在 Arrow 指纹构造上不兼容；原始失败保存在 `completion-framework-preflight-v1`。未修改第三方源码或绕过依赖检查。训练另建 Python 3.13 / torch 2.14.0+cu130 环境，入口为 `setup_completion_py313.py` 和 `completion-py313.lock.txt`；其安装及后续输入验证仍以对应实际运行记录为准。旧 3.14 环境保留用于独立推理/显存探针，不能仅因 import 成功就称完整训练可用。
 
+实际 7B 硬件探针使用最终可用的 Python 3.13 / CUDA 13.0 环境完成，见 `completion-7b-probe-v1`。首次生成把工具名误填到 `kind`，严格判为失败；此 train 侧探针之后仅补清楚 `kind` 固定枚举与字段分工，没有查看 test。单步梯度成功不证明最长样本可训练：保留其高显存观测，正式四组 SFT 前必须由 `profile_completion_sft.py` 对最终冻结数据中最长 train 样本、rank32 实际完成 forward/backward/AdamW。
+
+为避免对大量不监督的用户/工具位置分配完整词表 logits，SFT 使用“LLaMA-Factory 官方 Trainer + 本地精确监督位置 loss 扩展”。decoder 仍处理完整上下文；只在 `labels[t+1] != -100` 的 `t` 位置计算词表投影，使用固定 Transformers 的 `logits_to_keep` 和 `shift_labels` 公共接口。所有 assistant 回合及 EOS 保留，batch=1 显式限定；没有截断 JSON。随机小型 CPU Qwen 的标准全 logits 与该实现已经做 loss、全部参数梯度、左/右 padding、跨多回合及不同监督长度梯度累积等价测试。这些只是数值单测，不冒充 7B 长序列 profile 或训练效果。
+
 真实多轮采样入口为 `scripts/sample_completion.py`。默认拒绝 dirty 源码；开发用显式 `--allow-dirty` 并保存真实源码快照。每个完成批次独立压缩保存 JSONL，解压后包含全部原始响应、请求、工具事件和状态。压缩是存储方式，不删原始失败。输出目录必须不存在。`read_jsonl` 支持读取 `.jsonl.gz`。
+
+`--backend vllm --endpoint http://127.0.0.1:18732` 接入另行固定的社区 Windows vLLM raw-token 服务；客户端逐请求验证官方模板 token 哈希、服务身份、生成 token IDs、原始解码与用量，只剥离最后的终止 EOS，不隐藏其余保留 token，也不修补 JSON。四线程并发用于真实采样，服务的版本、采样参数、模型和适配器哈希进入每次运行证据。社区 Windows 与 Transformers 的浮点/采样结果不假定逐位一致；最终 Base/SFT/DPO 正式对照必须统一 backend 和协议。
 
 原规划剩余训练、BGE/Judge、N=4 偏好、DPO 两 beta、GRPO 和正式对照必须另有真实运行记录。vLLM 的 Linux 平台身份不会被本机 Transformers 或 HTTP 夹具替代；另行验证社区 Windows 实现时必须记录其来源与兼容性差异。模型 Judge 不是独立人工真值，AI 辅助审核也不证明维护者已经亲自掌握或完成产品体验。
 

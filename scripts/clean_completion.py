@@ -12,6 +12,7 @@ from agentposttrain.completion_evidence import now, source_identity, verify_sour
 from agentposttrain.completion_clean import clean_records, conversation, encode_chat, normalize, parse_judgement
 from agentposttrain.dialogue import replay_dialogue
 from agentposttrain.local_model import LocalQuantizedModel
+from agentposttrain.local_vllm import LocalVLLMModel
 from agentposttrain.retrieval import BGEEncoder
 from agentposttrain.model_assets import sha256
 
@@ -54,6 +55,8 @@ def main():
     parser.add_argument("--validation-run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--allow-dirty", action="store_true")
+    parser.add_argument("--backend",choices=['hf','vllm'],default='hf')
+    parser.add_argument("--endpoint",default='http://127.0.0.1:18732')
     args = parser.parse_args()
     identity = source_identity(ROOT)
     if not identity["working_tree_clean"] and not args.allow_dirty:
@@ -96,7 +99,9 @@ def main():
         write_jsonl(folder / "bge.vectors.jsonl.gz",embedding_records)
         record["embedding_model"] = bge.metadata()
         del bge
-        engine = LocalQuantizedModel(ROOT / "artifacts/models/qwen7b",ROOT / "data/manifests/completion_qwen7b.json")
+        cls=LocalQuantizedModel if args.backend=='hf' else LocalVLLMModel
+        extra={} if args.backend=='hf' else {'endpoint':args.endpoint}
+        engine = cls(ROOT / "artifacts/models/qwen7b",ROOT / "data/manifests/completion_qwen7b.json",**extra)
         judge_raw, judgements = [], {}
         for start in range(0,len(successful),4):
             subset = successful[start:start+4]
@@ -150,9 +155,9 @@ def main():
             raise ValueError("too few accepted task samples for an honest 15–20% general-conversation mixture")
         n_general = min(choices, key=lambda n: (abs(n / (task_count + n) - 0.18), n))
         general_records = []
-        for start in range(0,n_general,8):
+        for start in range(0,n_general,4):
             questions = [GENERAL_TOPICS[i % len(GENERAL_TOPICS)] + f"。请给初学者简明回答，使用{2 + i%3}句话。"
-                         for i in range(start,min(start+8,n_general))]
+                         for i in range(start,min(start+4,n_general))]
             prompts = [[{"role":"system","content":"你是严谨、友善的中文学习助手。不要输出思维链。"},
                         {"role":"user","content":question}] for question in questions]
             outputs = engine.generate(prompts,temperature=0.7,max_new_tokens=192)
