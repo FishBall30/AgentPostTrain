@@ -1,0 +1,185 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T16:05:06.769819+00:00",
+  "source_sha256": "16e8b6d15dac116b93e409659b9005e9df2da1a3c9769c2d9412686827e0c60d",
+  "scope": "tiny randomly initialized CPU Qwen2 numerical controls; not 7B training or task performance",
+  "cases": [
+    {
+      "name": "single_with_eos",
+      "beta": 0.1,
+      "pair_count": 1,
+      "loss": [
+        0.6936935782432556
+      ],
+      "chosen_logps": [
+        -13.816085815429688
+      ],
+      "rejected_logps": [
+        -9.086009979248047
+      ],
+      "full_logit_elements": 1358,
+      "tail_logit_elements": 776,
+      "max_gradient_abs_error_vs_independent": 4.470348358154297e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "single_with_eos",
+      "beta": 0.2,
+      "pair_count": 1,
+      "loss": [
+        0.6942402720451355
+      ],
+      "chosen_logps": [
+        -13.816085815429688
+      ],
+      "rejected_logps": [
+        -9.086009979248047
+      ],
+      "full_logit_elements": 1358,
+      "tail_logit_elements": 776,
+      "max_gradient_abs_error_vs_independent": 8.940696716308594e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "unequal_left_padded_prompts",
+      "beta": 0.1,
+      "pair_count": 2,
+      "loss": [
+        0.6930254697799683,
+        0.6924790143966675
+      ],
+      "chosen_logps": [
+        -9.303186416625977,
+        -18.26300621032715
+      ],
+      "rejected_logps": [
+        -18.14337158203125,
+        -9.336012840270996
+      ],
+      "full_logit_elements": 3880,
+      "tail_logit_elements": 3492,
+      "max_gradient_abs_error_vs_independent": 1.6763806343078613e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "unequal_left_padded_prompts",
+      "beta": 0.2,
+      "pair_count": 2,
+      "loss": [
+        0.6929038166999817,
+        0.6918113231658936
+      ],
+      "chosen_logps": [
+        -9.303186416625977,
+        -18.26300621032715
+      ],
+      "rejected_logps": [
+        -18.14337158203125,
+        -9.336012840270996
+      ],
+      "full_logit_elements": 3880,
+      "tail_logit_elements": 3492,
+      "max_gradient_abs_error_vs_independent": 4.470348358154297e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "eos_only_completion",
+      "beta": 0.1,
+      "pair_count": 1,
+      "loss": [
+        0.6938185691833496
+      ],
+      "chosen_logps": [
+        -4.401942253112793
+      ],
+      "rejected_logps": [
+        -9.098993301391602
+      ],
+      "full_logit_elements": 1746,
+      "tail_logit_elements": 582,
+      "max_gradient_abs_error_vs_independent": 4.470348358154297e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "eos_only_completion",
+      "beta": 0.2,
+      "pair_count": 1,
+      "loss": [
+        0.6944904327392578
+      ],
+      "chosen_logps": [
+        -4.401942253112793
+      ],
+      "rejected_logps": [
+        -9.098993301391602
+      ],
+      "full_logit_elements": 1746,
+      "tail_logit_elements": 582,
+      "max_gradient_abs_error_vs_independent": 8.940696716308594e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "long_prompt_short_completion",
+      "beta": 0.1,
+      "pair_count": 2,
+      "loss": [
+        0.6927319169044495,
+        0.6944687366485596
+      ],
+      "chosen_logps": [
+        -9.40446662902832,
+        -13.79764461517334
+      ],
+      "rejected_logps": [
+        -18.718185424804688,
+        -4.597609996795654
+      ],
+      "full_logit_elements": 10476,
+      "tail_logit_elements": 4268,
+      "max_gradient_abs_error_vs_independent": 3.3527612686157227e-08,
+      "parameters_compared": 27,
+      "passed": true
+    },
+    {
+      "name": "long_prompt_short_completion",
+      "beta": 0.2,
+      "pair_count": 2,
+      "loss": [
+        0.6923167705535889,
+        0.6957919597625732
+      ],
+      "chosen_logps": [
+        -9.40446662902832,
+        -13.79764461517334
+      ],
+      "rejected_logps": [
+        -18.718185424804688,
+        -4.597609996795654
+      ],
+      "full_logit_elements": 10476,
+      "tail_logit_elements": 4268,
+      "max_gradient_abs_error_vs_independent": 5.960464477539063e-08,
+      "parameters_compared": 27,
+      "passed": true
+    }
+  ],
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.14.0+cu130",
+    "trl": "0.24.0",
+    "transformers": "4.57.6",
+    "device": "cpu"
+  },
+  "official_dpo_trainer_sha256": "54161b42470b7bc333da3da2a84e86c7da1eb95946992d022dd91ea22fd4fe52",
+  "exit_code": 0,
+  "case_count": 8,
+  "max_gradient_abs_error": 8.940696716308594e-08,
+  "finished_at": "2026-12-11T16:05:13.939077+00:00",
+  "source_unchanged": true
+}

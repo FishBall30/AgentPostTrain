@@ -7,7 +7,7 @@ import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from agentposttrain.completion_tasks import canonical, digest
+from agentposttrain.completion_tasks import canonical, digest, validate_splits
 from agentposttrain.completion_evidence import now, source_identity, verify_source, write_json, write_jsonl, read_jsonl
 from agentposttrain.completion_clean import clean_records, conversation, encode_chat, normalize, parse_judgement
 from agentposttrain.dialogue import replay_dialogue
@@ -51,8 +51,8 @@ def load_sampling(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train-run", type=Path, required=True)
-    parser.add_argument("--validation-run", type=Path, required=True)
+    parser.add_argument("--train-run", type=Path, action='append', required=True)
+    parser.add_argument("--validation-run", type=Path, action='append', required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--backend",choices=['hf','vllm'],default='hf')
@@ -67,13 +67,22 @@ def main():
               "judge_is_human_ground_truth": False, "human_review": "pending", "threshold": 0.92}
     write_json(folder / "run.json", record)
     try:
-        tt, tr, train_source = load_sampling(args.train_run)
-        vt, vr, val_source = load_sampling(args.validation_run)
+        train_chunks=[load_sampling(path) for path in args.train_run]
+        validation_chunks=[load_sampling(path) for path in args.validation_run]
+        tt=[task for chunk in train_chunks for task in chunk[0]]
+        tr=[row for chunk in train_chunks for row in chunk[1]]
+        vt=[task for chunk in validation_chunks for task in chunk[0]]
+        vr=[row for chunk in validation_chunks for row in chunk[1]]
         if {t["split"] for t in tt} != {"train"} or {t["split"] for t in vt} != {"validation"}:
             raise ValueError("wrong sampling split")
         tasks, rows = tt + vt, tr + vr
+        validate_splits(tasks)
+        if len({row['task_id'] for row in rows})!=len(rows):
+            raise ValueError('repeated candidate across chunks; interrupted attempts must remain separate evidence')
         task_map = {t["task_id"]:t for t in tasks}
-        record["inputs"] = [train_source, val_source]
+        record["inputs"] = [chunk[2] for chunk in train_chunks+validation_chunks]
+        record['input_chunk_counts']={'train':len(train_chunks),'validation':len(validation_chunks)}
+        record['full_planned_candidate_count_reached']=len(tt)==1500 and len(vt)==100
         record["raw_candidate_counts"] = {
             split: {"task_seeds":sum(t['split']==split for t in tasks),
                     "trajectory_candidates":sum(task_map[r['task_id']]['split']==split for r in rows),
@@ -190,6 +199,8 @@ def main():
         DatasetDict({split:Dataset.from_list(examples) for split,examples in encoded.items()}).save_to_disk(str(tokenized))
         record.update(tokenized_path=str(tokenized),train_examples=len(encoded["train"]),validation_examples=len(encoded["validation"]),
                       general_examples=n_general,general_conversation_fraction=n_general/len(encoded["train"]),
+                      general_unique_user_prompts=len({r['messages'][1]['content'] for r in general_records}),
+                      general_repeated_user_prompts=n_general-len({r['messages'][1]['content'] for r in general_records}),
                       general_supervised_token_fraction=sum(a['supervised_tokens'] for a in audits if a.get('general_id')) /
                           sum(a['supervised_tokens'] for a in audits if a.get('accepted') and a.get('split')=='train'),
                       encoded_task_by_family={family:sum(a.get('accepted') and a.get('task_id') in task_map and

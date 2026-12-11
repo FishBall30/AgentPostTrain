@@ -1,0 +1,120 @@
+{
+  "scope": "Original CPU control evidence copied without altering original run identity or failures; model/optimizer binaries remain local, exact hashes retained. This is not 7B training.",
+  "local_binary_artifacts_not_published": [
+    {
+      "path": "control/initial_random_adapter/adapter_model.safetensors",
+      "sha256": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.2/selected_export/policy/adapter_model.safetensors",
+      "sha256": "15c798b6deb133061facbdce84abb61767003d5a183be186f2c292164fe8b976",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-2/optimizer.pt",
+      "sha256": "419558bfb87a67cc17b415fc88a739eac8676a803a4a81adf00c76d422d08883",
+      "bytes": 39899
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-2/rng_state.pth",
+      "sha256": "551cc46bd33c47227473e73be6a364ca77b513a42e649ed0334a69f5a76ad5b6",
+      "bytes": 14455
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-2/scheduler.pt",
+      "sha256": "adf82ace96ec060a949d1129658e740fd54e040ea13cd1d659e9a8f0e56dd24b",
+      "bytes": 1465
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-4/optimizer.pt",
+      "sha256": "9a07632530f0dda432e1e47ce05376baf8572d63e0c2e060be2cbd1218bf776d",
+      "bytes": 39899
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-4/rng_state.pth",
+      "sha256": "804902ee704723d577517d17715c8d9e3a9f963d1cbf9bbc187ff633f53e62ec",
+      "bytes": 14455
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-4/scheduler.pt",
+      "sha256": "ca140751236ee476861ef4e3d48f3b79f4c270f48729d0086fd0c0f667fb1531",
+      "bytes": 1465
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-4/policy/adapter_model.safetensors",
+      "sha256": "f33b52e55c330f10e07ca718310dd2cf7f8749d4cbf0a5ff525a0dcbd074b611",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-4/reference/adapter_model.safetensors",
+      "sha256": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-2/policy/adapter_model.safetensors",
+      "sha256": "15c798b6deb133061facbdce84abb61767003d5a183be186f2c292164fe8b976",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.2/checkpoints/checkpoint-2/reference/adapter_model.safetensors",
+      "sha256": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.1/selected_export/policy/adapter_model.safetensors",
+      "sha256": "21ee5e4ee9c121c51a7081e97011e46a0512be0e8cc832543b86ceb09f3fc396",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-2/optimizer.pt",
+      "sha256": "b0ba438d61acdb2a34c3a0c6710ba7adebb45b8095f168699e0f20a7053e256c",
+      "bytes": 39899
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-2/rng_state.pth",
+      "sha256": "551cc46bd33c47227473e73be6a364ca77b513a42e649ed0334a69f5a76ad5b6",
+      "bytes": 14455
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-2/scheduler.pt",
+      "sha256": "adf82ace96ec060a949d1129658e740fd54e040ea13cd1d659e9a8f0e56dd24b",
+      "bytes": 1465
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-4/optimizer.pt",
+      "sha256": "604bb6f29e95fca1743a0d65e51cd8b916a4f5ef8773ecfb18095b65bba34e4c",
+      "bytes": 39899
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-4/rng_state.pth",
+      "sha256": "804902ee704723d577517d17715c8d9e3a9f963d1cbf9bbc187ff633f53e62ec",
+      "bytes": 14455
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-4/scheduler.pt",
+      "sha256": "ca140751236ee476861ef4e3d48f3b79f4c270f48729d0086fd0c0f667fb1531",
+      "bytes": 1465
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-4/policy/adapter_model.safetensors",
+      "sha256": "ead4df3ef8de423f75207044e896c74caba1ddc3d673bb561eb7a20de0357feb",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-4/reference/adapter_model.safetensors",
+      "sha256": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-2/policy/adapter_model.safetensors",
+      "sha256": "21ee5e4ee9c121c51a7081e97011e46a0512be0e8cc832543b86ceb09f3fc396",
+      "bytes": 11632
+    },
+    {
+      "path": "control/beta-0.1/checkpoints/checkpoint-2/reference/adapter_model.safetensors",
+      "sha256": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+      "bytes": 11632
+    }
+  ]
+}

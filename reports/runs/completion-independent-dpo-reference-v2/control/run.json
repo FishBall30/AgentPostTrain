@@ -1,0 +1,165 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T16:45:06.830496+00:00",
+  "scope": "CPU control: actual TRL updates with PEFT policy and frozen SFT reference.\n\nTiny random Qwen2 and artificial token sequences check trainer integration only;\nthey are not Qwen7B training, a model quality result, or a sandbox experiment.\n",
+  "source_sha256": "830f52ad44b256a0102d9dad81556c1d2c6a19c0ee8a36b8c8c67d8b201e1a45",
+  "cases": [
+    {
+      "beta": 0.1,
+      "optimizer_updates": 4,
+      "reference_gradient_checks": 4,
+      "policy_before": {
+        "sha256": "659c3105597bb458f110dbb60c176c046fb856ffdfeaae51799bc38d08723969",
+        "parameters": 2048
+      },
+      "policy_after": {
+        "sha256": "6e89ed1a187bf506b5c03fb7d8093443fc2611bf4c86885174bcd157ef3f07c1",
+        "parameters": 2048
+      },
+      "reference_before": {
+        "sha256": "659c3105597bb458f110dbb60c176c046fb856ffdfeaae51799bc38d08723969",
+        "parameters": 2048
+      },
+      "reference_after": {
+        "sha256": "659c3105597bb458f110dbb60c176c046fb856ffdfeaae51799bc38d08723969",
+        "parameters": 2048
+      },
+      "validation_selected_checkpoint": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\dpo-reference-recorded-20261211T164506777575Z\\control\\beta-0.1\\checkpoints\\checkpoint-2\\policy",
+      "best_validation_loss": 0.6931475400924683,
+      "selected_checkpoint_reloaded_identically": true,
+      "export_reloaded_identically": true,
+      "selected_policy_reload": {
+        "adapter_name": "policy",
+        "directory": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\dpo-reference-recorded-20261211T164506777575Z\\control\\beta-0.1\\checkpoints\\checkpoint-2\\policy",
+        "files_sha256": {
+          "adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+          "adapter_model.safetensors": "21ee5e4ee9c121c51a7081e97011e46a0512be0e8cc832543b86ceb09f3fc396"
+        },
+        "tensors_verified": 28,
+        "elements_verified": 2048,
+        "all_loaded_tensors_identical": true,
+        "optimizer_or_rng_restored": false
+      },
+      "reference_precomputed": true,
+      "passed": true
+    },
+    {
+      "beta": 0.2,
+      "optimizer_updates": 4,
+      "reference_gradient_checks": 4,
+      "policy_before": {
+        "sha256": "659c3105597bb458f110dbb60c176c046fb856ffdfeaae51799bc38d08723969",
+        "parameters": 2048
+      },
+      "policy_after": {
+        "sha256": "6a2029e766721236dd9e2d2740766f6827b8c8868a2df718f28d311029912762",
+        "parameters": 2048
+      },
+      "reference_before": {
+        "sha256": "659c3105597bb458f110dbb60c176c046fb856ffdfeaae51799bc38d08723969",
+        "parameters": 2048
+      },
+      "reference_after": {
+        "sha256": "659c3105597bb458f110dbb60c176c046fb856ffdfeaae51799bc38d08723969",
+        "parameters": 2048
+      },
+      "validation_selected_checkpoint": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\dpo-reference-recorded-20261211T164506777575Z\\control\\beta-0.2\\checkpoints\\checkpoint-2\\policy",
+      "best_validation_loss": 0.6931478977203369,
+      "selected_checkpoint_reloaded_identically": true,
+      "export_reloaded_identically": true,
+      "selected_policy_reload": {
+        "adapter_name": "policy",
+        "directory": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\dpo-reference-recorded-20261211T164506777575Z\\control\\beta-0.2\\checkpoints\\checkpoint-2\\policy",
+        "files_sha256": {
+          "adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+          "adapter_model.safetensors": "15c798b6deb133061facbdce84abb61767003d5a183be186f2c292164fe8b976"
+        },
+        "tensors_verified": 28,
+        "elements_verified": 2048,
+        "all_loaded_tensors_identical": true,
+        "optimizer_or_rng_restored": false
+      },
+      "reference_precomputed": true,
+      "passed": true
+    }
+  ],
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.14.0+cu130",
+    "trl": "0.24.0",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "device": "cpu"
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-11T16:45:18.794213+00:00",
+  "source_unchanged": true,
+  "artifact_sha256": {
+    "dpo_reference_contract.py": "830f52ad44b256a0102d9dad81556c1d2c6a19c0ee8a36b8c8c67d8b201e1a45",
+    "initial_random_adapter/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "initial_random_adapter/adapter_model.safetensors": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+    "initial_random_adapter/README.md": "b9afd1c59e1f8477d013188c428f8cd5d78f38b2ff2c7547ff82beb45b600a91",
+    "beta-0.2/checkpoints/README.md": "3e6d25c6485928d64d8a04bf1dad75ee5f0b6da8f5af5de6f24e60ba8d8dbe17",
+    "beta-0.2/checkpoints/trainer_state.json": "839e13a6502e7c6a779525cff426f44bef00a9a4ed83899c2198705da7f4b814",
+    "beta-0.2/selected_export/README.md": "140e64a0299e9a36744d8be79bf98e9fee6e18e3e996a8adc9e57f5dda31b883",
+    "beta-0.2/selected_export/policy/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.2/selected_export/policy/adapter_model.safetensors": "15c798b6deb133061facbdce84abb61767003d5a183be186f2c292164fe8b976",
+    "beta-0.2/checkpoints/checkpoint-2/optimizer.pt": "419558bfb87a67cc17b415fc88a739eac8676a803a4a81adf00c76d422d08883",
+    "beta-0.2/checkpoints/checkpoint-2/README.md": "140e64a0299e9a36744d8be79bf98e9fee6e18e3e996a8adc9e57f5dda31b883",
+    "beta-0.2/checkpoints/checkpoint-2/rng_state.pth": "551cc46bd33c47227473e73be6a364ca77b513a42e649ed0334a69f5a76ad5b6",
+    "beta-0.2/checkpoints/checkpoint-2/scheduler.pt": "adf82ace96ec060a949d1129658e740fd54e040ea13cd1d659e9a8f0e56dd24b",
+    "beta-0.2/checkpoints/checkpoint-2/special_tokens_map.json": "57399349112652512ad1ba361b52995b1b24705724741d7228c4669a3a4fb3f5",
+    "beta-0.2/checkpoints/checkpoint-2/tokenizer.json": "9a106747f6b2b60945799b193ccf98779a785dd0032c2ec816d34078375e3351",
+    "beta-0.2/checkpoints/checkpoint-2/tokenizer_config.json": "e2015217b55cc3046e3c95fd89497fd8c2d29d7149af4a7ab9349774d066af04",
+    "beta-0.2/checkpoints/checkpoint-2/trainer_state.json": "0d093aaca0dfebe9702f68d317e52bb05e0fbca5cc20eb11505df6c3abcdf5b7",
+    "beta-0.2/checkpoints/checkpoint-2/training_args.bin": "baadef1c4ce7c11d00b67f18bc6d5466a44c674c700068766fea0b0dc6b21827",
+    "beta-0.2/checkpoints/checkpoint-4/optimizer.pt": "9a07632530f0dda432e1e47ce05376baf8572d63e0c2e060be2cbd1218bf776d",
+    "beta-0.2/checkpoints/checkpoint-4/README.md": "140e64a0299e9a36744d8be79bf98e9fee6e18e3e996a8adc9e57f5dda31b883",
+    "beta-0.2/checkpoints/checkpoint-4/rng_state.pth": "804902ee704723d577517d17715c8d9e3a9f963d1cbf9bbc187ff633f53e62ec",
+    "beta-0.2/checkpoints/checkpoint-4/scheduler.pt": "ca140751236ee476861ef4e3d48f3b79f4c270f48729d0086fd0c0f667fb1531",
+    "beta-0.2/checkpoints/checkpoint-4/special_tokens_map.json": "57399349112652512ad1ba361b52995b1b24705724741d7228c4669a3a4fb3f5",
+    "beta-0.2/checkpoints/checkpoint-4/tokenizer.json": "9a106747f6b2b60945799b193ccf98779a785dd0032c2ec816d34078375e3351",
+    "beta-0.2/checkpoints/checkpoint-4/tokenizer_config.json": "e2015217b55cc3046e3c95fd89497fd8c2d29d7149af4a7ab9349774d066af04",
+    "beta-0.2/checkpoints/checkpoint-4/trainer_state.json": "9d337ea6bc5c260b6dd468aa3c4ed67e7d9ce009610fa81a6491f622d823c504",
+    "beta-0.2/checkpoints/checkpoint-4/training_args.bin": "baadef1c4ce7c11d00b67f18bc6d5466a44c674c700068766fea0b0dc6b21827",
+    "beta-0.2/checkpoints/checkpoint-4/policy/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.2/checkpoints/checkpoint-4/policy/adapter_model.safetensors": "f33b52e55c330f10e07ca718310dd2cf7f8749d4cbf0a5ff525a0dcbd074b611",
+    "beta-0.2/checkpoints/checkpoint-4/reference/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.2/checkpoints/checkpoint-4/reference/adapter_model.safetensors": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+    "beta-0.2/checkpoints/checkpoint-2/policy/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.2/checkpoints/checkpoint-2/policy/adapter_model.safetensors": "15c798b6deb133061facbdce84abb61767003d5a183be186f2c292164fe8b976",
+    "beta-0.2/checkpoints/checkpoint-2/reference/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.2/checkpoints/checkpoint-2/reference/adapter_model.safetensors": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+    "beta-0.1/checkpoints/README.md": "3e6d25c6485928d64d8a04bf1dad75ee5f0b6da8f5af5de6f24e60ba8d8dbe17",
+    "beta-0.1/checkpoints/trainer_state.json": "3cba89b919a36d3017035d7f15bf284e4ff57a0d657e3900d2c7eb7c6ed9dbd2",
+    "beta-0.1/selected_export/README.md": "140e64a0299e9a36744d8be79bf98e9fee6e18e3e996a8adc9e57f5dda31b883",
+    "beta-0.1/selected_export/policy/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.1/selected_export/policy/adapter_model.safetensors": "21ee5e4ee9c121c51a7081e97011e46a0512be0e8cc832543b86ceb09f3fc396",
+    "beta-0.1/checkpoints/checkpoint-2/optimizer.pt": "b0ba438d61acdb2a34c3a0c6710ba7adebb45b8095f168699e0f20a7053e256c",
+    "beta-0.1/checkpoints/checkpoint-2/README.md": "140e64a0299e9a36744d8be79bf98e9fee6e18e3e996a8adc9e57f5dda31b883",
+    "beta-0.1/checkpoints/checkpoint-2/rng_state.pth": "551cc46bd33c47227473e73be6a364ca77b513a42e649ed0334a69f5a76ad5b6",
+    "beta-0.1/checkpoints/checkpoint-2/scheduler.pt": "adf82ace96ec060a949d1129658e740fd54e040ea13cd1d659e9a8f0e56dd24b",
+    "beta-0.1/checkpoints/checkpoint-2/special_tokens_map.json": "57399349112652512ad1ba361b52995b1b24705724741d7228c4669a3a4fb3f5",
+    "beta-0.1/checkpoints/checkpoint-2/tokenizer.json": "9a106747f6b2b60945799b193ccf98779a785dd0032c2ec816d34078375e3351",
+    "beta-0.1/checkpoints/checkpoint-2/tokenizer_config.json": "e2015217b55cc3046e3c95fd89497fd8c2d29d7149af4a7ab9349774d066af04",
+    "beta-0.1/checkpoints/checkpoint-2/trainer_state.json": "77950b88f83bbbd328bb5b28e9150c343f3a50d25676b94b443598a5ceae26de",
+    "beta-0.1/checkpoints/checkpoint-2/training_args.bin": "5874ce99e1920e4acb5cca839fbcf81eb62d1445c392e4a8d4feb37c86dfefa2",
+    "beta-0.1/checkpoints/checkpoint-4/optimizer.pt": "604bb6f29e95fca1743a0d65e51cd8b916a4f5ef8773ecfb18095b65bba34e4c",
+    "beta-0.1/checkpoints/checkpoint-4/README.md": "140e64a0299e9a36744d8be79bf98e9fee6e18e3e996a8adc9e57f5dda31b883",
+    "beta-0.1/checkpoints/checkpoint-4/rng_state.pth": "804902ee704723d577517d17715c8d9e3a9f963d1cbf9bbc187ff633f53e62ec",
+    "beta-0.1/checkpoints/checkpoint-4/scheduler.pt": "ca140751236ee476861ef4e3d48f3b79f4c270f48729d0086fd0c0f667fb1531",
+    "beta-0.1/checkpoints/checkpoint-4/special_tokens_map.json": "57399349112652512ad1ba361b52995b1b24705724741d7228c4669a3a4fb3f5",
+    "beta-0.1/checkpoints/checkpoint-4/tokenizer.json": "9a106747f6b2b60945799b193ccf98779a785dd0032c2ec816d34078375e3351",
+    "beta-0.1/checkpoints/checkpoint-4/tokenizer_config.json": "e2015217b55cc3046e3c95fd89497fd8c2d29d7149af4a7ab9349774d066af04",
+    "beta-0.1/checkpoints/checkpoint-4/trainer_state.json": "dfdca413bd2412d3218bda6b3894a46af23a690c994d3cb62027608da8a95f24",
+    "beta-0.1/checkpoints/checkpoint-4/training_args.bin": "5874ce99e1920e4acb5cca839fbcf81eb62d1445c392e4a8d4feb37c86dfefa2",
+    "beta-0.1/checkpoints/checkpoint-4/policy/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.1/checkpoints/checkpoint-4/policy/adapter_model.safetensors": "ead4df3ef8de423f75207044e896c74caba1ddc3d673bb561eb7a20de0357feb",
+    "beta-0.1/checkpoints/checkpoint-4/reference/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.1/checkpoints/checkpoint-4/reference/adapter_model.safetensors": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794",
+    "beta-0.1/checkpoints/checkpoint-2/policy/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.1/checkpoints/checkpoint-2/policy/adapter_model.safetensors": "21ee5e4ee9c121c51a7081e97011e46a0512be0e8cc832543b86ceb09f3fc396",
+    "beta-0.1/checkpoints/checkpoint-2/reference/adapter_config.json": "d6358a973ce1c5de5bab819e4a371893a276b2efc60484993c8b30371ab0497e",
+    "beta-0.1/checkpoints/checkpoint-2/reference/adapter_model.safetensors": "8d600d0db08fa63d94161e33d12b9b4d453443000c5c534b3dbe04fd90325794"
+  }
+}

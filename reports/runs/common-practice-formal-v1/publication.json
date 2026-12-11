@@ -1,0 +1,8 @@
+{
+  "scope": "byte-identical public evidence, excluding local checkpoints",
+  "source_directory": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-common-practice-formal",
+  "excluded_checkpoints": {
+    "cpu-bfloat16/best.pt": "7eae04a8007dee377b49834c64427d7040c3ed9c4ed0e100dd76ee495fd0fe38",
+    "float32/best.pt": "368ebf6e71fae2ede131f7d167f7138ec6ea630e569b36e35f7efd9f29f7a02d"
+  }
+}

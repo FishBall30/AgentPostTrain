@@ -12,6 +12,7 @@ from agentposttrain.completion_tasks import generate_tasks, digest
 from agentposttrain.completion_evidence import now, source_identity, verify_source, write_json, write_jsonl
 from agentposttrain.completion_preferences import build_pairs, encode_pair
 from agentposttrain.local_model import LocalQuantizedModel
+from agentposttrain.local_vllm import LocalVLLMModel
 from agentposttrain.model_assets import sha256
 from sample_completion import sample_tasks
 
@@ -35,6 +36,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--train-tasks", type=int, default=65)
     parser.add_argument("--validation-tasks", type=int, default=26)
+    parser.add_argument('--backend',choices=['hf','vllm'],default='hf')
+    parser.add_argument('--endpoint',default='http://127.0.0.1:18732')
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
     if not 1 <= args.train_tasks <= 1500 or not 1 <= args.validation_tasks <= 100:
@@ -49,7 +52,9 @@ def main():
     write_json(folder / "run.json", record)
     try:
         adapter = verified_adapter(args.sft_run)
-        engine = LocalQuantizedModel(ROOT / "artifacts/models/qwen7b",ROOT / "data/manifests/completion_qwen7b.json",adapter_path=adapter)
+        cls=LocalQuantizedModel if args.backend=='hf' else LocalVLLMModel
+        kwargs={} if args.backend=='hf' else {'endpoint':args.endpoint}
+        engine = cls(ROOT / "artifacts/models/qwen7b",ROOT / "data/manifests/completion_qwen7b.json",adapter_path=adapter,**kwargs)
         tasks = generate_tasks()
         selected = ([t for t in tasks if t["split"]=="train"][:args.train_tasks] +
                     [t for t in tasks if t["split"]=="validation"][:args.validation_tasks])

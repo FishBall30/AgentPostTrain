@@ -78,4 +78,22 @@ python scripts/eval_agent.py --tasks reports/runs/day3-manual/tasks.private.json
 
 `record_day3.py` 同样支持 `--allow-dirty` 与 `--timeout`（默认每检查进程 120 秒），运行 tests、Day 2 demo、pipeline、rebuild、eval_cli、scaffold，检查独立重建哈希与源码未变。正式记录先提交代码保持工作区干净；开发记录明确标记 dirty 并保留快照。不要先填预计测试数量、清洗计数或成功率，实际运行后再引用[实验索引](../docs/experiments/README.md)。
 
-API、BGE、Judge、Qwen baseline 与 SFT/DPO/GRPO 均已延期，当前没有训练入口。任务、回放和四指标的限制见 [Day 3 教程](../docs/day3_walkthrough.md)。
+以上是 Day 3 历史离线入口，其当时尚无训练入口。后续真实 7B 入口与限制见下文和[补全合同](../docs/completion_contract.md)。
+
+## 真实 7B 补全入口
+
+使用独立 `artifacts/environments/completion-py313-training/Scripts/python.exe`。所有输出目录必须不存在，失败记录不能覆盖；训练入口存在不等于模型已训练。CLI 错误非零，实验任务失败可以作为成功完成的评价记录返回 0，需读取严格任务成功分母。
+
+| 入口 | 作用与边界 |
+| --- | --- |
+| `record_completion.py --stage checks --output <new>` | 实际单测和 Day 2/3 回归，保留原始 stdout/stderr |
+| `record_completion_vllm.py --server-python <verified-runtime> --server-script <frozen-serve_raw.py> --split train --limit 13 --enable-prefix-caching --output <new>` | 启动自己拥有的 loopback 服务、验证身份、运行真实多回合采样、清理自己 PID；不接管已占用端口 |
+| 同上 `--limit 0 --chunk-size 100 --temperature 0.7` | 分块采集整个 split，4 episode 连续补位；每批返回原文先落盘；`--offset` 精确续采范围 |
+| `clean_completion.py --train-run <chunk> ... --validation-run <chunk> ... --output <new>` | 完整块哈希/实际回放、真实 BGE、模型 Judge、通用混合和官方 tokenizer 编码 |
+| `profile_completion_sft.py` / `train_completion_sft.py` | 真实最长 rank32 单步显存门禁 / LF 两 rank×两 LR；要求实际冻结数据，拒用脚本控制凑训练集 |
+| `sample_preferences.py` / `train_completion_dpo.py` | 选定 SFT 的 N=4/temp0.8 真实偏好 / TRL DPO 本地路径；LF 指定框架仍需另行实际验证 |
+| `run_completion_planner.py` | 新 15 工具五臂框架，默认固定 26 validation；真实模型 plan、逐回合 executor、改口重规划和 exact prompt replay |
+| `evaluate_completion_anchors.py` | 固定 24 条客观通用锚点；不用于模型选择 |
+| `record_completion_job.py --script <allowed-script> --output <new> -- <job-args>` | 为有界训练/清洗等子进程归档 raw stdout/stderr、源码和真实退出；不会覆盖旧目录 |
+
+`record_completion_vllm.py --operation clean|preferences|planner|anchors -- <job-args>` 可为对应子任务管理同一个真实服务；适配器必须由 `--adapter` 显式绑定，子脚本会核对实际服务 hash。该模式只接受明确允许的入口，不把任意 shell 文本交给系统执行。

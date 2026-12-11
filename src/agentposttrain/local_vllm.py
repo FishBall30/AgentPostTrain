@@ -29,7 +29,7 @@ class LocalVLLMModel:
         if (url.scheme!='http' or url.hostname!='127.0.0.1' or url.username or url.password or url.query
                 or url.fragment or url.path not in ('','/') or not url.port or not 1024<=url.port<=65535):
             raise ValueError('explicit loopback-only HTTP service required')
-        if type(seed) is not int or not 0<=seed<2**63 or type(max_context) is not int or not 256<=max_context<=8192:
+        if type(seed) is not int or not 0<=seed<2**31 or type(max_context) is not int or not 256<=max_context<=8192:
             raise ValueError('invalid bounded seed/context')
         if type(timeout_s) not in (int,float) or not 1<=timeout_s<=300:raise ValueError('invalid timeout')
         self.endpoint=endpoint.rstrip('/');self.timeout_s=timeout_s;self.calls=[];self.lock=threading.Lock();self.counter=0
@@ -75,12 +75,12 @@ class LocalVLLMModel:
     def generate(self,conversations,*,temperature=0.,max_new_tokens=256):
         if type(conversations) is not list or not 1<=len(conversations)<=4:raise ValueError('local concurrent batch must be 1..4')
         if type(temperature) not in (int,float) or not math.isfinite(temperature) or not 0<=temperature<=2:raise ValueError('invalid temperature')
-        if type(max_new_tokens) is not int or not 1<=max_new_tokens<=1024:raise ValueError('invalid generation limit')
+        if type(max_new_tokens) is not int or not 1<=max_new_tokens<=512:raise ValueError('invalid generation limit')
         prepared=[]
         for messages in conversations:
             ids=self.tokenizer.apply_chat_template(messages,tokenize=True,return_dict=False,add_generation_prompt=True)
             if len(ids)+max_new_tokens>self.max_context:raise ValueError('CONTEXT_LIMIT; no truncation')
-            with self.lock:seed=(self.seed+self.counter)%(2**63);self.counter+=1
+            with self.lock:seed=(self.seed+self.counter)%(2**31);self.counter+=1
             prepared.append((messages,ids,seed))
         def one(item):
             messages,ids,seed=item

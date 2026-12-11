@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-11T16:56:01.096627+00:00",
+  "source_directory": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion",
+  "copy_policy": "Copy listed files only; do not copy __pycache__. No changes to existing Agent environment or current frozen source were made. Manifest excludes itself.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size_bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "neural.py",
+      "size_bytes": 6931,
+      "sha256": "c9a85a3c502e7a50444bbb98e882d3593d71655c104799be977125c54369df74"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 8439,
+      "sha256": "1cfd4cdbe2f5627cc77e22fa9ccae0bc03bc2aea8a95302dc942136d193fb57a"
+    },
+    {
+      "path": "record.py",
+      "size_bytes": 7151,
+      "sha256": "5e0cbab586512c131daac5f7611c69fe214a02f3e62d2a37cce362a17444d0a2"
+    },
+    {
+      "path": "resume_training.py",
+      "size_bytes": 11004,
+      "sha256": "533e6007def22317c46a5717befb1a92479691da912132812b1af73ca9d6c0f4"
+    },
+    {
+      "path": "runs/validation-v1/continuous/checkpoint.pt",
+      "size_bytes": 19050,
+      "sha256": "5360a3bd833a804134b71cc61e0824e47211e02e4c4c672c24807ed95d149b85"
+    },
+    {
+      "path": "runs/validation-v1/continuous/summary.json",
+      "size_bytes": 3817,
+      "sha256": "50d4f0b9495c393d569e08d96c0be5c8306ad2e54d2d4689b19bf5ebe085d4e1"
+    },
+    {
+      "path": "runs/validation-v1/continuous.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/validation-v1/continuous.stdout.txt",
+      "size_bytes": 83,
+      "sha256": "28670413c88d5d176abfd3f96079b52c9dd545e697d68c6daf25fc59f4a1c45d"
+    },
+    {
+      "path": "runs/validation-v1/interrupted/checkpoint.pt",
+      "size_bytes": 18730,
+      "sha256": "0e9356286d1ca19522720fd4c58d418063b777f7e6380f0aa3fd4953f64b1c49"
+    },
+    {
+      "path": "runs/validation-v1/interrupted/summary.json",
+      "size_bytes": 2520,
+      "sha256": "f00b19f6777293f69ad5403a150a72266a80d1e3188b17ba56c7c093c9a4185c"
+    },
+    {
+      "path": "runs/validation-v1/interrupted.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/validation-v1/interrupted.stdout.txt",
+      "size_bytes": 82,
+      "sha256": "984c1023e51257430be0327e6ab52605e0c0aff5fb2aad8c5e1c2e5fc5d44141"
+    },
+    {
+      "path": "runs/validation-v1/resumed/checkpoint.pt",
+      "size_bytes": 19050,
+      "sha256": "2a66b2205d0e6f6b2f0202af9eca07cd2c44b418eb1a5a0d88e17a0947237b68"
+    },
+    {
+      "path": "runs/validation-v1/resumed/summary.json",
+      "size_bytes": 3817,
+      "sha256": "50d4f0b9495c393d569e08d96c0be5c8306ad2e54d2d4689b19bf5ebe085d4e1"
+    },
+    {
+      "path": "runs/validation-v1/resumed.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/validation-v1/resumed.stdout.txt",
+      "size_bytes": 82,
+      "sha256": "aa0ad636456269d37e649ff175bbc3e8bc3ec50fac787085f77f82dfc727a1d5"
+    },
+    {
+      "path": "runs/validation-v1/run.json",
+      "size_bytes": 6894,
+      "sha256": "2f2520b244db43eb93b8c862b3f2ff320aa092838aa2521795ffe0a87fb359aa"
+    },
+    {
+      "path": "runs/validation-v1/source_snapshot/neural.py",
+      "size_bytes": 6931,
+      "sha256": "c9a85a3c502e7a50444bbb98e882d3593d71655c104799be977125c54369df74"
+    },
+    {
+      "path": "runs/validation-v1/source_snapshot/record.py",
+      "size_bytes": 7151,
+      "sha256": "5e0cbab586512c131daac5f7611c69fe214a02f3e62d2a37cce362a17444d0a2"
+    },
+    {
+      "path": "runs/validation-v1/source_snapshot/resume_training.py",
+      "size_bytes": 11004,
+      "sha256": "533e6007def22317c46a5717befb1a92479691da912132812b1af73ca9d6c0f4"
+    },
+    {
+      "path": "runs/validation-v1/source_snapshot/tests/test_expansion.py",
+      "size_bytes": 13012,
+      "sha256": "6832ee2f7e994417919f11d5d7fadf9c134a59cd25811d5f5f7a93ba4febe149"
+    },
+    {
+      "path": "runs/validation-v1/tests.stderr.txt",
+      "size_bytes": 2811,
+      "sha256": "535aceb46fd695815779fec37b9b54726866fd02879dd1b0ea5bc9ac7f5dac88"
+    },
+    {
+      "path": "runs/validation-v1/tests.stdout.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_expansion.py",
+      "size_bytes": 13012,
+      "sha256": "6832ee2f7e994417919f11d5d7fadf9c134a59cd25811d5f5f7a93ba4febe149"
+    }
+  ],
+  "payload_bytes_excluding_manifest": 161590,
+  "validation": {
+    "tests": 23,
+    "steps_exit0": true,
+    "source_unchanged": true,
+    "archived_artifacts_match": true,
+    "local_markdown_links_pass": true,
+    "errors": []
+  },
+  "limits": [
+    "Original synthetic CPU teaching only; no full ViT or SigLIP pretraining, production KV paging, GPU recovery or cross-hardware determinism tested.",
+    "Controlled checkpoint at a complete optimizer step, normal process exit, and independent new-process resume; not abrupt power-loss durability.",
+    "All human closed-book exercises and oral demonstrations remain pending.",
+    "Actual environment Python3.14.6 torch2.15.0+cpu reused from RoleRec; no new environment creation claimed.",
+    "This local package has not independently performed Git commit or push; parent controls final integration."
+  ]
+}

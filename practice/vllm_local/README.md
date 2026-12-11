@@ -1,7 +1,7 @@
 # 本机 Windows vLLM 实测
 
 这是 **aivrar 社区 Windows 构建**的实际运行记录，不是官方 Linux 部署验收。
-本机没有可用 WSL；原规划的 Linux 服务身份仍须单独说明。准备过程未升级驱动、修改系统 PATH 或运行厂商安装批处理。
+本机没有可用 WSL。原规划要求真实 vLLM 服务和吞吐比较，没有强制 Linux；这里披露社区 Windows 的具体实现，不能描述成官方 Linux 部署。准备过程未升级驱动、修改系统 PATH 或运行厂商安装批处理。
 
 ## 已完成的真实探针
 
@@ -33,6 +33,8 @@ vLLM 0.34 的 bitsandbytes 支持通过官方 `vllm-bnb-plugin` 提供，独立 
 ```
 
 只监听 `127.0.0.1:18732`。`GET /health` 返回模型 revision、各资产 SHA、环境、服务源码哈希及适配器身份；无适配器时 `adapter_files_sha256={}`。输入 ID 的哈希算法为整数列表的紧凑 JSON `json.dumps(ids, separators=(',',':'))` 的 UTF-8 SHA-256。采样参数显式固定 top_p=0.95、top_k=20、repetition_penalty=1.05；温度和随机种子来自各次请求。Windows vLLM 与 Transformers 即使使用同一权重和种子，也不承诺浮点运算与采样结果逐位一致；公平评测必须固定后端。
+
+长轨迹生成可显式增加 `--enable-prefix-caching`，复用相同提示词前缀的 KV；默认仍关闭。服务身份记录实际开关并绑定源码哈希。上述已完成探针均为关闭缓存的结果，不能拿后来开启缓存的吞吐直接宣称其他变量完全相同；缓存是否加速及任务输出是否变化，以新的独立运行记录为准。
 
 在 Windows PowerShell 中，以本目录为当前目录，已有可用 Python 执行：
 

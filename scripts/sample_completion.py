@@ -18,54 +18,77 @@ from agentposttrain.model_assets import sha256
 
 def sample_tasks(engine, tasks, output, *, temperature=0.0, batch_size=4, max_new_tokens=256,
                  memory_mode="full", max_turns=12):
-    records, batch_logs = [], []
-    # Stable contiguous batches. Each conversation remains separate; no packing
-    # or cross-example attention. Short episodes finish and leave their batch.
-    for start in range(0, len(tasks), batch_size):
-        sessions = [DialogueSession(t, memory_mode=memory_mode, max_turns=max_turns)
-                    for t in tasks[start:start + batch_size]]
-        while any(not s.done for s in sessions):
-            active = []
-            for session in sessions:
-                if session.done:
-                    continue
-                rendered = engine.tokenizer.apply_chat_template(session.messages(), tokenize=False, add_generation_prompt=True)
-                length = len(engine.tokenizer(rendered, add_special_tokens=False)["input_ids"])
-                if length + max_new_tokens > engine.max_context:
-                    session.abort("CONTEXT_LIMIT", attempted=False)
-                else:
-                    active.append(session)
-            if not active:
-                break
-            messages = [s.messages() for s in active]
-            backend_call_start = len(getattr(engine,'calls',[]))
-            try:
-                outputs = engine.generate(messages, temperature=temperature, max_new_tokens=max_new_tokens)
-            except Exception as exc:
-                # A failed GPU attempt remains an explicit experiment failure;
-                # no smaller-model or CPU fallback and no fabricated raw text.
-                for session in active:
-                    session.abort(type(exc).__name__, attempted=True)
-                batch_logs.append({"status": "failed", "error_type": type(exc).__name__, "task_count": len(active),
-                                   "actual_backend_records":getattr(engine,'calls',[])[backend_call_start:]})
-                write_jsonl(output / f"failed-batch-{start:05d}.jsonl.gz", [s.record() for s in sessions])
-                write_json(output / f"failed-batch-{start:05d}.json", batch_logs)
-                raise
-            batch_logs.append({"status": "completed", "task_count": len(active),
-                               "seconds": outputs[0]["batch_seconds"],
-                               "input_tokens": sum(o["input_tokens"] for o in outputs),
-                               "output_tokens": sum(o["output_tokens"] for o in outputs)})
-            for session, result in zip(active, outputs):
-                session.advance(result["text"], model_metadata=result)
-        batch_records = [s.record() for s in sessions]
-        for task, record in zip(tasks[start:start + batch_size], batch_records):
-            check = replay_dialogue(task, record)
-            if not check["consistent"]:
+    if type(batch_size) is not int or not 1 <= batch_size <= 16:
+        raise ValueError("bounded integer episode concurrency required")
+    records, batch_logs, active, written = [None] * len(tasks), [], {}, set()
+    next_index, step, reported = 0, 0, 0
+
+    def persist_finished():
+        nonlocal reported
+        for index, session in list(active.items()):
+            if not session.done:
+                continue
+            record = session.record()
+            if not replay_dialogue(tasks[index], record)["consistent"]:
                 raise ValueError("actual dialogue does not reproduce from raw model output")
-        # Atomic new file per completed batch preserves progress on interruption.
-        write_jsonl(output / f"batch-{start:05d}.jsonl.gz", batch_records)
-        records.extend(batch_records)
-        print(f"episodes={len(records)}/{len(tasks)} success={sum(r['evaluation']['success'] for r in records)}", flush=True)
+            records[index] = record
+            del active[index]
+        # Original input order and cohort filenames stay stable even when a
+        # shorter later episode completes before an earlier longer episode.
+        for start in range(0, len(tasks), batch_size):
+            part = records[start:start + batch_size]
+            if start not in written and part and all(row is not None for row in part):
+                write_jsonl(output / f"batch-{start:05d}.jsonl.gz", part)
+                written.add(start)
+        count = sum(row is not None for row in records)
+        if count != reported:
+            print(f"episodes={count}/{len(tasks)} success={sum(bool(r and r['evaluation']['success']) for r in records)}", flush=True)
+            reported = count
+
+    while next_index < len(tasks) or active:
+        while len(active) < batch_size and next_index < len(tasks):
+            active[next_index] = DialogueSession(tasks[next_index], memory_mode=memory_mode, max_turns=max_turns)
+            next_index += 1
+        for session in active.values():
+            rendered = engine.tokenizer.apply_chat_template(session.messages(), tokenize=False, add_generation_prompt=True)
+            length = len(engine.tokenizer(rendered, add_special_tokens=False)["input_ids"])
+            if length + max_new_tokens > engine.max_context:
+                session.abort("CONTEXT_LIMIT", attempted=False)
+        persist_finished()
+        if not active:
+            continue
+        # Refill freed slots before calling the model, while each conversation
+        # remains a separate causal sequence with its own actual sandbox.
+        if len(active) < batch_size and next_index < len(tasks):
+            continue
+        indices = list(active)
+        messages = [active[i].messages() for i in indices]
+        backend_call_start = len(getattr(engine, 'calls', []))
+        try:
+            outputs = engine.generate(messages, temperature=temperature, max_new_tokens=max_new_tokens)
+            # Preserve returned raw input/output BEFORE any tool is executed.
+            # Interrupted current cohorts therefore retain real model evidence.
+            write_jsonl(output / f"raw-model-batch-{step:05d}.jsonl.gz", [
+                {"input_index": index, "task_id": tasks[index]["task_id"], "messages": message, "output": result}
+                for index, message, result in zip(indices, messages, outputs)])
+            if len(outputs) != len(indices):
+                raise ValueError("backend response count mismatch")
+        except Exception as exc:
+            for session in active.values():
+                session.abort(type(exc).__name__, attempted=True)
+            batch_logs.append({"status": "failed", "error_type": type(exc).__name__, "task_count": len(active),
+                               "actual_backend_records": getattr(engine, 'calls', [])[backend_call_start:]})
+            write_jsonl(output / f"failed-batch-{step:05d}.jsonl.gz", [s.record() for s in active.values()])
+            write_json(output / f"failed-batch-{step:05d}.json", batch_logs)
+            raise
+        batch_logs.append({"status": "completed", "task_count": len(indices), "input_indices": indices,
+                           "seconds": outputs[0]["batch_seconds"],
+                           "input_tokens": sum(o["input_tokens"] for o in outputs),
+                           "output_tokens": sum(o["output_tokens"] for o in outputs)})
+        for index, result in zip(indices, outputs):
+            active[index].advance(result["text"], model_metadata=result)
+        persist_finished()
+        step += 1
     return records, batch_logs
 
 
@@ -74,6 +97,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=["train", "validation", "test"], required=True)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--max-new-tokens", type=int, default=256)
@@ -85,11 +109,15 @@ def main():
     parser.add_argument("--seed", type=int, default=20261211)
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
-    if not 0 <= args.limit <= 1500 or not 1 <= args.batch_size <= 16 or not 0 <= args.temperature <= 2:
+    if not 0 <= args.limit <= 1500 or not 0 <= args.offset < 1500 or not 1 <= args.batch_size <= 16 or not 0 <= args.temperature <= 2:
         parser.error("invalid sampling bounds")
     identity = source_identity(ROOT)
     if not identity["working_tree_clean"] and not args.allow_dirty:
         parser.error("commit code first or explicitly mark development --allow-dirty")
+    tasks = [t for t in generate_tasks() if t["split"] == args.split]
+    if args.offset >= len(tasks) or (args.limit and args.limit > len(tasks)-args.offset):
+        parser.error("exact task window outside selected split; refuse silent clamping")
+    tasks = tasks[args.offset:args.offset+args.limit] if args.limit else tasks[args.offset:]
     folder = args.output.resolve()
     folder.mkdir(parents=True, exist_ok=False)
     episodes = folder / "episodes"
@@ -99,15 +127,13 @@ def main():
             snapshot = folder / "source_snapshot" / name
             snapshot.parent.mkdir(parents=True, exist_ok=True)
             snapshot.write_bytes((ROOT / name).read_bytes())
-    tasks = [t for t in generate_tasks() if t["split"] == args.split]
-    if args.limit:
-        tasks = tasks[:args.limit]
     write_jsonl(folder / "tasks.private.jsonl", tasks)
     record = {"status": "running", "started_at": now(), **identity,
               "scope": "actual turn-by-turn local Qwen7B model; synthetic business/user environment",
               "config": vars(args) | {"output": str(folder), "adapter": str(args.adapter) if args.adapter else None},
               "task_count": len(tasks), "task_manifest_sha256": digest(tasks),
-              "task_split_counts": dict(Counter(t["split"] for t in tasks)), "training_performed": False}
+              "task_split_counts": dict(Counter(t["split"] for t in tasks)), "training_performed": False,
+              "scheduler": "continuous independent episodes; stable input order; raw model batches persisted before execution"}
     write_json(folder / "run.json", record)
     try:
         engine_class=LocalQuantizedModel if args.backend=='hf' else LocalVLLMModel

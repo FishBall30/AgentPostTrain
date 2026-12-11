@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+# New Day 3 evidence preserves native captured bytes without rewriting Day 2 logs.
+reports/runs/*day3*/** -text whitespace=cr-at-eol
+# Day 4 keeps captured logs and execution snapshots byte-for-byte.
+reports/runs/*day4*/** -text whitespace=cr-at-eol
+reports/runs/*day5*/** -text whitespace=cr-at-eol
+
+# Completion-phase raw logs and copied independent evidence retain exact bytes.
+reports/runs/completion*/** -text whitespace=cr-at-eol
+reports/runs/common-practice*/** -text whitespace=cr-at-eol
+practice/vllm_local/** -text whitespace=cr-at-eol
+practice/common_practice_expansion/** -text whitespace=cr-at-eol
+practice/dpo_numerical/** -text whitespace=cr-at-eol

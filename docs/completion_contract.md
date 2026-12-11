@@ -25,6 +25,7 @@
 | 指标 | 分子 / 分母 | 解释 |
 | --- | --- | --- |
 | 严格 Pass@1 | 状态、必要步骤、事实与协议均成功 / 全部任务 | 当前合成环境中的一次完整任务成功 |
+| 全动作结构率 | 严格动作 JSON 及对应字段/工具类型合法 / 所有实际模型输出 | 包含非法 kind 和无法解析的 JSON，补充工具候选分母的盲区 |
 | 工具结构率 | 工具名与严格参数 Schema 合法 / 模型输出的工具候选 | JSON/类型结构检查；没有冒称任意程序 AST 语义准确率 |
 | 参数无来源率 | 有无来源参数的调用 / 已完成 Schema 检查的调用 | 调用级而非自然语言全局幻觉率 |
 | 计划里程碑率 | 实际完成的必要工具能力 / 所有任务必要能力 | 明确任务合同中的业务步骤覆盖，不等于通用 Planner 最优性 |
@@ -47,11 +48,33 @@
 
 `--backend vllm --endpoint http://127.0.0.1:18732` 接入另行固定的社区 Windows vLLM raw-token 服务；客户端逐请求验证官方模板 token 哈希、服务身份、生成 token IDs、原始解码与用量，只剥离最后的终止 EOS，不隐藏其余保留 token，也不修补 JSON。四线程并发用于真实采样，服务的版本、采样参数、模型和适配器哈希进入每次运行证据。社区 Windows 与 Transformers 的浮点/采样结果不假定逐位一致；最终 Base/SFT/DPO 正式对照必须统一 backend 和协议。
 
-原规划剩余训练、BGE/Judge、N=4 偏好、DPO 两 beta、GRPO 和正式对照必须另有真实运行记录。vLLM 的 Linux 平台身份不会被本机 Transformers 或 HTTP 夹具替代；另行验证社区 Windows 实现时必须记录其来源与兼容性差异。模型 Judge 不是独立人工真值，AI 辅助审核也不证明维护者已经亲自掌握或完成产品体验。
+原规划剩余训练、BGE/Judge、N=4 偏好、DPO 两 beta、GRPO 和正式对照必须另有真实运行记录。原文要求真实 vLLM 服务和吞吐比较，并未强制 Linux。当前社区 Windows 实现必须记录其来源与兼容性差异；真实完成适配器部署后才能声称完成微调后服务，不能从 base 服务或 HTTP 夹具继承结论。模型 Judge 不是独立人工真值，AI 辅助审核也不证明维护者已经亲自掌握或完成产品体验。
 
 `sample_preferences.py` 对选定 SFT 模型执行每任务 N=4、temperature=0.8 的真实多轮轨迹。只在完整可见 prefix 和真实 observations 相同处，使用最终成功/失败构造首个不同 assistant 动作的偏好。相同结果组不制造 winner，无相同上下文分歧和精确重复均留决策记录。这是用 episode 结果给单回合动作的启发式归因，不证明该动作的因果效果，也不是对整条轨迹 token 的 DPO。环境回包不会当成 assistant completion 监督。
 
-`train_completion_dpo.py` 使用 TRL 的实际 DPOTrainer，beta 为 0.1 或 0.2；policy 和 reference 均从同一选定 SFT 适配器初始化，reference 冻结并验证前后哈希。`train_completion_grpo.py` 为额外的小规模可运行变体：四个当前策略动作一组、实际工具/当前策略继续交互获取奖励，权重为 0.3 格式、0.5 执行成功、0.2 仅成功时的效率；只对当前动作施加 policy loss，beta=0 不含 KL。公开同分组数量和参数实际变化，不能把同分导致零梯度说成有效学习；不称完整 DeepSeekMath 复现。
+`train_completion_dpo.py` 当前使用 TRL 的实际 DPOTrainer，beta 为 0.1 或 0.2；这与原文指定 LLaMA-Factory DPO 的框架要求有差异，LF DPO 兼容方案须另有实现与运行记录。policy 和 reference 均从同一选定 SFT 适配器初始化，reference 每个优化步前检查梯度、最终核验哈希。实际 tiny CPU 控制曾发现 named policy 的默认 best checkpoint 未重载，保留失败证据后新增严格按 `checkpoint/policy/` 加载并逐 tensor 验证。正式 SFT/DPO 导出也要与实际选中的 checkpoint 相等。
+
+`train_completion_grpo.py` 为额外的小规模可运行变体：四个当前策略动作一组、实际工具/当前策略继续交互获取奖励，权重为 0.3 格式、0.5 执行成功、0.2 仅成功时的效率；只对当前动作施加 policy loss，beta=0 不含 KL。显式 `loss_type=grpo`、`scale_rewards=group`、token 级 importance sampling，避免把 TRL 0.24 的默认 DAPO 归一化当作传统 GRPO。公开同分组数量和参数实际变化，不能把同分导致零梯度说成有效学习；不称完整 DeepSeekMath 复现。
+
+## 长作业、冻结评价与计划框架
+
+采样采用最多四个相互独立的 episode 连续补位。每批真实返回的模型输入和原文先写 `raw-model-batch-*.jsonl.gz`，然后才执行工具；完成任务按输入顺序保存，异常保留已完成块与失败时的活动状态。`record_completion_vllm.py --chunk-size 100` 可在同一服务内分块采集；中断后只将完整成功块交给清洗，另起新目录和明确 `--offset` 继续未完成范围，不把失败 episode 偷换成成功。`clean_completion.py` 接受重复 `--train-run` / `--validation-run` 参数并拒绝跨块重复任务。
+
+`--enable-prefix-caching` 是明确的服务开关，实际值和源码身份进入 health/run；不假定与无缓存或另一 backend 逐 token 相同。第二个 13 条 train 探针同时包含连续补位、缓存与指代输入修改，不能把差异全部归因于缓存。最终模型比较须用同一 backend、缓存配置、采样预算和冻结任务。
+
+24 条通用锚点位于 [`general_anchors.py`](../src/agentposttrain/general_anchors.py)，六算术、六结构阅读、六逻辑、六约束指令。标准答案不入模；Base/选定 SFT/选定 DPO 用相同 temperature=0、96 新 token 预算，锚点不参与模型选择。它只能检测这组局部原创算例上的退化。
+
+新增 [`completion_planner.py`](../src/agentposttrain/completion_planner.py) 使用真实模型分别产生工具依赖 DAG 和逐回合工具动作；Executor 仍真实执行 Sandbox。模型只看到公开请求和实际观察；计划只含步骤与依赖，不索取内心思维链。`run_completion_planner.py` 默认固定前 26 条 validation（每 family 两条）执行五臂消融，独立于 200 test。所有臂重放实际输入；BGE 臂重放已保存 ranking 的选用，不冒称第二次重算 embedding。
+
+| 子需求 | 当前实现与独立控制 | 真实模型证据边界 |
+| --- | --- | --- |
+| 串行依赖 | DAG 检查环和未知依赖，未就绪工具在实际执行前被拒 | 新 15 工具框架需另跑；旧 13 条 pilot 不是 Planner 证据 |
+| 可并行子任务 | DAG 允许多个 ready，执行器确定性串行调度 | 不声称工具并行吞吐或实际并发任务收益 |
+| 指代与中途改口 | 查询后用户说“刚刚查询的那一笔”，不再次给 order_id | 新指代版输入须有新 run；旧 pilot 使用此前显式槽位版本 |
+| 剩余计划更新 | 实际用户改口触发再次模型规划，保存废弃的旧剩余步骤 | 单测成功是脚本控制，不能当模型成功率 |
+| 失败恢复与记忆 | 实际错误保持步骤未完成；窗口淘汰和摘要注入逐请求计数 | 只有实际触发分支才能讨论记忆作用，不能从同分推断无用 |
+
+训练选择规则在实际训练前固定：四组 SFT 按同一 validation 的最小 causal loss 选择，精确平分按较小 rank、再较小 learning rate；DPO 每个 beta 内按偏好 validation loss 选 epoch，但两个 beta 之间按同一完整 100 条 validation 的严格任务成功数选择，平分取 0.1。不直接比较不同 beta 缩放下的 DPO loss。全部 200 test 和 24 通用锚点都不得选 checkpoint 或调提示。
 
 ## 原 Day 3–4 算法十题
 

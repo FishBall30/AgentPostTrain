@@ -1,0 +1,458 @@
+{
+  "overall": {
+    "episodes": 13,
+    "strict_pass_at_1": {
+      "numerator": 6,
+      "denominator": 13,
+      "value": 0.46153846153846156,
+      "undefined_reason": null
+    },
+    "tool_schema_rate": {
+      "numerator": 34,
+      "denominator": 34,
+      "value": 1.0,
+      "undefined_reason": null
+    },
+    "unfounded_argument_rate": {
+      "numerator": 2,
+      "denominator": 34,
+      "value": 0.058823529411764705,
+      "undefined_reason": null
+    },
+    "plan_milestone_rate": {
+      "numerator": 31,
+      "denominator": 43,
+      "value": 0.7209302325581395,
+      "undefined_reason": null
+    },
+    "actual_tool_calls": 32,
+    "actual_model_turns": 47,
+    "episodes_with_memory_eviction": 0,
+    "episodes_with_summary_injection": 0,
+    "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+  },
+  "by_family": {
+    "cancel_missing_order": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 2,
+      "actual_model_turns": 4,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "cancel_notify": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 4,
+      "actual_model_turns": 5,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "change_confirm": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 6,
+      "actual_model_turns": 7,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "change_notify": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 7,
+      "actual_model_turns": 8,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "intent_switch": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 3,
+      "actual_model_turns": 4,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "missing_order": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 3,
+      "actual_model_turns": 5,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "missing_quantity": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 0,
+      "actual_model_turns": 1,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "missing_target": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 0,
+      "actual_model_turns": 1,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "order": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 1,
+      "actual_model_turns": 2,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "payment": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 0,
+      "actual_model_turns": 1,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "product": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "undefined_reason": "no_applicable_samples"
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 0,
+      "actual_model_turns": 1,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "recovery": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 5,
+      "actual_model_turns": 6,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "shipping": {
+      "episodes": 1,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 1,
+      "actual_model_turns": 2,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    }
+  },
+  "stop_reasons": {
+    "final": 10,
+    "INVALID_ACTION_KIND": 1,
+    "UNGROUNDED_ARGUMENT": 2
+  },
+  "cleaning_not_applied_to_evaluation_denominator": true
+}

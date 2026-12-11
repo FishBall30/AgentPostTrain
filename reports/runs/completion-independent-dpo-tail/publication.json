@@ -1,0 +1,4 @@
+{
+  "scope": "Original CPU control evidence copied without altering original run identity or failures; model/optimizer binaries remain local, exact hashes retained. This is not 7B training.",
+  "local_binary_artifacts_not_published": []
+}

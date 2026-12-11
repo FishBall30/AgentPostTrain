@@ -89,8 +89,8 @@ def generate_tasks(seed=20261211, counts=None):
             user_update = None
             if family == "intent_switch":
                 user_update = {"after_tool": "get_order", "message": {
-                    "kind": "user_update", "instruction": "我改变主意了：停止换货，不要提交任何换货。改为取消这笔订单，报价、提交后查询取消记录确认；最终 facts 包含 order_id、cancellation_id、refund_cents。",
-                    "slots": {"order_id": oid}}}
+                    "kind": "user_update", "instruction": "我改变主意了：停止换货，不要提交任何换货。改为取消刚刚查询的那一笔订单，报价、提交后查询取消记录确认；最终 facts 包含 order_id、cancellation_id、refund_cents。",
+                    "slots": {}}}
             tasks.append({"schema_version": "completion-task-v1", "task_id": "T" + token,
                           "split": split, "group_id": "ACCOUNT" + token, "family": family,
                           "difficulty": min(3, 1 + FAMILIES.index(family) // 4),

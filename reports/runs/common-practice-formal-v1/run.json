@@ -1,0 +1,102 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T16:03:16.506379+00:00",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\practice\\common_practice\\tests",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\practice",
+      "started_at": "2026-12-11T16:03:16.818068+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T16:03:22.287638+00:00",
+      "elapsed_seconds": 5.469576500006951
+    },
+    {
+      "name": "float32_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\practice\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-common-practice-formal\\float32"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\practice",
+      "started_at": "2026-12-11T16:03:22.288010+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T16:03:27.142564+00:00",
+      "elapsed_seconds": 4.854581199993845
+    },
+    {
+      "name": "cpu_bfloat16_training",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\practice\\common_practice\\train.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-common-practice-formal\\cpu-bfloat16",
+        "--amp"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\practice",
+      "started_at": "2026-12-11T16:03:27.143370+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T16:03:32.402431+00:00",
+      "elapsed_seconds": 5.259063300007256
+    }
+  ],
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_sha256": {
+    "__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "algorithms.py": "5ff2df53271c74b19f51373cb92bf4b7ccf1faaf798877cd05f6838bc833966e",
+    "neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "README.md": "7180238baa2d6fc9d880a109fcaf20fd79c0a827425997e7b843290d2aa492b8",
+    "record.py": "795211c2e3a7a8c2b0d4bd497b17cc0d65b37f693384c402b4ce640d7c1bf9ca",
+    "tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+    "tests/test_linked_lru.py": "36e39dc3405f09090800ad3b68bacf5541d2afced041a05514df836715f9cdb0",
+    "train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177"
+  },
+  "scope": "Day 1-2 reference implementations and synthetic training only",
+  "user_unaided_practice_performed": false,
+  "git_commit": "517b056a78da617da78eba109ebaf2f1422f5dd7",
+  "working_tree_clean": true,
+  "exit_code": 0,
+  "source_unchanged": true,
+  "finished_at": "2026-12-11T16:03:32.403835+00:00",
+  "elapsed_seconds": 15.585782300011488,
+  "artifact_sha256": {
+    "cpu-bfloat16/best.pt": "7eae04a8007dee377b49834c64427d7040c3ed9c4ed0e100dd76ee495fd0fe38",
+    "cpu-bfloat16/metrics.json": "074b3c83cc3301aed26147508bbe22b4f63b01c8ea27af27d053d225816d6bc7",
+    "cpu-bfloat16/updates.jsonl": "59a9ca9ce4526e06fcd2fbb11bd4dc193d6eb5b078d890572eb079157106933d",
+    "cpu_bfloat16_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu_bfloat16_training.stdout.txt": "074b3c83cc3301aed26147508bbe22b4f63b01c8ea27af27d053d225816d6bc7",
+    "float32/best.pt": "368ebf6e71fae2ede131f7d167f7138ec6ea630e569b36e35f7efd9f29f7a02d",
+    "float32/metrics.json": "dfe29cf10b2950d391e07b59fbc10733c1c2001bcf4c70c42d1fdaa2b5c85ec8",
+    "float32/updates.jsonl": "93f07eb5df69c7fe1bbfd08fa1e25f1f7459d89bec02acc04fbeea734bd743f7",
+    "float32_training.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "float32_training.stdout.txt": "dfe29cf10b2950d391e07b59fbc10733c1c2001bcf4c70c42d1fdaa2b5c85ec8",
+    "source_manifest.json": "d8bbbbf96fa536f9ef7dfc7df341d365535f2305afd75afa48f6bd304225604f",
+    "source_snapshot/__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "source_snapshot/algorithms.py": "5ff2df53271c74b19f51373cb92bf4b7ccf1faaf798877cd05f6838bc833966e",
+    "source_snapshot/neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "source_snapshot/numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "source_snapshot/README.md": "7180238baa2d6fc9d880a109fcaf20fd79c0a827425997e7b843290d2aa492b8",
+    "source_snapshot/record.py": "795211c2e3a7a8c2b0d4bd497b17cc0d65b37f693384c402b4ce640d7c1bf9ca",
+    "source_snapshot/tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "source_snapshot/tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+    "source_snapshot/tests/test_linked_lru.py": "36e39dc3405f09090800ad3b68bacf5541d2afced041a05514df836715f9cdb0",
+    "source_snapshot/train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177",
+    "tests.stderr.txt": "d2176199cadbf57f88bf98204cddcc817fc1830eb39005afbbd7f3880478d988",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,17 @@
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+W1212 00:43:37.061000 38036 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion-py313-training\Lib\site-packages\peft\utils\save_and_load.py:295: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+Train dataset reference log probs:   0%|          | 0/8 [00:00<?, ?it/s]Train dataset reference log probs:  12%|█▎        | 1/8 [00:00<00:01,  3.62it/s]Train dataset reference log probs:  25%|██▌       | 2/8 [00:00<00:01,  3.88it/s]Train dataset reference log probs:  38%|███▊      | 3/8 [00:00<00:01,  3.27it/s]Train dataset reference log probs:  50%|█████     | 4/8 [00:01<00:01,  3.48it/s]Train dataset reference log probs:  62%|██████▎   | 5/8 [00:01<00:00,  3.60it/s]Train dataset reference log probs:  75%|███████▌  | 6/8 [00:01<00:00,  3.83it/s]Train dataset reference log probs:  88%|████████▊ | 7/8 [00:01<00:00,  3.86it/s]Train dataset reference log probs: 100%|██████████| 8/8 [00:02<00:00,  3.75it/s]Train dataset reference log probs: 100%|██████████| 8/8 [00:02<00:00,  3.69it/s]
+Eval dataset reference log probs:   0%|          | 0/2 [00:00<?, ?it/s]Eval dataset reference log probs: 100%|██████████| 2/2 [00:00<00:00, 167.78it/s]
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+D:\learning\interview_prep\projects\AgentPostTrain\artifacts\environments\completion-py313-training\Lib\site-packages\peft\utils\save_and_load.py:295: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+Could not locate the best model at D:\learning\interview_prep\projects\portfolio_delivery\runs\dpo-reference-recorded-20261211T164320032985Z\control\beta-0.1\checkpoints\checkpoint-2\pytorch_model.bin, if you are running a distributed training on multiple nodes, you should activate `--save_on_each_node`.
+Traceback (most recent call last):
+  File "D:\learning\interview_prep\projects\portfolio_delivery\dpo_reference_contract.py", line 106, in main
+    if identity(reloaded,'policy')!=after:raise AssertionError('loaded policy differs from validation-selected checkpoint')
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: loaded policy differs from validation-selected checkpoint

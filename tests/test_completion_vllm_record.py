@@ -8,9 +8,22 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from record_completion_vllm import sampling_segments
 
 
 class VLLMRecorderTests(unittest.TestCase):
+    def test_segments_cover_exact_task_window_without_overlap(self):
+        chunks=sampling_segments('train',0,0,100)
+        self.assertEqual(len(chunks),15)
+        self.assertEqual([x for start,size in chunks for x in range(start,start+size)],list(range(1500)))
+        self.assertEqual(sampling_segments('validation',40,60,25),[(40,25),(65,25),(90,10)])
+        self.assertEqual(sampling_segments('train',0,13,0),[(0,13)])
+
+    def test_segments_refuse_silent_clamping_or_empty_dataset(self):
+        for args in [('test',199,2,0),('train',1500,0,100),('validation',0,-1,0),('train',True,0,100)]:
+            with self.subTest(args=args), self.assertRaises(ValueError):sampling_segments(*args)
+
     def invoke(self, output, *extra):
         return subprocess.run([sys.executable,'-X','utf8',str(ROOT/'scripts/record_completion_vllm.py'),
             '--server-python',sys.executable,'--server-script',str(ROOT/'practice/vllm_local/serve_raw.py'),

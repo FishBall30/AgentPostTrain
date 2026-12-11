@@ -1,5 +1,15 @@
 # AgentPostTrain
 
+## 原规划补全进度（2026-12-12）
+
+正在推进真实 Qwen2.5-7B 后训练链，**项目 SFT/DPO/GRPO 尚未正式运行**。已扩展到 15 个实际有状态工具、13 类任务、1500 train / 100 validation / 200 test，并固定 [任务与评价协议](data/manifests/completion_protocol.json)。[完整合同与边界](docs/completion_contract.md)区分已经实现、实际运行和仍待验收的内容。
+
+首次真实 7B train 侧 13 类多回合 pilot 为 **6/13 严格成功**，47 次模型输出、32 次实际工具调用；[原始记录](reports/runs/completion-7b-pilot-v1/run.json)和[逐项说明](docs/experiments/completion-7b-pilot-v1.md)保留全部失败。新的连续补位与显式 prefix cache 采样将单独归档，不能把代码优化当作已实测加速。
+
+独立 CPU 开发检查 [v9](reports/runs/completion-development-checks-v9/run.json)实际通过 **347 项测试**及 Day 2/3 回归；此前 v8 的断言层级错误与实际 named-policy DPO checkpoint 控制失败均保留。小模型数值/控制测试、一次 7B LoRA 参数更新、通用合成教学训练，都不等于完整项目训练完成。
+
+真实社区 Windows vLLM 已完成 base 模型 API 与并发探针，公开来源及原始日志在 [服务证据包](practice/vllm_local/README.md)；微调后适配器服务尚待真实验证。原规划没有强制 Linux，平台来源与修改仍须明示。共享教学包括 [基础包](practice/common_practice/README.md)、[GQA/KV/SigLIP/恢复训练](practice/common_practice_expansion/README.md)、[数据方法阅读](docs/completion_data_methods.md)和[证据阅读路线](docs/evidence_reading_guide.md)。
+
 ## Day 5：推理架构与真实 GPU 实验
 
 2026-12-10 开始启用独立 GPU 环境：固定 Qwen2.5-1.5B-Instruct 原始指令模型、BGE 中文检索、Plan-and-Execute、滑窗和结构化摘要、受限 JSON 动作执行与回放验证。当前版本的训练状态仍是 **未运行项目 SFT/DPO**。原计划的微调后模型/vLLM服务、吞吐对照、训练曲线不与本地推理混称。
@@ -20,7 +30,7 @@ flowchart LR
 - [逐步实现与复现教程](docs/day5_walkthrough.md)：完整 Day 5 清单、五组消融与平台边界。
 - [DPO / GRPO / ReAct 阅读笔记](docs/day5_reading_notes.md)、[面试 STAR 与学习模板](docs/day5_interview.md)、[六个算法实现与手推练习](docs/day5_algorithms.md)。
 - `configs/day5.json` 固定模型、预算和五组实验；实验结论以 [实验索引](docs/experiments/README.md) 中的正式记录为准。单元测试的脚本后端和 HTTP 夹具不算模型成绩。
-- 本机没有 WSL/Linux；`serve_day5.py` 会保存真实平台阻塞。HTTP 兼容接口已经实现，但未部署 vLLM。
+- Day 5 历史时点没有 WSL/Linux；`serve_day5.py` 保存了当时的真实平台阻塞。之后新增的社区 Windows vLLM 证据见本页顶部，不能反写为 Day 5 已部署。
 - 检索目录为 **54 份文档，6 个可执行工具 + 48 份发现阶段干扰文档**；不会以文档数量冒充可执行工具数量。
 
 **正式 GPU 评测已完成，五组均为 0/12 严格任务成功。** 已推送代码 A `466b946ade1f26bbd496d60df194062f68ebd56b`，并在全新克隆、新环境执行：245 项测试通过，116 次真实 Qwen 调用，33 次非法 JSON、23 次参数非法、4 次参数无来源导致终止；[13 项证据审计](reports/runs/day5-evidence-audit/audit_result.json)全部通过。BGE 的 12 条单工具查询 Recall@6=12/12，不能代替端到端成功率。

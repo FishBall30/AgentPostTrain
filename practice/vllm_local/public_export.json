@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-11T15:55:35.002957+00:00",
+  "created_at": "2026-12-11T16:57:38.055169+00:00",
   "scope": "text-only evidence export; original logs unchanged",
   "source_directory": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local",
   "files": {
@@ -34,8 +34,8 @@
       "copy_identical": true
     },
     "README.md": {
-      "bytes": 7222,
-      "sha256": "b02da6263e4dda9a8e650a09c267050f1f965cc1351084254115340c8d7a7914",
+      "bytes": 7703,
+      "sha256": "0096e5a2f60dcccbf093afef2dcf2ee0e5b83355d31db188ac8b9ea3ae3f5347",
       "copy_identical": true
     },
     "record_probe.py": {
@@ -503,6 +503,61 @@
       "sha256": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1",
       "copy_identical": true
     },
+    "runs/20261211T163402873518Z-contracts/range_fetch.py": {
+      "bytes": 23463,
+      "sha256": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/raw_api.py": {
+      "bytes": 4934,
+      "sha256": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/record_tests.py": {
+      "bytes": 1879,
+      "sha256": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/run.json": {
+      "bytes": 2185,
+      "sha256": "5115d67072395521d8b3c16b8fa289beefdcf8589e5896131343139698f32e25",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/serve_probe.py": {
+      "bytes": 4311,
+      "sha256": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/serve_raw.py": {
+      "bytes": 5322,
+      "sha256": "c4966d94cae3995ab9a9c593c00f44d351b8505a472e5b8380649a17336bfbf3",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/stderr.txt": {
+      "bytes": 2614,
+      "sha256": "95e395e776a881dcb7807ac2a1f636048690aff17d56fab550b37433bad11acd",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/test_adapter_dispatch.py": {
+      "bytes": 1123,
+      "sha256": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/test_ranges.py": {
+      "bytes": 12816,
+      "sha256": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+      "copy_identical": true
+    },
+    "runs/20261211T163402873518Z-contracts/test_raw_api.py": {
+      "bytes": 4082,
+      "sha256": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1",
+      "copy_identical": true
+    },
     "runs/api-probe-7b-nf4-v1/run.json": {
       "bytes": 52036,
       "sha256": "61f7b0c0a04a8e142fd0b89c8e35635c28511c155fb7e651737a3b220775c18e",
@@ -809,8 +864,8 @@
       "copy_identical": true
     },
     "serve_raw.py": {
-      "bytes": 5122,
-      "sha256": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+      "bytes": 5322,
+      "sha256": "c4966d94cae3995ab9a9c593c00f44d351b8505a472e5b8380649a17336bfbf3",
       "copy_identical": true
     },
     "termination-20261211T1506Z.json": {

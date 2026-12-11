@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-11T16:49:30.220621+00:00",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "cpu",
+  "source_sha256": {
+    "neural.py": "c9a85a3c502e7a50444bbb98e882d3593d71655c104799be977125c54369df74",
+    "record.py": "5e0cbab586512c131daac5f7611c69fe214a02f3e62d2a37cce362a17444d0a2",
+    "resume_training.py": "533e6007def22317c46a5717befb1a92479691da912132812b1af73ca9d6c0f4",
+    "tests/test_expansion.py": "6832ee2f7e994417919f11d5d7fadf9c134a59cd25811d5f5f7a93ba4febe149"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\tests",
+        "-v"
+      ],
+      "started_at": "2026-12-11T16:49:30.417894+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 7.743937299994286,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "535aceb46fd695815779fec37b9b54726866fd02879dd1b0ea5bc9ac7f5dac88",
+      "tests_run": 23
+    },
+    {
+      "name": "continuous",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\resume_training.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\runs\\validation-v1\\continuous"
+      ],
+      "started_at": "2026-12-11T16:49:38.162383+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 3.834201400022721,
+      "stdout_sha256": "28670413c88d5d176abfd3f96079b52c9dd545e697d68c6daf25fc59f4a1c45d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "interrupted",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\resume_training.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\runs\\validation-v1\\interrupted",
+        "--stop-step",
+        "7"
+      ],
+      "started_at": "2026-12-11T16:49:41.996806+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 3.775578200002201,
+      "stdout_sha256": "984c1023e51257430be0327e6ab52605e0c0aff5fb2aad8c5e1c2e5fc5d44141",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "resumed",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\resume_training.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\runs\\validation-v1\\resumed",
+        "--resume",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\common_practice_expansion\\runs\\validation-v1\\interrupted\\checkpoint.pt"
+      ],
+      "started_at": "2026-12-11T16:49:45.772505+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 4.006237499997951,
+      "stdout_sha256": "aa0ad636456269d37e649ff175bbc3e8bc3ec50fac787085f77f82dfc727a1d5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Original synthetic numerical exercises; controlled stop after a completed optimizer step, not power-loss recovery.",
+  "torch_version": "2.15.0+cpu",
+  "comparison": {
+    "checks": {
+      "schema_version": true,
+      "config": true,
+      "dataset_sha256": true,
+      "step": true,
+      "epoch": true,
+      "cursor": true,
+      "order": true,
+      "model": true,
+      "optimizer": true,
+      "torch_rng": true,
+      "sampler_rng": true,
+      "losses": true,
+      "batches": true,
+      "torch_version": true,
+      "partial_stopped_at_7": true,
+      "continuous_and_resumed_18": true,
+      "continued_weights_changed_from_partial": true,
+      "evaluation_outputs_equal": true
+    },
+    "all_passed": true,
+    "continuous_eval_loss": 0.5796312263547019,
+    "interrupted_eval_loss": 0.6735468832958599,
+    "resumed_eval_loss": 0.5796312263547019,
+    "comparison_scope": "Exact CPU tensor values and trajectory state, not serialization-container byte equality."
+  },
+  "source_unchanged": true,
+  "finished_at": "2026-12-11T16:49:51.334605+00:00",
+  "elapsed_seconds": 21.11394109998946,
+  "artifacts_sha256": {
+    "continuous/checkpoint.pt": "5360a3bd833a804134b71cc61e0824e47211e02e4c4c672c24807ed95d149b85",
+    "continuous/summary.json": "50d4f0b9495c393d569e08d96c0be5c8306ad2e54d2d4689b19bf5ebe085d4e1",
+    "continuous.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "continuous.stdout.txt": "28670413c88d5d176abfd3f96079b52c9dd545e697d68c6daf25fc59f4a1c45d",
+    "interrupted/checkpoint.pt": "0e9356286d1ca19522720fd4c58d418063b777f7e6380f0aa3fd4953f64b1c49",
+    "interrupted/summary.json": "f00b19f6777293f69ad5403a150a72266a80d1e3188b17ba56c7c093c9a4185c",
+    "interrupted.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "interrupted.stdout.txt": "984c1023e51257430be0327e6ab52605e0c0aff5fb2aad8c5e1c2e5fc5d44141",
+    "resumed/checkpoint.pt": "2a66b2205d0e6f6b2f0202af9eca07cd2c44b418eb1a5a0d88e17a0947237b68",
+    "resumed/summary.json": "50d4f0b9495c393d569e08d96c0be5c8306ad2e54d2d4689b19bf5ebe085d4e1",
+    "resumed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resumed.stdout.txt": "aa0ad636456269d37e649ff175bbc3e8bc3ec50fac787085f77f82dfc727a1d5",
+    "source_snapshot/neural.py": "c9a85a3c502e7a50444bbb98e882d3593d71655c104799be977125c54369df74",
+    "source_snapshot/record.py": "5e0cbab586512c131daac5f7611c69fe214a02f3e62d2a37cce362a17444d0a2",
+    "source_snapshot/resume_training.py": "533e6007def22317c46a5717befb1a92479691da912132812b1af73ca9d6c0f4",
+    "source_snapshot/tests/test_expansion.py": "6832ee2f7e994417919f11d5d7fadf9c134a59cd25811d5f5f7a93ba4febe149",
+    "tests.stderr.txt": "535aceb46fd695815779fec37b9b54726866fd02879dd1b0ea5bc9ac7f5dac88",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "exit_code": 0
+}

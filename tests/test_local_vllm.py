@@ -80,6 +80,16 @@ class LocalVLLMTests(unittest.TestCase):
         for conversations in ([[{'role':'user','content':'x'*5000}]],[[{'role':'user','content':'x'}]]*5):
             with self.assertRaises(ValueError):engine.generate(conversations)
         self.assertFalse(self.requests)
+    def test_seed_and_generation_bounds_match_actual_raw_service(self):
+        for value in (-1,2**31,True):
+            with self.subTest(seed=value),self.assertRaises(ValueError):self.engine(seed=value)
+        engine=self.engine(seed=2**31-1)
+        messages=[[{'role':'user','content':'x'}]]*2
+        results=engine.generate(messages,max_new_tokens=512)
+        self.assertEqual([r['server_response']['seed'] for r in results],[2**31-1,0])
+        count=len(self.requests)
+        with self.assertRaises(ValueError):engine.generate(messages,max_new_tokens=513)
+        self.assertEqual(len(self.requests),count)
     def test_external_host_and_credentials_reject_without_network(self):
         for endpoint in ('https://example.com','http://localhost:12345','http://user:secret@127.0.0.1:12345','http://127.0.0.1:12345/path'):
             with self.assertRaises(ValueError):LocalVLLMModel('unused','unused',endpoint=endpoint)

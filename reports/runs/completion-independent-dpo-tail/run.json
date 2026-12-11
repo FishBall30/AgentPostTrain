@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T16:05:06.694994+00:00",
+  "source_sha256": {
+    "dpo_tail_equivalence.py": "16e8b6d15dac116b93e409659b9005e9df2da1a3c9769c2d9412686827e0c60d",
+    "record_dpo_tail_equivalence.py": "d0a7db8fc773ed1fba5e2a49599f9fdd68427065b45f13e12ec7638416fe528e"
+  },
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\dpo_tail_equivalence.py",
+    "--output",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\runs\\dpo-tail-recorded-20261211T160506693952Z\\numerical"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-11T16:05:15.840913+00:00",
+  "source_unchanged": true,
+  "artifacts_sha256": {
+    "dpo_tail_equivalence.py": "16e8b6d15dac116b93e409659b9005e9df2da1a3c9769c2d9412686827e0c60d",
+    "record_dpo_tail_equivalence.py": "d0a7db8fc773ed1fba5e2a49599f9fdd68427065b45f13e12ec7638416fe528e",
+    "stderr.txt": "712c8e4b2e2572d0863c4abd942a5e3cc4f0a3c33666e8dd6c97f78df87113e1",
+    "stdout.txt": "afde6d785a61283589ba4048b8b12d5bca5ff86ad161c9b92ce14c15fe1af8fc",
+    "numerical/dpo_tail_equivalence.py": "16e8b6d15dac116b93e409659b9005e9df2da1a3c9769c2d9412686827e0c60d",
+    "numerical/run.json": "a0648e8672652841d43654940d35d516cd7a38aac3a07bad7187da9198d2a0ef"
+  }
+}

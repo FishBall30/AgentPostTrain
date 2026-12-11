@@ -120,6 +120,7 @@ def main():
             per_device_train_batch_size=1,gradient_accumulation_steps=4,num_generations=4,
             max_prompt_length=None,max_completion_length=256,temperature=.8,top_p=.95,
             beta=0.,num_iterations=1,bf16=True,fp16=False,gradient_checkpointing=True,
+            loss_type='grpo',scale_rewards='group',epsilon=.2,importance_sampling_level='token',
             optim='adamw_torch',weight_decay=0.,max_grad_norm=1.,report_to=[],logging_steps=1,
             save_strategy='no',eval_strategy='no',seed=20261211,data_seed=20261211,
             dataloader_num_workers=0,dataloader_pin_memory=False,disable_tqdm=True,

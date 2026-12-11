@@ -77,5 +77,35 @@ class SamplingTests(unittest.TestCase):
             self.assertTrue(all(not r['events'] for r in rows))
             self.assertFalse((Path(tmp)/'batch-00000.jsonl.gz').exists())
 
+    def test_finished_short_episode_is_refilled_before_long_episode_ends(self):
+        all_tasks=generate_tasks(counts={'train':13,'validation':1,'test':1})
+        tasks=[all_tasks[8],all_tasks[0],all_tasks[1]]
+        engine=QueuedEngine(tasks)
+        with tempfile.TemporaryDirectory() as tmp:
+            rows,batches=sample_tasks(engine,tasks,Path(tmp),batch_size=2)
+            first_new=next(i for i,b in enumerate(batches) if 2 in b['input_indices'])
+            last_long=max(i for i,b in enumerate(batches) if 0 in b['input_indices'])
+            self.assertLess(first_new,last_long)
+            self.assertEqual([r['task_id'] for r in rows],[t['task_id'] for t in tasks])
+            self.assertEqual(read_jsonl(Path(tmp)/'batch-00000.jsonl.gz'),rows[:2])
+            self.assertEqual(read_jsonl(Path(tmp)/'batch-00002.jsonl.gz'),rows[2:])
+            raw=[r for p in sorted(Path(tmp).glob('raw-model-batch-*.gz')) for r in read_jsonl(p)]
+            self.assertEqual(len(raw),sum(len(r['events']) for r in rows))
+            self.assertTrue(all('messages' in r and 'output' in r for r in raw))
+
+    def test_later_backend_failure_keeps_earlier_raw_model_batch(self):
+        class FailSecond(QueuedEngine):
+            def generate(self,*args,**kwargs):
+                self.fail=self.invocations==1
+                return super().generate(*args,**kwargs)
+        tasks=self.tasks();engine=FailSecond(tasks)
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError):sample_tasks(engine,tasks,Path(tmp),batch_size=2)
+            raw=read_jsonl(Path(tmp)/'raw-model-batch-00000.jsonl.gz')
+            failed=read_jsonl(Path(tmp)/'failed-batch-00001.jsonl.gz')
+            self.assertEqual(len(raw),2)
+            self.assertTrue(all(len(r['events'])==1 for r in failed))
+            self.assertEqual([r['output']['text'] for r in raw],[r['events'][0]['raw_response'] for r in failed])
+
 
 if __name__=='__main__': unittest.main()

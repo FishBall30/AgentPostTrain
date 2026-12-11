@@ -15,6 +15,8 @@ def main():
     parser.add_argument('--identity-output',type=Path,required=True)
     parser.add_argument('--port',type=int,default=18732)
     parser.add_argument('--adapter',type=Path)
+    parser.add_argument('--enable-prefix-caching',action='store_true',
+        help='Explicitly cache shared prompt prefixes; recorded in service identity.')
     args=parser.parse_args()
     if not 1024<=args.port<=65535:parser.error('invalid port')
     if args.identity_output.exists():raise FileExistsError('identity output already exists')
@@ -47,7 +49,7 @@ def main():
         options.update(enable_lora=True,max_lora_rank=max(8,2**(config['r']-1).bit_length()),max_loras=1)
     llm=LLM(model=str(args.model.resolve()),dtype='bfloat16',trust_remote_code=False,
         quantization='bitsandbytes',gpu_memory_utilization=.75,max_model_len=4096,max_num_seqs=4,
-        max_num_batched_tokens=4096,enforce_eager=True,enable_prefix_caching=False,generation_config='vllm',
+        max_num_batched_tokens=4096,enforce_eager=True,enable_prefix_caching=args.enable_prefix_caching,generation_config='vllm',
         attention_config=AttentionConfig(backend='TRITON_ATTN'),seed=20261211,**options)
     if args.adapter:
         from vllm.lora.request import LoRARequest
@@ -63,7 +65,7 @@ def main():
         'template':'official apply_chat_template(tokenize=True, add_generation_prompt=True)',
         'source_sha256':{n:sha(ROOT/n) for n in ('serve_raw.py','raw_api.py','serve_probe.py','vendor/vllm_launcher.py','vendor/engine_dispatcher.py')},
         'packages':{n:importlib.metadata.version(n) for n in ('vllm','torch','transformers','vllm-bnb-plugin','bitsandbytes')},
-        'prefix_caching':False,'memory_fraction':.75,'max_num_seqs':4,'official_linux':False}
+        'prefix_caching':args.enable_prefix_caching,'memory_fraction':.75,'max_num_seqs':4,'official_linux':False}
     identity['identity_sha256']=hashlib.sha256(json.dumps(identity,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
     args.identity_output.parent.mkdir(parents=True,exist_ok=True)
     args.identity_output.write_text(json.dumps(identity,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-11T16:34:02.879887+00:00",
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+    "-m",
+    "unittest",
+    "test_ranges",
+    "test_adapter_dispatch",
+    "test_raw_api",
+    "-v"
+  ],
+  "source_sha256": {
+    "range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "serve_raw.py": "c4966d94cae3995ab9a9c593c00f44d351b8505a472e5b8380649a17336bfbf3",
+    "test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "test_raw_api.py": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1",
+    "record_tests.py": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8"
+  },
+  "scope": "CPU contract controls, not model accuracy",
+  "finished_at": "2026-12-11T16:34:04.532026+00:00",
+  "exit_code": 0,
+  "tests": 15,
+  "source_unchanged": true,
+  "status": "completed",
+  "artifact_sha256": {
+    "range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "record_tests.py": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8",
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "serve_raw.py": "c4966d94cae3995ab9a9c593c00f44d351b8505a472e5b8380649a17336bfbf3",
+    "stderr.txt": "95e395e776a881dcb7807ac2a1f636048690aff17d56fab550b37433bad11acd",
+    "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "test_raw_api.py": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1"
+  }
+}

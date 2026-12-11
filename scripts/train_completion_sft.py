@@ -69,13 +69,25 @@ def build_lf_trainer(config, callbacks=None):
 
 def run_lf_exact(config, callbacks=None):
     from llamafactory.extras.ploting import plot_loss
+    from peft import get_peft_model_state_dict
+    from safetensors.torch import load_file
+    import torch
     trainer=build_lf_trainer(config,callbacks)
     result=trainer.train()
+    if not trainer.state.best_model_checkpoint:raise ValueError('no actual validation-selected checkpoint')
+    best=load_file(str(Path(trainer.state.best_model_checkpoint)/'adapter_model.safetensors'),device='cpu')
+    current=get_peft_model_state_dict(trainer.model,adapter_name='default')
+    if set(best)!=set(current) or any(not torch.equal(best[k],current[k].detach().cpu()) for k in best):
+        raise ValueError('actual SFT model did not restore the selected checkpoint exactly')
     trainer.save_model();trainer.log_metrics('train',result.metrics);trainer.save_metrics('train',result.metrics)
+    exported=load_file(str(Path(config['output_dir'])/'adapter_model.safetensors'),device='cpu')
+    if set(best)!=set(exported) or any(not torch.equal(best[k],exported[k]) for k in best):
+        raise ValueError('SFT export differs from validation-selected checkpoint')
     trainer.save_state()
     metrics=trainer.evaluate(metric_key_prefix='eval')
     trainer.log_metrics('eval',metrics);trainer.save_metrics('eval',metrics)
     plot_loss(config['output_dir'],keys=['loss','eval_loss'])
+    return {'best_checkpoint_restored':True,'selected_export_matches_best_tensors':True,'tensor_count':len(best)}
 
 
 def main():
@@ -159,7 +171,7 @@ def main():
             def on_train_end(self, args, state, control, model=None, **kwargs):
                 record["adapter_after"] = parameter_identity(model)
                 write_json(folder / "run.json",record)
-        run_lf_exact(config,callbacks=[ParameterAudit()])
+        record['selection_tensor_verification']=run_lf_exact(config,callbacks=[ParameterAudit()])
         state = json.loads((output / "trainer_state.json").read_text(encoding="utf-8"))
         if state["global_step"] <= 0 or not state.get("best_model_checkpoint"):
             raise ValueError("no real optimizer updates or validation-selected checkpoint")
