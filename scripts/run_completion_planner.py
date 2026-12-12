@@ -14,6 +14,7 @@ from agentposttrain.local_model import LocalQuantizedModel
 from agentposttrain.local_vllm import LocalVLLMModel
 from agentposttrain.retrieval import BGEEncoder
 from agentposttrain.model_assets import sha256
+from agentposttrain.recorded_generation import recorded_batch
 from run_completion_framework import verified_policy
 
 ARMS=[{'name':'react_full','planner':False,'memory_mode':'full','retrieval':False},
@@ -56,10 +57,17 @@ def main():
         kwargs={} if args.backend=='hf' else {'endpoint':args.endpoint}
         engine=cls(ROOT/'artifacts/models/qwen7b',ROOT/'data/manifests/completion_qwen7b.json',adapter_path=adapter,**kwargs)
         record['model']=engine.metadata()
+        class RecordedEngine:
+            def __init__(self):self.count=0
+            def generate(self,messages,*,temperature,max_new_tokens):
+                label=f'planner-model-{self.count:05d}';self.count+=1
+                return recorded_batch(engine,messages,folder/'raw_model',label,
+                                      temperature=temperature,max_new_tokens=max_new_tokens)
+        wrapped=RecordedEngine()
         for arm in ARMS:
             target=folder/arm['name'];target.mkdir();rows=[]
             for index,task in enumerate(tasks):
-                result=run_planned_episode(task,engine,planner=arm['planner'],memory_mode=arm['memory_mode'],
+                result=run_planned_episode(task,wrapped,planner=arm['planner'],memory_mode=arm['memory_mode'],
                     retriever=retriever if arm['retrieval'] else None,top_k=8,max_model_calls=20)
                 if not replay_planned(task,result)['consistent']:
                     raise ValueError('plan/tool replay differs from actual recorded episode')

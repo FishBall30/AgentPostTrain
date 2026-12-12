@@ -1,0 +1,24 @@
+test_coherent_pid_rewrite_requires_external_anchor (test_parallel_replay.ReplayTests.test_coherent_pid_rewrite_requires_external_anchor) ... ok
+test_eos_raw_and_server_consistency_rejections (test_parallel_replay.ReplayTests.test_eos_raw_and_server_consistency_rejections) ... ok
+test_failed_candidate_with_valid_actual_actions_stays_in_l2_funnel (test_parallel_replay.ReplayTests.test_failed_candidate_with_valid_actual_actions_stays_in_l2_funnel) ... ok
+test_forced_serial_audit_does_not_start_a_process_or_import_producer (test_parallel_replay.ReplayTests.test_forced_serial_audit_does_not_start_a_process_or_import_producer) ... ok
+test_forged_input_and_rehashed_input_still_rejected (test_parallel_replay.ReplayTests.test_forged_input_and_rehashed_input_still_rejected) ... ok
+test_forged_observation_rejected_even_if_embedded_prompt_is_updated (test_parallel_replay.ReplayTests.test_forged_observation_rejected_even_if_embedded_prompt_is_updated) ... ok
+test_forged_pids_interval_barrier_and_overlap_rejected (test_parallel_replay.ReplayTests.test_forged_pids_interval_barrier_and_overlap_rejected) ... ok
+test_heldout_and_failed_record_not_exported (test_parallel_replay.ReplayTests.test_heldout_and_failed_record_not_exported) ... ok
+test_l1_schema_failure_and_l2_source_failure_are_distinct (test_parallel_replay.ReplayTests.test_l1_schema_failure_and_l2_source_failure_are_distinct) ... ok
+test_malformed_batch_is_rejected_before_any_serial_business_call (test_parallel_replay.ReplayTests.test_malformed_batch_is_rejected_before_any_serial_business_call) ... ok
+test_no_private_goal_or_future_reply_export (test_parallel_replay.ReplayTests.test_no_private_goal_or_future_reply_export) ... ok
+test_nonfinite_nonstring_keys_bool_counts_and_malformed_are_safe (test_parallel_replay.ReplayTests.test_nonfinite_nonstring_keys_bool_counts_and_malformed_are_safe) ... ok
+test_raw_first_response_whitespace_kept_as_its_own_target (test_parallel_replay.ReplayTests.test_raw_first_response_whitespace_kept_as_its_own_target) ... ok
+test_raw_protocol_invalids_length_and_duplicate_keys (test_parallel_replay.ReplayTests.test_raw_protocol_invalids_length_and_duplicate_keys) ... ok
+test_real_archived_controls_replay_and_hand_calculated_payment (test_parallel_replay.ReplayTests.test_real_archived_controls_replay_and_hand_calculated_payment) ... ok
+test_sft_export_requires_all_three_external_and_token_gates (test_parallel_replay.ReplayTests.test_sft_export_requires_all_three_external_and_token_gates) ... ok
+test_source_fixture_dependency_state_and_trace_hash_rejections (test_parallel_replay.ReplayTests.test_source_fixture_dependency_state_and_trace_hash_rejections) ... ok
+test_token_contract_and_optional_independent_decoder (test_parallel_replay.ReplayTests.test_token_contract_and_optional_independent_decoder) ... ok
+test_wrong_raw_and_record_final_and_boolean_number_are_rejected (test_parallel_replay.ReplayTests.test_wrong_raw_and_record_final_and_boolean_number_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.086s
+
+OK

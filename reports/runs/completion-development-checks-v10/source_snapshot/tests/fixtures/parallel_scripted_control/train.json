@@ -1,0 +1,360 @@
+{
+  "schema_version": "parallel-read-episode-v1",
+  "task_id": "control-train",
+  "split": "train",
+  "task_variant": "parallel_order_shipping_payment",
+  "source_task_sha256": "abe9bc2a199876af863bcae5d9d7d428f8bdafba750416929123c499453dd40a",
+  "public_input": {
+    "instruction": "对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。",
+    "slots": {
+      "order_id": "CONTROL-TRAIN"
+    }
+  },
+  "public_input_sha256": "6d116f93bc1539037eb35462a8173f71e6c1c1308a1c7fcb7b092ed5308e0b18",
+  "schema_sha256": "689ab588db1dcca138f856831d7aa993e9add13e71f42e927411af12f7ecbb7f",
+  "model_calls": [
+    {
+      "phase": "parallel_plan",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你执行隔离的原创合成商店查询，不是网络API。只输出完整JSON，禁止Markdown围栏。第一轮必须输出kind=parallel且恰好三个只读调用，每工具一次，参数只能来自visible.slots，不能猜测。工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构：{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}]}；最终facts字段：[\"order_id\", \"sku\", \"quantity\", \"status\", \"shipping_status\", \"tracking_id\", \"captured_cents\", \"refunded_cents\", \"balance_cents\", \"currency\"]；可信schema：[{\"type\": \"function\", \"function\": {\"name\": \"get_order\", \"description\": \"Read one synthetic order.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_shipping\", \"description\": \"Read shipping status; cancelled orders will not ship.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_payment\", \"description\": \"Read captured balance and refunds derived from actual commits.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}]"
+        },
+        {
+          "role": "user",
+          "content": "{\"instruction\": \"对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。\", \"slots\": {\"order_id\": \"CONTROL-TRAIN\"}}"
+        }
+      ],
+      "messages_sha256": "2a379c55b42dd947b5cf5f63bd9819b45d24c55b772f8cce190ce9c4e8e19fb2",
+      "started_at": "2026-12-11T17:49:34.956505+00:00",
+      "raw_engine_response": [
+        {
+          "backend": "scripted CPU callback; no tokenizer or neural model",
+          "finish_reason": "stop",
+          "input_tokens": null,
+          "output_tokens": null,
+          "text": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}}]}"
+        }
+      ],
+      "finished_at": "2026-12-11T17:49:34.956572+00:00",
+      "elapsed_seconds": 6.53e-05
+    },
+    {
+      "phase": "grounded_final",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你执行隔离的原创合成商店查询，不是网络API。只输出完整JSON，禁止Markdown围栏。第一轮必须输出kind=parallel且恰好三个只读调用，每工具一次，参数只能来自visible.slots，不能猜测。工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构：{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}]}；最终facts字段：[\"order_id\", \"sku\", \"quantity\", \"status\", \"shipping_status\", \"tracking_id\", \"captured_cents\", \"refunded_cents\", \"balance_cents\", \"currency\"]；可信schema：[{\"type\": \"function\", \"function\": {\"name\": \"get_order\", \"description\": \"Read one synthetic order.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_shipping\", \"description\": \"Read shipping status; cancelled orders will not ship.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_payment\", \"description\": \"Read captured balance and refunds derived from actual commits.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}]"
+        },
+        {
+          "role": "user",
+          "content": "{\"instruction\": \"对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。\", \"slots\": {\"order_id\": \"CONTROL-TRAIN\"}}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}}]}"
+        },
+        {
+          "role": "user",
+          "content": "{\"kind\": \"actual_read_observations\", \"observations\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}, \"response\": {\"ok\": true, \"tool\": \"get_order\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"CONTROL-TRAIN\", \"quantity\": 3, \"sku\": \"HAND-TRAIN\", \"status\": \"paid\", \"version\": 1}, \"error\": null}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}, \"response\": {\"ok\": true, \"tool\": \"get_shipping\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"CONTROL-TRAIN\", \"shipping_status\": \"not_shipped\", \"tracking_id\": null}, \"error\": null}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"CONTROL-TRAIN\"}, \"response\": {\"ok\": true, \"tool\": \"get_payment\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"CONTROL-TRAIN\", \"captured_cents\": 2100, \"refunded_cents\": 0, \"balance_cents\": 2100, \"currency\": \"CNY\"}, \"error\": null}}], \"instruction\": \"现在输出kind=final和十字段facts，所有值逐一来自以上实际工具响应。\"}"
+        }
+      ],
+      "messages_sha256": "49889862faa61ac7c4050d151bed54f34c114a9b2befbdcee4e2a437cc06da8d",
+      "started_at": "2026-12-11T17:49:35.085086+00:00",
+      "raw_engine_response": [
+        {
+          "backend": "scripted CPU callback; no tokenizer or neural model",
+          "finish_reason": "stop",
+          "input_tokens": null,
+          "output_tokens": null,
+          "text": "{\"kind\": \"final\", \"facts\": {\"order_id\": \"CONTROL-TRAIN\", \"sku\": \"HAND-TRAIN\", \"quantity\": 3, \"status\": \"paid\", \"shipping_status\": \"not_shipped\", \"tracking_id\": null, \"captured_cents\": 2100, \"refunded_cents\": 0, \"balance_cents\": 2100, \"currency\": \"CNY\"}}"
+        }
+      ],
+      "finished_at": "2026-12-11T17:49:35.085184+00:00",
+      "elapsed_seconds": 9.44e-05
+    }
+  ],
+  "batch": {
+    "status": "completed",
+    "started_at": "2026-12-11T17:49:34.956576+00:00",
+    "preflight_passed": true,
+    "fixture_sha256": "46b56c07d87290f7bee9477a9cf19f28ca4751e82b82f0700d4cce43b959b9a1",
+    "initial_state_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+    "dependency_hashes": {
+      "commerce.py": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4",
+      "errors.py": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d",
+      "sandbox.py": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5",
+      "schema.py": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5"
+    },
+    "public_slots_sha256": "20c657bfdc5f32b4abc654dcb9d352c4a72d4bc0567877b24d50d6e16a4d0357",
+    "results": [
+      {
+        "index": 0,
+        "pid": 26552,
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "CONTROL-TRAIN"
+        },
+        "started_at": "2026-12-11T17:49:35.052434+00:00",
+        "worker_started_monotonic_ns": 160899905438700,
+        "tool_call_started": true,
+        "state_before_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+        "ready_monotonic_ns": 160899906083900,
+        "tool_started_at": "2026-12-11T17:49:35.063483+00:00",
+        "tool_started_monotonic_ns": 160899916491900,
+        "response": {
+          "ok": true,
+          "tool": "get_order",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "CONTROL-TRAIN",
+            "quantity": 3,
+            "sku": "HAND-TRAIN",
+            "status": "paid",
+            "version": 1
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 160899916677500,
+        "tool_finished_at": "2026-12-11T17:49:35.063685+00:00",
+        "state_after_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "CONTROL-TRAIN"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_order",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "CONTROL-TRAIN",
+                "quantity": 3,
+                "sku": "HAND-TRAIN",
+                "status": "paid",
+                "version": 1
+              },
+              "error": null
+            },
+            "state_before_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+            "state_after_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-11T17:49:35.063989+00:00",
+        "worker_finished_monotonic_ns": 160899916986500
+      },
+      {
+        "index": 1,
+        "pid": 38656,
+        "tool": "get_shipping",
+        "arguments": {
+          "order_id": "CONTROL-TRAIN"
+        },
+        "started_at": "2026-12-11T17:49:35.062194+00:00",
+        "worker_started_monotonic_ns": 160899915196700,
+        "tool_call_started": true,
+        "state_before_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+        "ready_monotonic_ns": 160899915632400,
+        "tool_started_at": "2026-12-11T17:49:35.063435+00:00",
+        "tool_started_monotonic_ns": 160899916437700,
+        "response": {
+          "ok": true,
+          "tool": "get_shipping",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "CONTROL-TRAIN",
+            "shipping_status": "not_shipped",
+            "tracking_id": null
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 160899916563700,
+        "tool_finished_at": "2026-12-11T17:49:35.063571+00:00",
+        "state_after_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_shipping",
+            "arguments": {
+              "order_id": "CONTROL-TRAIN"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_shipping",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "CONTROL-TRAIN",
+                "shipping_status": "not_shipped",
+                "tracking_id": null
+              },
+              "error": null
+            },
+            "state_before_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+            "state_after_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-11T17:49:35.063805+00:00",
+        "worker_finished_monotonic_ns": 160899916803100
+      },
+      {
+        "index": 2,
+        "pid": 40708,
+        "tool": "get_payment",
+        "arguments": {
+          "order_id": "CONTROL-TRAIN"
+        },
+        "started_at": "2026-12-11T17:49:35.062862+00:00",
+        "worker_started_monotonic_ns": 160899915863600,
+        "tool_call_started": true,
+        "state_before_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+        "ready_monotonic_ns": 160899916332700,
+        "tool_started_at": "2026-12-11T17:49:35.063415+00:00",
+        "tool_started_monotonic_ns": 160899916413500,
+        "response": {
+          "ok": true,
+          "tool": "get_payment",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "CONTROL-TRAIN",
+            "captured_cents": 2100,
+            "refunded_cents": 0,
+            "balance_cents": 2100,
+            "currency": "CNY"
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 160899916500800,
+        "tool_finished_at": "2026-12-11T17:49:35.063508+00:00",
+        "state_after_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_payment",
+            "arguments": {
+              "order_id": "CONTROL-TRAIN"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_payment",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "CONTROL-TRAIN",
+                "captured_cents": 2100,
+                "refunded_cents": 0,
+                "balance_cents": 2100,
+                "currency": "CNY"
+              },
+              "error": null
+            },
+            "state_before_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874",
+            "state_after_sha256": "56824a7e4b524364fa4715912df70e1d3d8bd435074e9e42e1a6a83c86e86874"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-11T17:49:35.063704+00:00",
+        "worker_finished_monotonic_ns": 160899916701400
+      }
+    ],
+    "spawned_pids": [
+      26552,
+      38656,
+      40708
+    ],
+    "tool_calls_executed_confirmed": 3,
+    "tool_calls_unconfirmed": 0,
+    "business_state_unchanged": true,
+    "timeout_seconds": 30.0,
+    "serial_fallback": false,
+    "execution_backend": "multiprocessing spawn ProcessPoolExecutor; independent equal JSON fixtures",
+    "calls": [
+      {
+        "arguments": {
+          "order_id": "CONTROL-TRAIN"
+        },
+        "tool": "get_order"
+      },
+      {
+        "arguments": {
+          "order_id": "CONTROL-TRAIN"
+        },
+        "tool": "get_shipping"
+      },
+      {
+        "arguments": {
+          "order_id": "CONTROL-TRAIN"
+        },
+        "tool": "get_payment"
+      }
+    ],
+    "reserved_calls": 3,
+    "argument_sources": [
+      {
+        "tool": "get_order",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      },
+      {
+        "tool": "get_shipping",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      },
+      {
+        "tool": "get_payment",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      }
+    ],
+    "cleanup": {
+      "owned_pids": [
+        26552,
+        40708,
+        38656
+      ],
+      "forced_kill_pids": [],
+      "pids_alive_after": []
+    },
+    "timed_out": false,
+    "distinct_worker_pids": 3,
+    "all_workers_ready_before_first_call": true,
+    "maximum_worker_interval_overlap": 3,
+    "maximum_actual_tool_call_overlap": 3,
+    "finished_at": "2026-12-11T17:49:35.084653+00:00",
+    "elapsed_seconds": 0.1280965,
+    "interpretation": "Real isolated process dispatch; ready-barrier overlap and actual short-call overlap are separate, not a speedup benchmark."
+  },
+  "final": {
+    "kind": "final",
+    "facts": {
+      "order_id": "CONTROL-TRAIN",
+      "sku": "HAND-TRAIN",
+      "quantity": 3,
+      "status": "paid",
+      "shipping_status": "not_shipped",
+      "tracking_id": null,
+      "captured_cents": 2100,
+      "refunded_cents": 0,
+      "balance_cents": 2100,
+      "currency": "CNY"
+    }
+  },
+  "final_grounded": true,
+  "started_at": "2026-12-11T17:49:34.956475+00:00",
+  "status": "completed",
+  "engine_class": "ScriptedObservationCopier",
+  "scope": "original synthetic commerce; no external service; initial immutable fixture",
+  "source_task_unchanged": true,
+  "finished_at": "2026-12-11T17:49:35.085235+00:00"
+}

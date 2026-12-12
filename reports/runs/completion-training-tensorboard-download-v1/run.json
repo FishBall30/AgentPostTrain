@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-12T02:01:55.407313+00:00",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "--isolated",
+    "download",
+    "--no-deps",
+    "--require-hashes",
+    "--only-binary=:all:",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--cert",
+    "C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt",
+    "-r",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-training-work\\tensorboard-resolution\\additions.lock.txt",
+    "-d",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-training-work\\tensorboard-download-v1\\wheels"
+  ],
+  "lock_sha256": "e114b49b6b3a40b61620f7555dadc80cea632c8674bd912585dea71923ba9cbe",
+  "scope": "wheel download only; existing model environments are unchanged",
+  "exit_code": 0,
+  "finished_at": "2026-12-12T02:02:00.193396+00:00",
+  "wheels_sha256": {
+    "absl_py-2.5.1-py3-none-any.whl": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8",
+    "grpcio-1.86.0-cp313-cp313-win_amd64.whl": "1cc260ef6da895a237eb2331014b6ac49f1ea92c36e6eeaebbf3f6f662284d83",
+    "markdown-3.11.4-py3-none-any.whl": "2e30b19cead1968f391206e184ca67dfe6805c2eb8f383fb07b4dc90f8288075",
+    "tensorboard-2.20.0-py3-none-any.whl": "9dc9f978cb84c0723acf9a345d96c184f0293d18f166bb8d59ee098e6cfaaba6",
+    "tensorboard_data_server-0.7.2-py3-none-any.whl": "7e0610d205889588983836ec05dc098e80f97b7e7bbff7e994ebb78f578d0ddb",
+    "werkzeug-3.1.9-py3-none-any.whl": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
+  }
+}

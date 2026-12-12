@@ -13,6 +13,8 @@ from .completion_tasks import canonical, digest, public_view
 from .errors import ToolError
 from .schema import validate_arguments
 
+EVALUATION_CONTRACT="completion-dialogue-v2-confirm-before-mutation-named-facts"
+
 PROTOCOL = """你是合成商店的工具助手。每回合只输出一个严格 JSON 对象，不要 Markdown、解释或思维链。
 顶层 kind 只能逐字填写三个固定值之一："tool"、"ask"、"final"。调用任意工具时 kind 都固定填写 "tool"，具体工具名称只填写在 tool 字段。
 工具动作格式：{"kind":"tool","tool":"工具名称","arguments":{"参数名":"公开值"}}。
@@ -153,6 +155,13 @@ class DialogueSession:
                     self.stats["unfounded_calls"] += 1
                     raise ValueError("UNGROUNDED_ARGUMENT")
                 self.stats["grounded_calls"] += 1
+                # An observed numeric value is not permission to choose a
+                # missing user option. Read-only exploration is allowed, but
+                # every business-state mutation waits for actual user answers.
+                unconfirmed=set(self.task['private']['user_reply'])-set(self.known_slots)
+                if unconfirmed and name in {'quote_change','apply_change','quote_cancel','apply_cancel','send_notification'}:
+                    raise ValueError('USER_CONFIRMATION_REQUIRED')
+
                 payload = {"tool": name, "arguments": args}
                 if self.pending is not None and digest(payload) != digest(self.pending):
                     raise ValueError("UNKNOWN_COMMIT_REQUIRES_SAME_RETRY")
@@ -305,8 +314,31 @@ class DialogueSession:
         state_ok = state_ok and not missing
         facts = self.final["facts"] if self.final else {}
         expected_ok = bool(expected) and all(k in facts and canonical(facts[k]) == canonical(v) for k, v in expected.items())
-        observed_leaves = {canonical(v) for call in successes for v in leaves(call["response"]["data"])}
-        grounded = bool(facts) and all(canonical(v) in observed_leaves for v in leaves(facts))
+        # Flat final facts describe this target entity in the final business
+        # state. A matching field/value from another order or a pre-commit
+        # quote is not current evidence. Quote/query outputs remain untouched.
+        # After the last successful commit, only subsequent observations can
+        # ground final attributes; repeated field names use their latest value.
+        cutoff=max((i for i,c in enumerate(self.calls) if c['response']['ok'] and
+                    c['tool'] in {'apply_change','apply_cancel'}),default=0)
+        observed_fields={}
+        relevant_sku=target_sku if family=='product' else state['orders'][oid]['sku']
+        def remember_fields(value):
+            if isinstance(value,dict):
+                bound=(value.get('order_id')==oid if 'order_id' in value else
+                       value.get('sku')==relevant_sku if 'sku' in value else False)
+                if bound:
+                    for key,child in value.items():
+                        # Current tools expose scalar target attributes. Do not
+                        # flatten an unrelated container into a target claim.
+                        if type(child) not in (dict,list):observed_fields[key]=canonical(child)
+                for child in value.values():
+                    if isinstance(child,(dict,list)):remember_fields(child)
+            elif isinstance(value,list):
+                for child in value:remember_fields(child)
+        for call in self.calls[cutoff:]:
+            if call['response']['ok']:remember_fields(call['response']['data'])
+        grounded=bool(facts) and all(observed_fields.get(key)==canonical(value) for key,value in facts.items())
         complete = required <= observed
         success = (self.done and self.stop_reason == "final" and self.final["status"] == "success"
                    and state_ok and expected_ok and grounded and complete)

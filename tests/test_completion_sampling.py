@@ -107,5 +107,19 @@ class SamplingTests(unittest.TestCase):
             self.assertTrue(all(len(r['events'])==1 for r in failed))
             self.assertEqual([r['output']['text'] for r in raw],[r['events'][0]['raw_response'] for r in failed])
 
+    def test_individual_terminal_survives_failure_before_earlier_cohort_closes(self):
+        class FailThird(QueuedEngine):
+            def generate(self,*args,**kwargs):
+                self.fail=self.invocations==2
+                return super().generate(*args,**kwargs)
+        tasks=list(reversed(self.tasks()))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError):sample_tasks(FailThird(tasks),tasks,Path(tmp),batch_size=2)
+            terminal=read_jsonl(Path(tmp)/'terminal-00001.jsonl.gz')
+            self.assertEqual(terminal[0]['task_id'],tasks[1]['task_id'])
+            self.assertTrue(terminal[0]['evaluation']['success'])
+            self.assertFalse((Path(tmp)/'batch-00000.jsonl.gz').exists())
+            self.assertFalse((Path(tmp)/'terminal-00000.jsonl.gz').exists())
+
 
 if __name__=='__main__': unittest.main()

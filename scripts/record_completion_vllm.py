@@ -34,7 +34,7 @@ def main():
     parser.add_argument('--server-python',type=Path,required=True)
     parser.add_argument('--server-script',type=Path,required=True)
     parser.add_argument('--split',choices=['train','validation','test'],default='train')
-    parser.add_argument('--operation',choices=['sample','clean','preferences','planner','anchors','legacy_framework'],default='sample')
+    parser.add_argument('--operation',choices=['sample','clean','preferences','planner','anchors','legacy_framework','parallel','no_tool'],default='sample')
     parser.add_argument('--limit',type=int,default=0)
     parser.add_argument('--offset',type=int,default=0)
     parser.add_argument('--chunk-size',type=int,default=0,help='Independent completed task chunks on one service; 0 means one chunk')
@@ -51,6 +51,7 @@ def main():
     if any(x in {'--output','--allow-dirty','--backend','--endpoint'} or x.startswith(('--output=','--backend=','--endpoint=')) for x in extra):
         parser.error('recorder owns output, backend, endpoint and child development flag')
     if args.operation=='sample' and extra:parser.error('sample operation has no extra child arguments')
+    if args.operation=='parallel' and sys.version_info<(3,14):parser.error('parallel CPU workers require the pinned Python 3.14 client')
     if not 1024<=args.port<=65535 or not 60<=args.timeout<=86400:parser.error('invalid bounded service budget')
     if args.limit<0 or not math.isfinite(args.temperature) or not 0<=args.temperature<=2 or not 0<=args.seed<2**31-1500*32:parser.error('invalid sampling budget')
     try:segments=sampling_segments(args.split,args.offset,args.limit,args.chunk_size)
@@ -121,7 +122,8 @@ def main():
                     if args.adapter:child+=['--adapter',str(args.adapter.resolve())]
                 else:
                     scripts={'clean':'clean_completion.py','preferences':'sample_preferences.py','planner':'run_completion_planner.py',
-                             'anchors':'evaluate_completion_anchors.py','legacy_framework':'run_completion_framework.py'}
+                             'anchors':'evaluate_completion_anchors.py','legacy_framework':'run_completion_framework.py',
+                             'parallel':'run_completion_parallel.py','no_tool':'sample_no_tool.py'}
                     label=folder.name+'-execution'
                     child=[sys.executable,'-X','utf8','scripts/'+scripts[args.operation],'--backend','vllm',
                            '--endpoint',f'http://127.0.0.1:{args.port}','--output',str(folder/label),'--allow-dirty',*extra]

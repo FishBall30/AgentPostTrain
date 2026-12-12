@@ -11,8 +11,8 @@ from agentposttrain.completion_evidence import now,source_identity,verify_source
 from agentposttrain.model_assets import sha256
 
 SCRIPTS=('clean_completion.py','profile_completion_sft.py','train_completion_sft.py','sample_preferences.py',
-         'train_completion_dpo.py','train_completion_grpo.py','run_completion_framework.py',
-         'run_completion_planner.py','evaluate_completion_anchors.py')
+         'train_completion_dpo.py','train_completion_lf_dpo.py','train_completion_grpo.py','run_completion_framework.py',
+         'run_completion_planner.py','evaluate_completion_anchors.py','select_completion_model.py')
 
 
 def main():
@@ -37,6 +37,9 @@ def main():
             'recorder_sha256':sha256(Path(__file__)),'job_directory':str(target)}
     write_json(receipt/'run.json',record);write_json(receipt/'source_manifest.json',identity['source_manifest'])
     env=dict(os.environ);env.update(PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',WANDB_DISABLED='true')
+    for key in list(env):
+        if key.startswith(('OPENAI_','ANTHROPIC_')) or key in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN'):
+            env.pop(key,None)
     try:
         with (receipt/'stdout.txt').open('xb') as out,(receipt/'stderr.txt').open('xb') as err:
             process=subprocess.Popen(command,cwd=ROOT,env=env,stdout=out,stderr=err,creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)

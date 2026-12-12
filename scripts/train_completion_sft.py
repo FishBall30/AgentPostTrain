@@ -37,7 +37,7 @@ def build_config(data, output, *, rank, learning_rate, epochs=2, seed=20261211):
         "load_best_model_at_end": True, "metric_for_best_model": "eval_loss", "greater_is_better": False,
         "save_total_limit": None, "save_safetensors": True, "plot_loss": True,
         "seed": seed, "data_seed": seed, "dataloader_num_workers": 0, "dataloader_pin_memory": False,
-        "report_to": [], "push_to_hub": False, "disable_tqdm": True,
+        "report_to": ["tensorboard"], "logging_dir":str(Path(output)/"tensorboard"), "push_to_hub": False, "disable_tqdm": True,
     }
 
 
@@ -87,7 +87,9 @@ def run_lf_exact(config, callbacks=None):
     metrics=trainer.evaluate(metric_key_prefix='eval')
     trainer.log_metrics('eval',metrics);trainer.save_metrics('eval',metrics)
     plot_loss(config['output_dir'],keys=['loss','eval_loss'])
-    return {'best_checkpoint_restored':True,'selected_export_matches_best_tensors':True,'tensor_count':len(best)}
+    from agentposttrain.training_events import export_training_events
+    events=export_training_events(trainer,config['logging_dir'],Path(config['output_dir'])/'tensorboard_archive')
+    return {'best_checkpoint_restored':True,'selected_export_matches_best_tensors':True,'tensor_count':len(best),'tensorboard':events}
 
 
 def main():
@@ -107,7 +109,7 @@ def main():
     folder.mkdir(parents=True,exist_ok=False)
     record = {"status":"running","started_at":now(),**identity,"framework":"LLaMA-Factory",
               "framework_version":"0.9.5","training_performed":False,
-              "label_policy":"pretokenized official full chat, all assistant turns supervised, other tokens=-100",
+              "label_policy":"pretokenized official full chat: serial trajectories supervise all original assistant turns; parallel variants export each actual request plus its original final assistant as separate last-only rows, masking canonicalized assistant history; user/tool/context tokens=-100",
               "local_extension":"official LF trainer + exact supervised-position vocabulary projection; full causal context, batch one",
               "reference_data_human_review":"pending; isolated original synthetic research dataset, not a production deployment"}
     write_json(folder / "run.json",record)
@@ -121,8 +123,19 @@ def main():
         if (profile.get('status')!='completed' or profile.get('exit_code')!=0 or not profile.get('source_unchanged')
                 or not profile.get('parameters_changed') or profile.get('rank')!=32
                 or profile.get('data_run_sha256')!=sha256(args.data_run/'run.json')):
-            raise ValueError('actual successful rank32 longest-row profile on this exact data required before full training')
-        record['longest_row_profile_sha256']=sha256(args.profile_run)
+            raise ValueError('actual successful rank32 resource profile on this exact data required before full training')
+        if (profile.get('profile_contract')!='lf-sft-resource-v2' or profile.get('actual_gradient_accumulation_steps')!=8
+                or profile.get('validation_used_for_optimization') is not False or not profile.get('cases')):
+            raise ValueError('versioned Adam-resident accumulated resource profile required; old single-step probe is insufficient')
+        for key in ('scripts/profile_completion_sft.py','scripts/train_completion_sft.py',
+                    'src/agentposttrain/loss_selection.py','src/agentposttrain/resource_profiles.py'):
+            if profile['source_manifest'].get(key)!=identity['source_manifest'].get(key):
+                raise ValueError('profile implementation differs from actual training source')
+        for key in ('torch','llamafactory','transformers','peft','bitsandbytes','accelerate'):
+            if profile['packages'].get(key)!=identity['packages'].get(key):raise ValueError('profile environment differs')
+        expected=build_config(Path(source['tokenized_path']),Path(profile['config']['output_dir']),rank=32,learning_rate=1e-4,epochs=1)
+        if profile['config']!=expected:raise ValueError('profile did not use the actual frozen LF memory configuration')
+        record['resource_profile_sha256']=sha256(args.profile_run)
         tokenized = Path(source["tokenized_path"])
         for name,value in source["tokenized_sha256"].items():
             if sha256(tokenized / name) != value:
@@ -136,6 +149,8 @@ def main():
                 if (len(row["input_ids"]) > 4096 or len(row["labels"]) != len(row["input_ids"])
                         or not any(x != -100 for x in row["labels"]) or any(x != 1 for x in row["attention_mask"])):
                     raise ValueError("invalid frozen token arrays")
+        from agentposttrain.resource_profiles import validate_profile_coverage
+        record['resource_profile_coverage']=validate_profile_coverage(profile,dataset,kind='sft',accumulation=8)
         output = ROOT / "checkpoints/completion" / folder.name
         if output.exists():
             raise ValueError("training output exists; never overwrite previous model")
@@ -166,8 +181,12 @@ def main():
             return {"sha256":h.hexdigest(),"trainable_parameters":count}
         class ParameterAudit(TrainerCallback):
             def on_train_begin(self, args, state, control, model=None, **kwargs):
+                record["training_attempted"]=True
                 record["adapter_before"] = parameter_identity(model)
                 write_json(folder / "run.json",record)
+            def on_step_end(self,args,state,control,**kwargs):
+                record.update(training_performed=state.global_step>0,optimizer_updates=state.global_step)
+                write_json(folder/"run.json",record)
             def on_train_end(self, args, state, control, model=None, **kwargs):
                 record["adapter_after"] = parameter_identity(model)
                 write_json(folder / "run.json",record)
@@ -183,6 +202,8 @@ def main():
                       checkpoint_files_sha256={p.relative_to(output).as_posix():sha256(p) for p in output.rglob('*') if p.is_file()},
                       peak_allocated_bytes=torch.cuda.max_memory_allocated(),peak_reserved_bytes=torch.cuda.max_memory_reserved(),
                       status="completed",exit_code=0)
+        import shutil
+        shutil.copytree(output/'tensorboard_archive',folder/'tensorboard')
         # Copy small original trainer logs for review; large adapter/optimizer
         # artifacts remain local with exact hashes and reproduction instructions.
         for name in ("trainer_state.json","trainer_log.jsonl","all_results.json","train_results.json","eval_results.json","adapter_config.json"):

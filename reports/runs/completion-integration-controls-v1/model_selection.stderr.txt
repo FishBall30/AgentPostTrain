@@ -1,0 +1,10 @@
+test_dpo_budget_differences_and_omissions_cannot_masquerade_as_beta_ablation (test_model_selection.ModelSelectionTests.test_dpo_budget_differences_and_omissions_cannot_masquerade_as_beta_ablation) ... ok
+test_dpo_cross_beta_never_selects_using_smaller_scaled_loss (test_model_selection.ModelSelectionTests.test_dpo_cross_beta_never_selects_using_smaller_scaled_loss) ... ok
+test_missing_grid_changed_data_and_discarded_profile_are_rejected (test_model_selection.ModelSelectionTests.test_missing_grid_changed_data_and_discarded_profile_are_rejected) ... ok
+test_sft_minimum_loss_and_exact_tie_rank_rate (test_model_selection.ModelSelectionTests.test_sft_minimum_loss_and_exact_tie_rank_rate) ... ok
+test_test_subset_protocol_change_and_reference_drift_reject (test_model_selection.ModelSelectionTests.test_test_subset_protocol_change_and_reference_drift_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

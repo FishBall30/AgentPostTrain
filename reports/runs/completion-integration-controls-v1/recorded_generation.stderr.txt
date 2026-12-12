@@ -1,0 +1,8 @@
+test_extra_return_is_retained_before_cardinality_rejection (test_recorded_generation.RecordedGenerationTests.test_extra_return_is_retained_before_cardinality_rejection) ... ok
+test_invalid_model_text_is_preserved_and_existing_record_not_overwritten (test_recorded_generation.RecordedGenerationTests.test_invalid_model_text_is_preserved_and_existing_record_not_overwritten) ... ok
+test_partial_backend_returns_survive_a_later_failure (test_recorded_generation.RecordedGenerationTests.test_partial_backend_returns_survive_a_later_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK

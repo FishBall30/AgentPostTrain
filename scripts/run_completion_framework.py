@@ -27,9 +27,9 @@ def verified_policy(path):
     run=json.loads(Path(path).read_text(encoding='utf-8'))
     if (run.get('status')!='completed' or run.get('exit_code')!=0 or not run.get('training_performed')
             or not run.get('source_unchanged') or run.get('profile_only')
-            or run.get('framework') not in {'LLaMA-Factory','TRL DPOTrainer'}
+            or run.get('framework') not in {'LLaMA-Factory','LLaMA-Factory DPO','TRL DPOTrainer','TRL GRPOTrainer'}
             or run.get('optimizer_updates',0)<=0):
-        raise ValueError('completed actual selected SFT/DPO run required; not a numerical or discarded profile')
+        raise ValueError('completed actual SFT/DPO or predeclared GRPO final run required; not a numerical or discarded profile')
     folder=Path(run['adapter_directory'])
     for name,value in run['checkpoint_files_sha256'].items():
         if sha256(folder/name)!=value:raise ValueError('selected model artifact changed')

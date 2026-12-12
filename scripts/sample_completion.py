@@ -31,6 +31,10 @@ def sample_tasks(engine, tasks, output, *, temperature=0.0, batch_size=4, max_ne
             record = session.record()
             if not replay_dialogue(tasks[index], record)["consistent"]:
                 raise ValueError("actual dialogue does not reproduce from raw model output")
+            # Persist each actual terminal result immediately, even if an
+            # earlier longer episode prevents the ordered cohort from closing.
+            # The existing cohort files remain the primary complete-run format.
+            write_jsonl(output / f"terminal-{index:05d}.jsonl.gz", [record])
             records[index] = record
             del active[index]
         # Original input order and cohort filenames stay stable even when a

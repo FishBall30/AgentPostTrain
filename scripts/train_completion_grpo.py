@@ -21,6 +21,7 @@ from agentposttrain.completion_preferences import reward_components
 from agentposttrain.dialogue import DialogueSession
 from agentposttrain.local_model import LocalQuantizedModel
 from agentposttrain.model_assets import sha256
+from agentposttrain.recorded_generation import recorded_batch
 from sample_preferences import verified_adapter
 
 
@@ -67,10 +68,14 @@ def main():
         import trl
         from datasets import Dataset
         from peft import PeftModel,prepare_model_for_kbit_training
-        from trl import GRPOConfig,GRPOTrainer
+        from trl import GRPOConfig
+        from agentposttrain.grpo_checkpointing import NonReentrantGRPOTrainer
+        from transformers import TrainerCallback
         adapter=verified_adapter(args.sft_run)
         engine=LocalQuantizedModel(ROOT / 'artifacts/models/qwen7b',ROOT / 'data/manifests/completion_qwen7b.json')
-        model=prepare_model_for_kbit_training(engine.model,use_gradient_checkpointing=True)
+        model=prepare_model_for_kbit_training(engine.model,use_gradient_checkpointing=True,
+            gradient_checkpointing_kwargs={"use_reentrant":False})
+        model.enable_input_require_grads()
         model=PeftModel.from_pretrained(model,str(adapter),is_trainable=True,local_files_only=True)
         engine.model=model;model.config.use_cache=False
         def phash():
@@ -81,11 +86,14 @@ def main():
                     h.update(name.encode());h.update(p.detach().float().cpu().numpy().tobytes());count+=p.numel()
             return {'sha256':h.hexdigest(),'parameters':count}
         record['adapter_before']=phash()
-        dataset=[]
+        dataset=[];context_decisions=[]
         for cid,ctx in contexts.items():
-            ids=engine.tokenizer.apply_chat_template(ctx['messages'],tokenize=True,add_generation_prompt=True)
+            ids=engine.tokenizer.apply_chat_template(ctx['messages'],tokenize=True,return_dict=False,add_generation_prompt=True)
+            context_decisions.append({'context_id':cid,'prompt_tokens':len(ids),'accepted':len(ids)+256<=4096,
+                                      'reason':None if len(ids)+256<=4096 else 'CONTEXT_LIMIT; no truncation'})
             if len(ids)+256>4096: continue
             dataset.append({'prompt':ctx['messages'],'context_id':cid})
+        write_jsonl(folder/'context.decisions.jsonl',context_decisions)
         if not dataset: raise ValueError('all complete contexts exceed length; no truncation')
         def episode_reward(prompts,completions,completion_ids,context_id,trainer_state,**kwargs):
             values=[]
@@ -95,15 +103,24 @@ def main():
                 eos=engine.tokenizer.eos_token_id
                 ended=eos in token_ids;stop=token_ids.index(eos) if ended else len(token_ids)
                 raw=engine.tokenizer.decode(token_ids[:stop],skip_special_tokens=False)
+                reward_index=len(rewards)
+                write_json(folder/'rewards'/f'raw-{reward_index:05d}-first.json',
+                    {'context_id':cid,'global_step':trainer_state.global_step,
+                     'messages':session.messages(),'first_action_ids':token_ids,'raw_response':raw,
+                     'finish_reason':'stop' if ended else 'length',
+                     'scope':'actual TRL current-policy action before sandbox execution; not a completed reward'})
                 session.advance(raw,model_metadata={'finish_reason':'stop' if ended else 'length',
                     'output_ids':token_ids,'source':'actual TRL current-policy group generation'})
                 was_training=model.training;model.eval()
+                continuation_step=0
                 try:
                     while not session.done:
                         rendered=engine.tokenizer.apply_chat_template(session.messages(),tokenize=False,add_generation_prompt=True)
                         if len(engine.tokenizer(rendered,add_special_tokens=False)['input_ids'])+256>engine.max_context:
                             session.abort('CONTEXT_LIMIT',attempted=False);break
-                        output=engine.generate([session.messages()],temperature=0.,max_new_tokens=256)[0]
+                        output=recorded_batch(engine,[session.messages()],folder/'raw_continuations',
+                            f'reward-{reward_index:05d}-turn-{continuation_step:03d}',temperature=0.,max_new_tokens=256)[0]
+                        continuation_step+=1
                         session.advance(output['text'],model_metadata=output)
                 finally:
                     model.train(was_training)
@@ -120,17 +137,34 @@ def main():
             per_device_train_batch_size=1,gradient_accumulation_steps=4,num_generations=4,
             max_prompt_length=None,max_completion_length=256,temperature=.8,top_p=.95,
             beta=0.,num_iterations=1,bf16=True,fp16=False,gradient_checkpointing=True,
-            loss_type='grpo',scale_rewards='group',epsilon=.2,importance_sampling_level='token',
+            gradient_checkpointing_kwargs={"use_reentrant":False},
+            loss_type='grpo',scale_rewards='group',epsilon=.2,importance_sampling_level='token',disable_dropout=True,
             optim='adamw_torch',weight_decay=0.,max_grad_norm=1.,report_to=[],logging_steps=1,
             save_strategy='no',eval_strategy='no',seed=20261211,data_seed=20261211,
             dataloader_num_workers=0,dataloader_pin_memory=False,disable_tqdm=True,
             use_vllm=False,mask_truncated_completions=True,log_completions=False)
         write_json(folder / 'trl_config.json',config.to_dict())
-        trainer=GRPOTrainer(model=model,reward_funcs=episode_reward,args=config,
-            train_dataset=Dataset.from_list(dataset),processing_class=engine.tokenizer)
-        record.update(framework_version=trl.__version__,train_contexts=len(dataset),sft_run_sha256=sha256(args.sft_run),
+        class UpdateAudit(TrainerCallback):
+            def on_step_end(self,args,state,control,**kwargs):
+                record.update(training_performed=state.global_step>0,optimizer_updates=state.global_step)
+                write_json(folder/'run.json',record)
+        trainer=NonReentrantGRPOTrainer(model=model,reward_funcs=episode_reward,args=config,
+            train_dataset=Dataset.from_list(dataset),processing_class=engine.tokenizer,callbacks=[UpdateAudit()])
+        record.update(model=engine.metadata(),framework_version=trl.__version__,train_contexts=len(dataset),sft_run_sha256=sha256(args.sft_run),
+                      initial_policy_adapter_files_sha256={name:sha256(adapter/name) for name in ('adapter_config.json','adapter_model.safetensors')},
+                      engine_model_replaced_by_trainable_peft=True,
+                      training_model_config_use_cache=model.config.use_cache,
+                      trainer_group_generation_config=trainer.generation_config.to_dict(),
+                      reward_continuation_generation_base=model.generation_config.to_dict(),
+                      reward_continuation_generation_overrides={'do_sample':False,'max_new_tokens':256,'use_cache':True,
+                          'pad_token_id':engine.tokenizer.pad_token_id,'eos_token_id':engine.tokenizer.eos_token_id},
+                      cache_scope='training model config and both generation paths are separately recorded; model.config.use_cache=False does not imply generation caching is disabled',
+                      checkpoint_restorations=trainer.checkpoint_restorations,gradient_forward_checks=trainer.gradient_forward_checks,
+                      dropout_modules={name:float(m.p) for name,m in model.named_modules() if isinstance(m,torch.nn.Dropout)},
+                      local_extension='restore actual nonreentrant checkpoint functions after generation; no site-package edits',
                       preference_run_sha256=sha256(args.preferences / 'run.json'))
         write_json(folder / 'run.json',record)
+        record['training_attempted']=True;write_json(folder/'run.json',record)
         trainer.train();trainer.save_state();trainer.save_model(str(output))
         record['adapter_after']=phash()
         changed=record['adapter_before']['sha256']!=record['adapter_after']['sha256']

@@ -1,0 +1,56 @@
+{
+  "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+  "assets": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "files_sha256": {
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "README.md": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "manifest_sha256": "523491d7ab61aa8a1a879e2765a6e4f5ace4929d6c6b37f2d6d27de97740d0b3",
+  "max_context": 4096,
+  "adapter_files_sha256": {},
+  "quantization": "NF4 double quantization via official vllm-bnb-plugin",
+  "compute_dtype": "bfloat16",
+  "sampling": {
+    "top_p": 0.95,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "temperature_and_seed": "explicit per request",
+    "skip_special_tokens": false,
+    "json_repair": false,
+    "structured_decoding": false
+  },
+  "template": "official apply_chat_template(tokenize=True, add_generation_prompt=True)",
+  "source_sha256": {
+    "serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "raw_api.py": "b0bc3b7f0ce134d73a7fba35fedeb0acb94d9ad1a73190aaba9b5ced4c36941b",
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e"
+  },
+  "packages": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "vllm-bnb-plugin": "0.0.3",
+    "bitsandbytes": "0.50.2"
+  },
+  "prefix_caching": false,
+  "memory_fraction": 0.75,
+  "max_num_seqs": 4,
+  "official_linux": false,
+  "identity_sha256": "ba097e0d096b20d09c40349ee14fee3372cbb84c35fce81cfe7546116898f7bd"
+}

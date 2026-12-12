@@ -55,10 +55,14 @@ def main():
         cls=LocalQuantizedModel if args.backend=='hf' else LocalVLLMModel
         kwargs={} if args.backend=='hf' else {'endpoint':args.endpoint}
         engine = cls(ROOT / "artifacts/models/qwen7b",ROOT / "data/manifests/completion_qwen7b.json",adapter_path=adapter,**kwargs)
+        record['model']=engine.metadata()
+        write_json(folder/'run.json',record)
         tasks = generate_tasks()
         selected = ([t for t in tasks if t["split"]=="train"][:args.train_tasks] +
                     [t for t in tasks if t["split"]=="validation"][:args.validation_tasks])
         write_jsonl(folder / "tasks.private.jsonl", selected)
+        record.update(planned_task_count=len(selected),task_manifest_sha256=digest(selected),completed_groups=0)
+        write_json(folder/'run.json',record)
         pairs, decisions, groups, encoding = [], [], [], []
         arrays = {"train":[],"validation":[]}
         for i, task in enumerate(selected):
@@ -68,14 +72,23 @@ def main():
             result = build_pairs(task,rows)
             pairs.extend(result["pairs"]); decisions.extend(result["decisions"])
             groups.append({"task_id":task["task_id"],"split":task["split"],**result["summary"]})
+            group_encoding=[];group_arrays=[]
             for pair in result["pairs"]:
                 try:
                     encoded = encode_pair(pair,engine.tokenizer)
                     arrays[task["split"]].append(encoded)
-                    encoding.append({"pair_id":pair["pair_id"],"split":task["split"],"accepted":True,
-                                     "array_sha256":digest(encoded)})
+                    group_arrays.append(encoded)
+                    group_encoding.append({"pair_id":pair["pair_id"],"split":task["split"],"accepted":True,
+                                           "array_sha256":digest(encoded)})
                 except ValueError as exc:
-                    encoding.append({"pair_id":pair["pair_id"],"split":task["split"],"accepted":False,"reason":str(exc)})
+                    group_encoding.append({"pair_id":pair["pair_id"],"split":task["split"],"accepted":False,"reason":str(exc)})
+            encoding.extend(group_encoding)
+            write_json(out/'group_result.json',{'task_id':task['task_id'],'split':task['split'],
+                'summary':result['summary'],'pairs':result['pairs'],'decisions':result['decisions'],
+                'encoding_decisions':group_encoding,'encoded_pairs':group_arrays})
+            record.update(completed_groups=len(groups),completed_rollouts=4*len(groups),
+                completed_encoded_pairs={split:len(items) for split,items in arrays.items()})
+            write_json(folder/'run.json',record)
             print(f"groups={i+1}/{len(selected)} eligible_pairs={len(pairs)}",flush=True)
         write_jsonl(folder / "pairs.jsonl.gz",pairs)
         write_jsonl(folder / "pair.decisions.jsonl",decisions)

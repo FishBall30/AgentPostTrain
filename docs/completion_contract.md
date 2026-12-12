@@ -2,6 +2,8 @@
 
 本轮使用用户允许的本机 Windows / RTX 5070 Ti Laptop 12 GB；没有云 GPU、外部强模型 API 或 Linux 环境。旧 Day 2–5 的源码提交、原始失败和结果均保留。本文规定新增实现和实验的口径；是否实际完成必须查询后续 `run.json`，不能从文件存在推定已训练。
 
+正式矩阵见 [`completion_experiment_matrix.json`](../data/manifests/completion_experiment_matrix.json)，在项目训练前固定四组 SFT、两组 DPO、8 步 GRPO、统一主测试与独立诊断。源代码、合成测试、资源 profile 和正式模型收益是不同证据层级。
+
 ## 任务与数据
 
 新增 `completion-task-v1` 使用原创合成账户，默认 train 1500、validation 100、test 200。`completion_tasks.py` 在生成前固定 split；账户组、订单/SKU 标识和措辞模板不得跨 split。十三类技能与三档难度在三 split 共享，因此只测试同业务域中新账户、参数组合和不同措辞，**不声称未见工具或新业务域泛化**。旧 Day 3 的 family 严格隔离合同与原 36 任务保持原样；两版本不能混称同一评测集。
@@ -40,9 +42,9 @@
 
 实际预检已发现 Python 3.14 与 LLaMA-Factory 0.9.5 所约束的 datasets 4.0.0 / dill 0.3.8 在 Arrow 指纹构造上不兼容；原始失败保存在 `completion-framework-preflight-v1`。未修改第三方源码或绕过依赖检查。训练另建 Python 3.13 / torch 2.14.0+cu130 环境，入口为 `setup_completion_py313.py` 和 `completion-py313.lock.txt`；其安装及后续输入验证仍以对应实际运行记录为准。旧 3.14 环境保留用于独立推理/显存探针，不能仅因 import 成功就称完整训练可用。
 
-实际 7B 硬件探针使用最终可用的 Python 3.13 / CUDA 13.0 环境完成，见 `completion-7b-probe-v1`。首次生成把工具名误填到 `kind`，严格判为失败；此 train 侧探针之后仅补清楚 `kind` 固定枚举与字段分工，没有查看 test。单步梯度成功不证明最长样本可训练：保留其高显存观测，正式四组 SFT 前必须由 `profile_completion_sft.py` 对最终冻结数据中最长 train 样本、rank32 实际完成 forward/backward/AdamW。
+实际 7B 硬件探针使用最终可用的 Python 3.13 / CUDA 13.0 环境完成，见 `completion-7b-probe-v1`。首次生成把工具名误填到 `kind`，严格判为失败；此 train 侧探针之后仅补清楚 `kind` 固定枚举与字段分工，没有查看 test。单步梯度成功不证明最长样本可训练：正式四组 SFT 前必须由 `profile_completion_sft.py` 对最终冻结数据的上下文长度与监督投影位置 Pareto 候选、rank32、实际 Accelerator 包装的模型，完成 Adam 驻留后的 8 次梯度累积与 validation 前向。该有限 profile 不是所有输入都不 OOM 的证明；用于探测的适配器不会进入选模。
 
-为避免对大量不监督的用户/工具位置分配完整词表 logits，SFT 使用“LLaMA-Factory 官方 Trainer + 本地精确监督位置 loss 扩展”。decoder 仍处理完整上下文；只在 `labels[t+1] != -100` 的 `t` 位置计算词表投影，使用固定 Transformers 的 `logits_to_keep` 和 `shift_labels` 公共接口。所有 assistant 回合及 EOS 保留，batch=1 显式限定；没有截断 JSON。随机小型 CPU Qwen 的标准全 logits 与该实现已经做 loss、全部参数梯度、左/右 padding、跨多回合及不同监督长度梯度累积等价测试。这些只是数值单测，不冒充 7B 长序列 profile 或训练效果。
+为避免对大量不监督的用户/工具位置分配完整词表 logits，SFT 使用“LLaMA-Factory 官方 Trainer + 本地精确监督位置 loss 扩展”。decoder 仍处理完整上下文；只在 `labels[t+1] != -100` 的 `t` 位置计算词表投影，使用固定 Transformers 的 `logits_to_keep` 和 `shift_labels` 公共接口。serial 保留所有实际 assistant 回合及 EOS；parallel 将两个实际请求分别导出，只监督对应请求的最后一条真实响应，历史 canonical assistant 内容保持不监督；no-tool 只有一条真实终态响应。batch=1 显式限定，没有截断 JSON。随机小型 CPU Qwen 的标准全 logits 与该实现已经做 loss、全部参数梯度、左/右 padding、跨多回合及不同监督长度梯度累积等价测试。这些只是数值单测，不冒充 7B 长序列 profile 或训练效果。
 
 真实多轮采样入口为 `scripts/sample_completion.py`。默认拒绝 dirty 源码；开发用显式 `--allow-dirty` 并保存真实源码快照。每个完成批次独立压缩保存 JSONL，解压后包含全部原始响应、请求、工具事件和状态。压缩是存储方式，不删原始失败。输出目录必须不存在。`read_jsonl` 支持读取 `.jsonl.gz`。
 
@@ -52,13 +54,17 @@
 
 `sample_preferences.py` 对选定 SFT 模型执行每任务 N=4、temperature=0.8 的真实多轮轨迹。只在完整可见 prefix 和真实 observations 相同处，使用最终成功/失败构造首个不同 assistant 动作的偏好。相同结果组不制造 winner，无相同上下文分歧和精确重复均留决策记录。这是用 episode 结果给单回合动作的启发式归因，不证明该动作的因果效果，也不是对整条轨迹 token 的 DPO。环境回包不会当成 assistant completion 监督。
 
-`train_completion_dpo.py` 当前使用 TRL 的实际 DPOTrainer，beta 为 0.1 或 0.2；这与原文指定 LLaMA-Factory DPO 的框架要求有差异，LF DPO 兼容方案须另有实现与运行记录。policy 和 reference 均从同一选定 SFT 适配器初始化，reference 每个优化步前检查梯度、最终核验哈希。实际 tiny CPU 控制曾发现 named policy 的默认 best checkpoint 未重载，保留失败证据后新增严格按 `checkpoint/policy/` 加载并逐 tensor 验证。正式 SFT/DPO 导出也要与实际选中的 checkpoint 相等。
+`train_completion_dpo.py` 保留最初 TRL DPO 路径供检查，正式矩阵使用新增 `train_completion_lf_dpo.py` 调用 LLaMA-Factory 官方 DPO loss，beta 为 0.1 或 0.2、相同数据与 2 epoch 预算。policy 和 reference 均从同一选定 SFT 适配器初始化，reference 每个优化步前检查梯度、最终核验全 tensor 哈希。实际 tiny CPU 控制曾发现 named policy 的默认 best checkpoint 未重载，保留失败证据后新增严格按 `checkpoint/policy/` 加载并逐 tensor 验证。正式 SFT/DPO 导出也要与实际选中的 checkpoint 相等；实现具备此检查不等于正式训练已经执行。
 
 `train_completion_grpo.py` 为额外的小规模可运行变体：四个当前策略动作一组、实际工具/当前策略继续交互获取奖励，权重为 0.3 格式、0.5 执行成功、0.2 仅成功时的效率；只对当前动作施加 policy loss，beta=0 不含 KL。显式 `loss_type=grpo`、`scale_rewards=group`、token 级 importance sampling，避免把 TRL 0.24 的默认 DAPO 归一化当作传统 GRPO。公开同分组数量和参数实际变化，不能把同分导致零梯度说成有效学习；不称完整 DeepSeekMath 复现。
 
 ## 长作业、冻结评价与计划框架
 
-采样采用最多四个相互独立的 episode 连续补位。每批真实返回的模型输入和原文先写 `raw-model-batch-*.jsonl.gz`，然后才执行工具；完成任务按输入顺序保存，异常保留已完成块与失败时的活动状态。`record_completion_vllm.py --chunk-size 100` 可在同一服务内分块采集；中断后只将完整成功块交给清洗，另起新目录和明确 `--offset` 继续未完成范围，不把失败 episode 偷换成成功。`clean_completion.py` 接受重复 `--train-run` / `--validation-run` 参数并拒绝跨块重复任务。
+采样采用最多四个相互独立的 episode 连续补位。每批真实返回的模型输入和原文先写 `raw-model-batch-*.jsonl.gz`，然后才执行工具；新实现还在单个 episode 终态立即保存一份记录，原有按输入顺序的 cohort 批次继续作为主要清洗输入。`record_completion_vllm.py --chunk-size 100` 可在同一服务内分块采集。中断后的原始 run 不改成成功：已失败 run 或有已提交外部进程观察凭据的未知退出 run，仅在显式 `--train-partial-run` 下接受其连续持久化前缀。恢复起点是第一个未持久化任务，而非第一个失败任务。空恢复、超时、无输出和未知退出都保留。
+
+`historical_replay.py` 分别认证生产源 Git A 与原始日志 Git B：先按原合同重放，再按新补参/同名事实约束记录独立的 `NEW_CONTRACT_REJECTION`。真实旧输出在新约束下失效，不被称为伪造。新 guard 的前置检查与里程碑/`authorized_effects` 后置评分不同；该 Mock 合同不代替真实交易系统的完整授权检查。
+
+统一 cleaner 使用 `(task_id, variant)`，原 1600 个 serial 源任务、复用其 16 个 fixture 的 parallel 变体、24 个独立 no-tool 任务共 1640 个候选、1624 个独立源任务。它们共享 split 内 BGE 大于 0.92 去重与实际模型 Judge，不为补齐类别生成脚本答案。parallel 原始请求和原始响应逐字保留；终态澄清不伪造用户回包。详见 [no-tool 合同](completion_no_tool.md)与[完整教学](completion_walkthrough.md)。
 
 `--enable-prefix-caching` 是明确的服务开关，实际值和源码身份进入 health/run；不假定与无缓存或另一 backend 逐 token 相同。第二个 13 条 train 探针同时包含连续补位、缓存与指代输入修改，不能把差异全部归因于缓存。最终模型比较须用同一 backend、缓存配置、采样预算和冻结任务。
 
@@ -69,7 +75,7 @@
 | 子需求 | 当前实现与独立控制 | 真实模型证据边界 |
 | --- | --- | --- |
 | 串行依赖 | DAG 检查环和未知依赖，未就绪工具在实际执行前被拒 | 新 15 工具框架需另跑；旧 13 条 pilot 不是 Planner 证据 |
-| 可并行子任务 | DAG 允许多个 ready，执行器确定性串行调度 | 不声称工具并行吞吐或实际并发任务收益 |
+| 可并行子任务 | 主 DAG 执行器按确定性顺序调度；独立 parallel 补充使用三个真实 CPU worker 对同一冻结快照执行订单/物流/支付读取 | 8 train + 8 validation 需要实际模型候选，控制测试不计入候选；不宣称端到端加速，进程开销须保留 |
 | 指代与中途改口 | 查询后用户说“刚刚查询的那一笔”，不再次给 order_id | 新指代版输入须有新 run；旧 pilot 使用此前显式槽位版本 |
 | 剩余计划更新 | 实际用户改口触发再次模型规划，保存废弃的旧剩余步骤 | 单测成功是脚本控制，不能当模型成功率 |
 | 失败恢复与记忆 | 实际错误保持步骤未完成；窗口淘汰和摘要注入逐请求计数 | 只有实际触发分支才能讨论记忆作用，不能从同分推断无用 |

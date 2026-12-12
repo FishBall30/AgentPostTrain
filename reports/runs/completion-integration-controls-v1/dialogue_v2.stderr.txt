@@ -1,0 +1,23 @@
+test_actual_order_reply_allows_cancel_commit_and_query (test_dialogue_v2.DialogueV2Tests.test_actual_order_reply_allows_cancel_commit_and_query) ... ok
+test_all_five_write_or_quote_tools_require_pending_answer (test_dialogue_v2.DialogueV2Tests.test_all_five_write_or_quote_tools_require_pending_answer) ... ok
+test_boolean_cannot_impersonate_integer_even_if_true_seen_elsewhere (test_dialogue_v2.DialogueV2Tests.test_boolean_cannot_impersonate_integer_even_if_true_seen_elsewhere) ... ok
+test_correct_private_guess_without_observation_is_not_success (test_dialogue_v2.DialogueV2Tests.test_correct_private_guess_without_observation_is_not_success) ... ok
+test_discovered_order_does_not_replace_user_confirmation (test_dialogue_v2.DialogueV2Tests.test_discovered_order_does_not_replace_user_confirmation) ... ok
+test_discovered_product_does_not_replace_missing_user_target (test_dialogue_v2.DialogueV2Tests.test_discovered_product_does_not_replace_missing_user_target) ... ok
+test_extra_same_named_typed_observations_remain_allowed (test_dialogue_v2.DialogueV2Tests.test_extra_same_named_typed_observations_remain_allowed) ... ok
+test_failed_response_does_not_ground_extra_error_fact (test_dialogue_v2.DialogueV2Tests.test_failed_response_does_not_ground_extra_error_fact) ... ok
+test_float_one_cannot_impersonate_observed_integer_version (test_dialogue_v2.DialogueV2Tests.test_float_one_cannot_impersonate_observed_integer_version) ... ok
+test_imports_are_candidate_modules_not_production (test_dialogue_v2.DialogueV2Tests.test_imports_are_candidate_modules_not_production) ... ok
+test_other_order_version_cannot_be_flat_target_order_fact (test_dialogue_v2.DialogueV2Tests.test_other_order_version_cannot_be_flat_target_order_fact) ... ok
+test_partial_reply_does_not_authorize_remaining_missing_slot (test_dialogue_v2.DialogueV2Tests.test_partial_reply_does_not_authorize_remaining_missing_slot) ... ok
+test_read_then_ask_then_real_change_is_successful_and_replays (test_dialogue_v2.DialogueV2Tests.test_read_then_ask_then_real_change_is_successful_and_replays) ... ok
+test_reply_enters_messages_only_after_actual_ask (test_dialogue_v2.DialogueV2Tests.test_reply_enters_messages_only_after_actual_ask) ... ok
+test_seen_quantity_does_not_authorize_quote_before_real_reply (test_dialogue_v2.DialogueV2Tests.test_seen_quantity_does_not_authorize_quote_before_real_reply) ... ok
+test_seen_version_one_cannot_ground_invented_charged_cents (test_dialogue_v2.DialogueV2Tests.test_seen_version_one_cannot_ground_invented_charged_cents) ... ok
+test_stale_precommit_version_cannot_be_final_change_version (test_dialogue_v2.DialogueV2Tests.test_stale_precommit_version_cannot_be_final_change_version) ... ok
+test_unknown_keys_and_response_envelope_are_not_data_facts (test_dialogue_v2.DialogueV2Tests.test_unknown_keys_and_response_envelope_are_not_data_facts) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.020s
+
+OK

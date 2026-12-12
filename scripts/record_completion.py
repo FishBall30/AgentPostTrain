@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--backend", choices=['hf','vllm'], default='hf')
     parser.add_argument("--endpoint", default='http://127.0.0.1:18732')
     parser.add_argument("--timeout", type=int, default=7200)
+    parser.add_argument("--parallel-python",type=Path,help="Optional pinned Python 3.14 for separate parallel-process contracts")
     args = parser.parse_args()
     if not 60 <= args.timeout <= 86400:
         parser.error("timeout must be in [60,86400] seconds")
@@ -51,6 +52,9 @@ def main():
         save()
         env = dict(os.environ)
         env.update(PYTHONUTF8="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", WANDB_DISABLED="true")
+        for key in list(env):
+            if key.startswith(('OPENAI_','ANTHROPIC_')) or key in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN'):
+                env.pop(key,None)
         with (folder / f"{name}.stdout.txt").open("xb") as out, (folder / f"{name}.stderr.txt").open("xb") as err:
             process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=out, stderr=err,
                                        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
@@ -66,7 +70,7 @@ def main():
                 err.write(b"\nRecorder timeout; original output retained.\n")
         step.update(exit_code=code, finished_at=now(), status="completed" if code == 0 else "failed",
                     stdout_sha256=sha256(folder / f"{name}.stdout.txt"), stderr_sha256=sha256(folder / f"{name}.stderr.txt"))
-        if name == "tests":
+        if name in {"tests","parallel_tests"}:
             text = (folder / f"{name}.stderr.txt").read_text(encoding="utf-8", errors="replace")
             match = re.search(r"Ran (\d+) tests? in", text)
             step["test_count"] = int(match.group(1)) if match else 0
@@ -79,6 +83,12 @@ def main():
     try:
         if args.stage == "checks":
             execute("tests", [sys.executable, "-X", "utf8", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"], 600)
+            if args.parallel_python is not None:
+                if not args.parallel_python.is_file():raise ValueError('explicit parallel interpreter missing')
+                execute("parallel_environment", [str(args.parallel_python.resolve()),"-X","utf8","-c",
+                    "import sys,platform; assert sys.version_info >= (3,14); print(sys.version); print(platform.platform())"],60)
+                execute("parallel_tests", [str(args.parallel_python.resolve()),"-X","utf8","-B","-m","unittest",
+                    "discover","-s","tests/py314","-p","test_*.py","-v"],180)
             execute("day2", [sys.executable, "-X", "utf8", "scripts/demo_sandbox.py"], 60)
             execute("day3", [sys.executable, "-X", "utf8", "scripts/run_day3.py", "--output", str(folder / "day3")], 120)
         elif args.stage == "probe":

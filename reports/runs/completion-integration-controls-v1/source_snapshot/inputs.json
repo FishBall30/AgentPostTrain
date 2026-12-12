@@ -1,0 +1,162 @@
+{
+  "src/agentposttrain/grpo_checkpointing.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\src\\agentposttrain\\grpo_checkpointing.py",
+    "original_sha256": "4df4cc9a4455c9c76a9f24048b5da9773ad534c4793f135676c09e5e3d486b72"
+  },
+  "src/agentposttrain/lf_dpo.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\src\\agentposttrain\\lf_dpo.py",
+    "original_sha256": "5cb77534d8c0c9360f510d4830a8ea125eb686b481755da1abcfcf46780f73df"
+  },
+  "src/agentposttrain/model_selection.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\src\\agentposttrain\\model_selection.py",
+    "original_sha256": "fc49621abaebf63e24c2bd5350fa964f5cdc5b6e6f1a39e0156b67b43315f8c5"
+  },
+  "src/agentposttrain/recorded_generation.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\src\\agentposttrain\\recorded_generation.py",
+    "original_sha256": "4e23c0b67fb4260bbf61228e2a170c5ca034ca4511e41451bc03d4105da53826"
+  },
+  "src/agentposttrain/resource_profiles.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\src\\agentposttrain\\resource_profiles.py",
+    "original_sha256": "ddcdd60bd52d1f116d52053a6d561c96f182a8a5f8bd0ff59235a71a3ec0c2d0"
+  },
+  "src/agentposttrain/training_events.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\src\\agentposttrain\\training_events.py",
+    "original_sha256": "6fb0cd7e8be7a3b1eaabaf41b7e87bccd4f4cc3566ab55f8247b8ebda322123a"
+  },
+  "scripts/profile_completion_sft.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\profile_completion_sft.py",
+    "original_sha256": "d426589045397979bfc6858de38cb3905bb9fb1819d199d23d1155aa824048bc"
+  },
+  "scripts/record_completion_job.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\record_completion_job.py",
+    "original_sha256": "a13336a66f79eb37a3c0eb94444a4d90785a09b2e187bedc14cdcf234160cea7"
+  },
+  "scripts/run_completion_framework.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\run_completion_framework.py",
+    "original_sha256": "48a684fafb996a4b2aa54935de236826499c07390d67bcd1422f3e74719a4248"
+  },
+  "scripts/select_completion_model.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\select_completion_model.py",
+    "original_sha256": "0fdf5dedfc441f731cf16d93ac0adac9108a5c0777cb0d572886fd5955a4a745"
+  },
+  "scripts/train_completion_grpo.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\train_completion_grpo.py",
+    "original_sha256": "2f110bf31912e35b7b9b20eaf3812ad00775db566ea6b15d0bc08636e436b652"
+  },
+  "scripts/train_completion_lf_dpo.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\train_completion_lf_dpo.py",
+    "original_sha256": "85a0168c69cd553731774113fc5469b36f003cadc87580a5474a9033a2525321"
+  },
+  "scripts/train_completion_sft.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\scripts\\train_completion_sft.py",
+    "original_sha256": "f7e49240d62e8e00e5fedb4e9454105a60140aad476b0a50f68af0d414450fc3"
+  },
+  "tests/test_model_selection.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\tests\\test_model_selection.py",
+    "original_sha256": "a441369bc98df2845895cac3b6455614bf0d30d84f145640085a19341a5ad9ac"
+  },
+  "tests/test_recorded_generation.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\tests\\test_recorded_generation.py",
+    "original_sha256": "f56a72c49210ba1be40a136c6080f837a02ca9276512951af72a04507d361fb3"
+  },
+  "tests/test_resource_profiles.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-training-work\\tests\\test_resource_profiles.py",
+    "original_sha256": "7630ff6e6432c52310529de073d233898bfc45716145e35778f1d5968c2b9817"
+  },
+  "src/agentposttrain/commerce.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\commerce.py",
+    "original_sha256": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4"
+  },
+  "src/agentposttrain/completion_clean.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\completion_clean.py",
+    "original_sha256": "ae539650d9342152181d0fc9069e1ec77dd5a7180dca30c7004d7c0454a3f050"
+  },
+  "src/agentposttrain/completion_tasks.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\completion_tasks.py",
+    "original_sha256": "9e978ce4a4eb0a2c030d4738a29923f219f69b1db2e3e7a9e70ed9f08e2d2e70"
+  },
+  "src/agentposttrain/dialogue.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\dialogue.py",
+    "original_sha256": "f725a82efd996b912fb16f72c9c770e9eff5e3004f18e46b5fc7183d8f7c1b71"
+  },
+  "src/agentposttrain/errors.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\errors.py",
+    "original_sha256": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d"
+  },
+  "src/agentposttrain/historical_replay.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\historical_replay.py",
+    "original_sha256": "6aeff61619707f37752aad6bcf1c1be00b19a88789fdc921157e73290b9bd51e"
+  },
+  "src/agentposttrain/parallel_replay.py": {
+    "from": "portfolio_delivery\\parallel_tool_control_v2\\parallel_replay.py",
+    "original_sha256": "d1654f21f33a763573bd0064e22efbaf7cf8ce06b0e5c605a465f628968eaf38"
+  },
+  "src/agentposttrain/sandbox.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\sandbox.py",
+    "original_sha256": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5"
+  },
+  "src/agentposttrain/schema.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\schema.py",
+    "original_sha256": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5"
+  },
+  "src/agentposttrain/__init__.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\__init__.py",
+    "original_sha256": "18b8f366f9a111b347d7fe180e811a35798a77bdaef1ef14518869438437d3c1"
+  },
+  "src/agentposttrain/_contracts/__init__.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\__init__.py",
+    "original_sha256": "087ea7abd6d9577a1631264a1b5d01310e7af4d7ad7fa1879969cf0d6502dc14"
+  },
+  "src/agentposttrain/_contracts/v1/commerce.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\commerce.py",
+    "original_sha256": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4"
+  },
+  "src/agentposttrain/_contracts/v1/completion_tasks.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\completion_tasks.py",
+    "original_sha256": "9e978ce4a4eb0a2c030d4738a29923f219f69b1db2e3e7a9e70ed9f08e2d2e70"
+  },
+  "src/agentposttrain/_contracts/v1/dialogue.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\dialogue.py",
+    "original_sha256": "427a5e31e4798a5898c8b8ad1dc86326107646909bcb09ee64fdf4ffd70a7f02"
+  },
+  "src/agentposttrain/_contracts/v1/errors.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\errors.py",
+    "original_sha256": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d"
+  },
+  "src/agentposttrain/_contracts/v1/sandbox.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\sandbox.py",
+    "original_sha256": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5"
+  },
+  "src/agentposttrain/_contracts/v1/schema.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\schema.py",
+    "original_sha256": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5"
+  },
+  "src/agentposttrain/_contracts/v1/__init__.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\src\\agentposttrain\\_contracts\\v1\\__init__.py",
+    "original_sha256": "18b8f366f9a111b347d7fe180e811a35798a77bdaef1ef14518869438437d3c1"
+  },
+  "tests/test_dialogue_v2.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-policy-work\\tests\\test_dialogue_v2.py",
+    "original_sha256": "a6947015b5373facbfdc5b07cc4a3cdc9d54ec1191b155ffe6143ff5c99c8675"
+  },
+  "src/agentposttrain/parallel_read_control.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-parallel-work\\parallel_read_control.py",
+    "original_sha256": "5c0ac58ba8c6f5bff5a89fccb84c40e62379d108b2fa9248f8306b6af007d19e"
+  },
+  "scripts/run_completion_parallel.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-parallel-work\\run_completion_parallel.py",
+    "original_sha256": "18ab49be20bc19fa9279e62ccdce6745f8a5453b4f22119a27a27ad9a9661fa0"
+  },
+  "scripts/record_completion_vllm.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-parallel-work\\record_completion_vllm.py",
+    "original_sha256": "84aa979456581d7ba83df3d0ada1b8187cfb8342dbf8654dd2d9caf1c756129e"
+  },
+  "tests/test_parallel_read_control.py": {
+    "from": "AgentPostTrain\\artifacts\\completion-parallel-work\\test_parallel_read_control.py",
+    "original_sha256": "ebac70844daed69bce3f17918ee4f71c74d72f75cc62aeda2cc86e3ad03c164e"
+  },
+  "tests/test_parallel_replay.py": {
+    "from": "portfolio_delivery\\parallel_tool_control_v2\\test_parallel_replay.py",
+    "original_sha256": "aac51a65e57e9f570c1f9ebaccf925cc7044cbf44d55da4fb6bfe6e12c6c9aed"
+  }
+}

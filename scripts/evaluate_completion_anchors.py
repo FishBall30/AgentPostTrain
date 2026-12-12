@@ -12,6 +12,7 @@ from agentposttrain.completion_evidence import now,source_identity,verify_source
 from agentposttrain.local_model import LocalQuantizedModel
 from agentposttrain.local_vllm import LocalVLLMModel
 from agentposttrain.model_assets import sha256
+from agentposttrain.recorded_generation import recorded_batch
 from run_completion_framework import verified_policy
 
 
@@ -39,7 +40,8 @@ def main():
         record['model']=engine.metadata()
         for start in range(0,len(tasks),4):
             selected=tasks[start:start+4];messages=[public_messages(t) for t in selected]
-            outputs=engine.generate(messages,temperature=0.,max_new_tokens=96)
+            outputs=recorded_batch(engine,messages,folder/'raw_model',f'anchor-model-{start:03d}',
+                                   temperature=0.,max_new_tokens=96)
             if len(outputs)!=len(selected):raise ValueError('anchor batch cardinality mismatch; do not silently drop tasks')
             batch=[{'anchor_id':t['anchor_id'],'category':t['category'],'messages':m,'model_output':out,
                     'evaluation':grade(t,out['text'],out['finish_reason'])} for t,m,out in zip(selected,messages,outputs)]

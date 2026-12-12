@@ -1,0 +1,16 @@
+test_actual_three_processes_equal_snapshot_and_hand_oracle (test_parallel_read_control.ParallelReadTests.test_actual_three_processes_equal_snapshot_and_hand_oracle) ... ok
+test_bad_plan_json_and_length_do_not_execute (test_parallel_read_control.ParallelReadTests.test_bad_plan_json_and_length_do_not_execute) ... ok
+test_budget_and_invalid_attempt_are_bounded (test_parallel_read_control.ParallelReadTests.test_budget_and_invalid_attempt_are_bounded) ... ok
+test_changed_source_rejected_before_dispatch (test_parallel_read_control.ParallelReadTests.test_changed_source_rejected_before_dispatch) ... ok
+test_engine_exception_does_not_store_secret_exception_message (test_parallel_read_control.ParallelReadTests.test_engine_exception_does_not_store_secret_exception_message) ... ok
+test_reject_entire_bad_batch_before_pool_creation (test_parallel_read_control.ParallelReadTests.test_reject_entire_bad_batch_before_pool_creation) ... ok
+test_scripted_engine_contract_is_grounded_without_private_prompt (test_parallel_read_control.ParallelReadTests.test_scripted_engine_contract_is_grounded_without_private_prompt) ... ok
+test_snapshot_is_frozen_against_later_caller_mutation (test_parallel_read_control.ParallelReadTests.test_snapshot_is_frozen_against_later_caller_mutation) ... ok
+test_test_split_and_bad_resources_are_refused (test_parallel_read_control.ParallelReadTests.test_test_split_and_bad_resources_are_refused) ... ok
+test_timeout_retains_completed_response_and_owns_cleanup (test_parallel_read_control.ParallelReadTests.test_timeout_retains_completed_response_and_owns_cleanup) ... ok
+test_wrong_final_bool_number_and_extra_field_are_not_grounded (test_parallel_read_control.ParallelReadTests.test_wrong_final_bool_number_and_extra_field_are_not_grounded) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.695s
+
+OK

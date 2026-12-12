@@ -1,0 +1,7 @@
+{
+  "scope": "EOF whitespace normalization only after tests; AST unchanged, original tested snapshot retained",
+  "path": "src\\agentposttrain\\historical_replay.py",
+  "before_sha256": "15e1955a72c01b1c78b2699fefca14bb27bef9d34071c07233d18cbcffd04db5",
+  "after_sha256": "5cdc337e60c75e577b95c985eff3affcf2fbe1f40ba9f7b18d99360e32b28948",
+  "ast_equal": true
+}

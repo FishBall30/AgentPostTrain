@@ -1,0 +1,10 @@
+Looking in links: d:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-download-v1\wheels
+Processing .\artifacts\completion-training-work\tensorboard-download-v1\wheels\absl_py-2.5.1-py3-none-any.whl (from -r D:\learning\interview_prep\projects\AgentPostTrain\requirements\completion-tensorboard.lock.txt (line 2))
+Processing .\artifacts\completion-training-work\tensorboard-download-v1\wheels\grpcio-1.86.0-cp313-cp313-win_amd64.whl (from -r D:\learning\interview_prep\projects\AgentPostTrain\requirements\completion-tensorboard.lock.txt (line 3))
+Processing .\artifacts\completion-training-work\tensorboard-download-v1\wheels\markdown-3.11.4-py3-none-any.whl (from -r D:\learning\interview_prep\projects\AgentPostTrain\requirements\completion-tensorboard.lock.txt (line 4))
+Processing .\artifacts\completion-training-work\tensorboard-download-v1\wheels\tensorboard_data_server-0.7.2-py3-none-any.whl (from -r D:\learning\interview_prep\projects\AgentPostTrain\requirements\completion-tensorboard.lock.txt (line 5))
+Processing .\artifacts\completion-training-work\tensorboard-download-v1\wheels\tensorboard-2.20.0-py3-none-any.whl (from -r D:\learning\interview_prep\projects\AgentPostTrain\requirements\completion-tensorboard.lock.txt (line 6))
+Processing .\artifacts\completion-training-work\tensorboard-download-v1\wheels\werkzeug-3.1.9-py3-none-any.whl (from -r D:\learning\interview_prep\projects\AgentPostTrain\requirements\completion-tensorboard.lock.txt (line 7))
+Installing collected packages: Werkzeug, tensorboard-data-server, tensorboard, Markdown, grpcio, absl-py
+
+Successfully installed Markdown-3.11.4 Werkzeug-3.1.9 absl-py-2.5.1 grpcio-1.86.0 tensorboard-2.20.0 tensorboard-data-server-0.7.2

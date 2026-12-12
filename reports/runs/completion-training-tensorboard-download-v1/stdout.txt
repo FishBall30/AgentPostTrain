@@ -1,0 +1,20 @@
+Collecting absl-py==2.5.1 (from -r D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-resolution\additions.lock.txt (line 1))
+  Using cached absl_py-2.5.1-py3-none-any.whl (137 kB)
+Collecting grpcio==1.86.0 (from -r D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-resolution\additions.lock.txt (line 2))
+  Using cached grpcio-1.86.0-cp313-cp313-win_amd64.whl (5.4 MB)
+Collecting Markdown==3.11.4 (from -r D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-resolution\additions.lock.txt (line 3))
+  Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+Collecting tensorboard-data-server==0.7.2 (from -r D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-resolution\additions.lock.txt (line 4))
+  Using cached tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
+Collecting tensorboard==2.20.0 (from -r D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-resolution\additions.lock.txt (line 5))
+  Downloading tensorboard-2.20.0-py3-none-any.whl (5.5 MB)
+     ---------------------------------------- 5.5/5.5 MB 6.5 MB/s  0:00:00
+Collecting Werkzeug==3.1.9 (from -r D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-training-work\tensorboard-resolution\additions.lock.txt (line 6))
+  Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Saved .\artifacts\completion-training-work\tensorboard-download-v1\wheels\absl_py-2.5.1-py3-none-any.whl
+Saved .\artifacts\completion-training-work\tensorboard-download-v1\wheels\grpcio-1.86.0-cp313-cp313-win_amd64.whl
+Saved .\artifacts\completion-training-work\tensorboard-download-v1\wheels\markdown-3.11.4-py3-none-any.whl
+Saved .\artifacts\completion-training-work\tensorboard-download-v1\wheels\tensorboard_data_server-0.7.2-py3-none-any.whl
+Saved .\artifacts\completion-training-work\tensorboard-download-v1\wheels\tensorboard-2.20.0-py3-none-any.whl
+Saved .\artifacts\completion-training-work\tensorboard-download-v1\wheels\werkzeug-3.1.9-py3-none-any.whl
+Successfully downloaded absl-py grpcio Markdown tensorboard-data-server tensorboard Werkzeug
