@@ -1,0 +1,2 @@
+SUCCESS: The process with PID 39240 (child process of PID 38588) has been terminated.
+SUCCESS: The process with PID 38588 (child process of PID 36440) has been terminated.

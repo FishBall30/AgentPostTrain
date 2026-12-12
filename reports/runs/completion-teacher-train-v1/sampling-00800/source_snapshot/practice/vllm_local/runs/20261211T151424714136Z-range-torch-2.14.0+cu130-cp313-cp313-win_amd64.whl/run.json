@@ -1,0 +1,45 @@
+{
+  "asset": "torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+  "attempts_sha256": "303a04910c12b80f90ef37d675dd9b8e16d30de06f6f1ee5d4e2049beeaf8af8",
+  "ca_bundle": "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+  "ca_bundle_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "chunk_bytes": 33554432,
+  "chunks": [
+    {
+      "attempt": 1,
+      "bytes_written": 33554432,
+      "chunk_index": 6,
+      "content_range": "bytes 201326592-234881023/1990601610",
+      "end": 234881023,
+      "finished_at": "2026-12-11T15:15:51.192367+00:00",
+      "http_status": 206,
+      "partial": "chunk-0006-attempt-1.part",
+      "sha256": "a56b65994ba2cdd482179a198cc1645a25c8c2815f041cb1674a14590567457c",
+      "start": 201326592,
+      "started_at": "2026-12-11T15:14:24.730952+00:00",
+      "status": "completed"
+    }
+  ],
+  "chunks_directory": "artifacts/downloads/20261211T151424714503Z-torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+  "deadline_seconds": 900,
+  "elapsed_seconds": 171.9318489000143,
+  "error_code": "CHUNK_SIZE_MISMATCH",
+  "error_type": "DownloadError",
+  "exit_code": 1,
+  "finished_at": "2026-12-11T15:17:16.647313+00:00",
+  "max_attempts_per_chunk": 3,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "schema_version": 1,
+  "script_sha256": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904",
+  "specification": {
+    "hash_source": "https://download.pytorch.org/whl/cu130/torch/",
+    "sha256": "a980c9af25fbe3f5d8cf3880dd66628bcb45ad5aaf82ee380fd04f35d5e2e96b",
+    "size_bytes": 1990601610,
+    "target": "downloads/torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+    "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp313-cp313-win_amd64.whl"
+  },
+  "started_at": "2026-12-11T15:14:24.715130+00:00",
+  "status": "failed",
+  "tls_verification": true,
+  "workers": 8
+}

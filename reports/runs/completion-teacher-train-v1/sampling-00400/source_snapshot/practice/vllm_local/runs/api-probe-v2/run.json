@@ -1,0 +1,1279 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T15:32:03.130080+00:00",
+  "model_directory": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen",
+  "input_sha256": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+  },
+  "source_sha256": {
+    "serve_probe.py": "676c39f474c1806b9df7290da0e1063d94931166880d8a1e221493d3c8c1a3ae",
+    "record_probe.py": "4674e7c006167e91ed2b1dc9c06ce4ecf7cf98c04acfa3043d307b49f7de66a9",
+    "vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e"
+  },
+  "community_windows_vllm": true,
+  "official_linux_deployment": false,
+  "scope": "bounded local API/runtime probe; not Agent task success or trained adapter evaluation",
+  "environment": {
+    "torch": "2.14.0+cu130",
+    "vllm": "0.34.0",
+    "transformers": "5.22.2",
+    "triton-windows": "3.8.0.post29"
+  },
+  "prefix_caching": false,
+  "quantization": null,
+  "adapter": null,
+  "dtype": "float16",
+  "startup_budget_seconds": 240,
+  "responses": [
+    {
+      "concurrency": 1,
+      "requests": 16,
+      "wall_seconds": 31.554111999983434,
+      "completion_tokens": 1024,
+      "output_tokens_per_second": 32.45218879873842,
+      "p50_seconds": 1.9586849999905098,
+      "p99_nearest_rank_seconds": 2.061386000015773,
+      "p99_note": "16 samples only: nearest-rank P99 equals maximum; not production tail-latency evidence",
+      "raw_responses": [
+        {
+          "index": 0,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 0。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-e548f420081d",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，需要先确认是否已经提交，而不是立即换一个幂等键重试，主要有以下几个原因：\n\n1. **幂等性**：幂等性是指一个操作在重复执行时，其结果不会改变。例如，数据库的 `INSERT` 操作是"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.957194199989317
+        },
+        {
+          "index": 1,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 1。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-296409343399",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9150659999868367
+        },
+        {
+          "index": 2,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 2。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-bd5f9a7de1b9",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9549577000143472
+        },
+        {
+          "index": 3,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 3。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-ef868da0378b",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9440390999952797
+        },
+        {
+          "index": 4,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 4。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-ac1b86e50827",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.023254600004293
+        },
+        {
+          "index": 5,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 5。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-af20732846d1",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9914729000010993
+        },
+        {
+          "index": 6,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 6。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-47898745fd8b",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9372044000192545
+        },
+        {
+          "index": 7,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 7。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-59670fe13146",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9978840999829117
+        },
+        {
+          "index": 8,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 8。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-f9293371418f",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9506609000090975
+        },
+        {
+          "index": 9,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 9。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-d6dabc970b58",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 1.9601757999917027
+        },
+        {
+          "index": 10,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 10。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-548d2627ab73",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9955130000016652
+        },
+        {
+          "index": 11,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 11。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-4bd5a182ec97",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9968824000097811
+        },
+        {
+          "index": 12,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 12。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-ad4e467a320c",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9629521000024397
+        },
+        {
+          "index": 13,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 13。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-6ce5eefaffc2",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9509267000248656
+        },
+        {
+          "index": 14,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 14。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-0ee7d6e7f1fb",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.061386000015773
+        },
+        {
+          "index": 15,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 15。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-7559370d978f",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.952758499974152
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 16,
+      "wall_seconds": 8.536175899993395,
+      "completion_tokens": 1024,
+      "output_tokens_per_second": 119.96003971764362,
+      "p50_seconds": 2.038807499993709,
+      "p99_nearest_rank_seconds": 2.4382026999955997,
+      "p99_note": "16 samples only: nearest-rank P99 equals maximum; not production tail-latency evidence",
+      "raw_responses": [
+        {
+          "index": 0,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 0。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-6e5fac41774a",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，需要先确认是否已经提交，而不是立即换一个幂等键重试，主要有以下几个原因：\n\n1. **幂等性**：幂等性是指一个操作在重复执行时，其结果不会改变。例如，数据库的 `INSERT` 操作是"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.4378876000118908
+        },
+        {
+          "index": 1,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 1。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-3fac016928c5",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.4382026999955997
+        },
+        {
+          "index": 2,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 2。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-9cea5bb48622",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.424901700025657
+        },
+        {
+          "index": 3,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 3。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-fbbeba025aff",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.432926299981773
+        },
+        {
+          "index": 4,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 4。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-68549c934625",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.0779967999842484
+        },
+        {
+          "index": 5,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 5。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-35f903ba4c3f",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.053194300009636
+        },
+        {
+          "index": 6,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 6。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-43f5c7fa617e",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.052585800003726
+        },
+        {
+          "index": 7,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 7。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-240aeabf2f34",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.0412296999711543
+        },
+        {
+          "index": 8,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 8。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-3dd373dbc401",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.0363853000162635
+        },
+        {
+          "index": 9,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 9。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-3bd30daeb7ef",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.0358400999975856
+        },
+        {
+          "index": 10,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 10。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-ba570a5ee934",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.0356076000025496
+        },
+        {
+          "index": 11,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 11。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-ea8ec0cdcadd",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.0347194999922067
+        },
+        {
+          "index": 12,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 12。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-c1e1c73eb623",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9634208000206854
+        },
+        {
+          "index": 13,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 13。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-36f70fe0c1a1",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.000397600000724
+        },
+        {
+          "index": 14,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 14。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-d82346ba2a83",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9844383999879938
+        },
+        {
+          "index": 15,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 15。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-06744d9e73de",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时后，首先确认是否已经提交的原因是，如果已经提交了，那么再次尝试可能会导致重复提交，从而产生错误。幂等性是指一个操作在重复执行时，其结果与第一次执行时相同。如果在超时后立即尝试重试，可能会"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 1.9765292999800295
+        }
+      ]
+    }
+  ],
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\serve_probe.py",
+    "--model",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen",
+    "--port",
+    "18731"
+  ],
+  "server_pid": 40496,
+  "models_response": {
+    "object": "list",
+    "data": [
+      {
+        "id": "portfolio-local-qwen",
+        "object": "model",
+        "owned_by": "vllm"
+      }
+    ]
+  },
+  "startup_seconds": 33.11735559999943,
+  "warmup": {
+    "index": -1,
+    "request": {
+      "model": "portfolio-local-qwen",
+      "messages": [
+        {
+          "role": "user",
+          "content": "编号 -1。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 64,
+      "stream": false
+    },
+    "response": {
+      "id": "chatcmpl-da17af8a3a02",
+      "object": "chat.completion",
+      "model": "portfolio-local-qwen",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "当工具调用出现超时后，需要先确认是否已经提交，而不是立即换一个幂等键重试，原因如下：\n\n1. **幂等性**：幂等性是指一个操作在重复执行时，其结果不会改变。例如，数据库的 `INSERT` 操作是幂"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 66,
+        "total_tokens": 130
+      }
+    },
+    "latency_seconds": 4.334154400014086
+  },
+  "cleanup_owned_pids": [
+    20116,
+    40496
+  ],
+  "server_exit_code_after_cleanup": 15,
+  "finished_at": "2026-12-11T15:33:21.000296+00:00",
+  "source_unchanged": true,
+  "model_inputs_unchanged": true,
+  "artifact_sha256": {
+    "server.stderr.txt": "8d612f7dfa7ed8631dcfb73902fe2e3c70712cbc5bedcc8910acc97b698d9ebb",
+    "server.stdout.txt": "456c544a52ceae706ffe0567303c0379fe9855917b1784887742611d8b9b5670",
+    "source_snapshot/record_probe.py": "4674e7c006167e91ed2b1dc9c06ce4ecf7cf98c04acfa3043d307b49f7de66a9",
+    "source_snapshot/serve_probe.py": "676c39f474c1806b9df7290da0e1063d94931166880d8a1e221493d3c8c1a3ae",
+    "source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-11T15:30:42.517418+00:00",
+  "model_directory": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen",
+  "input_sha256": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+  },
+  "source_sha256": {
+    "serve_probe.py": "9c5a1030d463c85d21cb42d0a45b330a1672d5078156d3c354cf6db057ac277d",
+    "record_probe.py": "0f52932af9fb502e957f3651d728cdcefc3503dfea61215a08579cefae7235f7",
+    "vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e"
+  },
+  "community_windows_vllm": true,
+  "official_linux_deployment": false,
+  "scope": "bounded local API/runtime probe; not Agent task success or trained adapter evaluation",
+  "prefix_caching": false,
+  "quantization": null,
+  "adapter": null,
+  "dtype": "float16",
+  "startup_budget_seconds": 240,
+  "responses": [],
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\serve_probe.py",
+    "--model",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen",
+    "--port",
+    "18731"
+  ],
+  "server_pid": 33264,
+  "error": {
+    "type": "RuntimeError",
+    "message": "server exited before readiness: 1"
+  },
+  "server_exit_code_after_cleanup": 1,
+  "finished_at": "2026-12-11T15:31:27.704263+00:00",
+  "source_unchanged": true,
+  "artifact_sha256": {
+    "server.stderr.txt": "5aedd3164813713c56e00b228b97938617e491a36fd76b18f0025044f3b13701",
+    "server.stdout.txt": "01498c847dab0291884a1caa6c366e31dde98fe8154923dc453960a54a0bc143",
+    "source_snapshot/record_probe.py": "0f52932af9fb502e957f3651d728cdcefc3503dfea61215a08579cefae7235f7",
+    "source_snapshot/serve_probe.py": "9c5a1030d463c85d21cb42d0a45b330a1672d5078156d3c354cf6db057ac277d",
+    "source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa"
+  }
+}

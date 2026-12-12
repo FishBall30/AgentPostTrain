@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-11T15:41:14.639101+00:00",
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+    "-m",
+    "unittest",
+    "test_ranges",
+    "test_adapter_dispatch",
+    "-v"
+  ],
+  "source_sha256": {
+    "range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "record_tests.py": "41db5d2f4caa90d80810aabdd8a8080818a527169300552341032b635fa2b3d9"
+  },
+  "scope": "CPU contract controls, not model accuracy",
+  "finished_at": "2026-12-11T15:41:14.946548+00:00",
+  "exit_code": 0,
+  "tests": 10,
+  "source_unchanged": true,
+  "status": "completed",
+  "artifact_sha256": {
+    "range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "record_tests.py": "41db5d2f4caa90d80810aabdd8a8080818a527169300552341032b635fa2b3d9",
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "stderr.txt": "bdd323244314888e1ad0889766af5cef8516b87474ac0769bd83a7ceb399e8cc",
+    "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "started_at": "2026-12-11T15:17:58.613572+00:00",
+  "stage": "install",
+  "source_sha256": "7a8e9e7373ca9f51c5c15d0309471a4586dc8235dd032d7861ebc4f65e73134c",
+  "steps": [
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-c",
+        "import sys; assert sys.version_info[:3] == (3,13,14); print(sys.version)"
+      ],
+      "started_at": "2026-12-11T15:17:58.779471+00:00",
+      "stdout": "python-identity.stdout.txt",
+      "stderr": "python-identity.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:17:58.842504+00:00",
+      "elapsed_seconds": 0.06306640000548214,
+      "stdout_sha256": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\downloads\\torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+        "torchvision==0.29.0",
+        "torchaudio==2.11.0",
+        "--index-url",
+        "https://download.pytorch.org/whl/cu130",
+        "--report",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T151758613057Z-install\\torch-install.json",
+        "--no-warn-script-location"
+      ],
+      "started_at": "2026-12-11T15:24:56.433583+00:00",
+      "stdout": "torch-install.stdout.txt",
+      "stderr": "torch-install.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:26:00.704605+00:00",
+      "elapsed_seconds": 64.27105789998313,
+      "stdout_sha256": "e8c4e1835acbc452ca25e0b95299668710d8f29d3dfb8486aaea62191582bdef",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "triton-windows==3.8.0.post29",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\downloads\\vllm-0.34.0-cp313-cp313-win_amd64.whl",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\downloads\\multi_turboquant-0.1.0-py3-none-any.whl",
+        "--report",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T151758613057Z-install\\vllm-install.json",
+        "--no-warn-script-location"
+      ],
+      "started_at": "2026-12-11T15:26:00.705347+00:00",
+      "stdout": "vllm-install.stdout.txt",
+      "stderr": "vllm-install.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:30:05.630947+00:00",
+      "elapsed_seconds": 244.92563519999385,
+      "stdout_sha256": "f696437276e07d891a1b235858b2ebade4eb1f1b692b26edcd40234c527681bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-12-11T15:30:05.631676+00:00",
+      "stdout": "pip-check.stdout.txt",
+      "stderr": "pip-check.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:30:06.218227+00:00",
+      "elapsed_seconds": 0.5865789000235964,
+      "stdout_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "started_at": "2026-12-11T15:30:06.219136+00:00",
+      "stdout": "freeze.stdout.txt",
+      "stderr": "freeze.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:30:06.563478+00:00",
+      "elapsed_seconds": 0.34441980000701733,
+      "stdout_sha256": "0ff4782c3ecb5b24c71bcaa76efc04fa08e02bbc993373ecd2228c886ca04a02",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "download_events": [
+    {
+      "asset": "python.3.13.14.nupkg",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:17:58.635398+00:00",
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c"
+    },
+    {
+      "asset": "get-pip.py",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:17:58.638638+00:00",
+      "sha256": "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+    },
+    {
+      "asset": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:17:58.778416+00:00",
+      "sha256": "d50542112c9a9872664cc07870d73ee7ee1d11d8690c1213ba77d35f1141a555"
+    },
+    {
+      "asset": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:17:58.779062+00:00",
+      "sha256": "5b310e05904b588539d9a8e3374dfa6c160f025f9c2099ba5c7877c79b2fa149"
+    },
+    {
+      "asset": "torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+      "action": "verified_range_download",
+      "at": "2026-12-11T15:24:56.433051+00:00",
+      "exit_code": 0,
+      "record": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T151758856575Z-range-torch-2.14.0+cu130-cp313-cp313-win_amd64.whl\\run.json",
+      "range_helper_sha256": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76"
+    }
+  ],
+  "status": "completed",
+  "community_build": true,
+  "official_linux_vllm": false,
+  "gpu_used": false,
+  "asset_manifest": [
+    {
+      "name": "python.3.13.14.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.14/python.3.13.14.nupkg",
+      "size": 14345376,
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c"
+    },
+    {
+      "name": "get-pip.py",
+      "url": "https://raw.githubusercontent.com/pypa/get-pip/5e84c8360eaf92009551b3eec69d734137f31cec/public/get-pip.py",
+      "size": 2226848,
+      "sha256": "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+    },
+    {
+      "name": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "size": 163637104,
+      "sha256": "d50542112c9a9872664cc07870d73ee7ee1d11d8690c1213ba77d35f1141a555"
+    },
+    {
+      "name": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/multi_turboquant-0.1.0-py3-none-any.whl",
+      "size": 136429,
+      "sha256": "5b310e05904b588539d9a8e3374dfa6c160f025f9c2099ba5c7877c79b2fa149"
+    }
+  ],
+  "torch_asset": {
+    "name": "torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+    "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp313-cp313-win_amd64.whl",
+    "size": 1990601610,
+    "sha256": "a980c9af25fbe3f5d8cf3880dd66628bcb45ad5aaf82ee380fd04f35d5e2e96b",
+    "source": "https://download.pytorch.org/whl/cu130/torch/"
+  },
+  "completed_at": "2026-12-11T15:30:06.564664+00:00",
+  "source_unchanged": true
+}

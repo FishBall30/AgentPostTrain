@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "data_origin": "synthetic",
+  "catalog": {
+    "SKU-A": {"unit_price_cents": 1000},
+    "SKU-B": {"unit_price_cents": 1500},
+    "SKU-C": {"unit_price_cents": 800}
+  },
+  "inventory": {"SKU-A": 10, "SKU-B": 3, "SKU-C": 0},
+  "orders": {
+    "ORD-001": {"order_id": "ORD-001", "sku": "SKU-A", "quantity": 2, "status": "paid", "version": 1},
+    "ORD-002": {"order_id": "ORD-002", "sku": "SKU-A", "quantity": 1, "status": "shipped", "version": 1},
+    "ORD-003": {"order_id": "ORD-003", "sku": "SKU-A", "quantity": 1, "status": "paid", "version": 1}
+  }
+}

@@ -1,0 +1,48 @@
+Looking in indexes: https://download.pytorch.org/whl/cu130
+Processing .\downloads\torch-2.14.0+cu130-cp313-cp313-win_amd64.whl
+Collecting torchvision==0.29.0
+  Using cached torchvision-0.29.0%2Bcu130-cp313-cp313-win_amd64.whl.metadata (5.8 kB)
+Collecting torchaudio==2.11.0
+  Using cached torchaudio-2.11.0%2Bcu130-cp313-cp313-win_amd64.whl.metadata (7.0 kB)
+Collecting filelock (from torch==2.14.0+cu130)
+  Using cached filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.14.0+cu130)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools>=77.0.3 (from torch==2.14.0+cu130)
+  Using cached setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.14.0+cu130)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.14.0+cu130)
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.14.0+cu130)
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch==2.14.0+cu130)
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting numpy (from torchvision==0.29.0)
+  Using cached numpy-2.5.4-cp313-cp313-win_amd64.whl.metadata (6.6 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.29.0)
+  Using cached pillow-13.0.0-cp313-cp313-win_amd64.whl.metadata (9.3 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.14.0+cu130)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.14.0+cu130)
+  Using cached markupsafe-3.0.3-cp313-cp313-win_amd64.whl.metadata (2.8 kB)
+Downloading torchvision-0.29.0%2Bcu130-cp313-cp313-win_amd64.whl (6.4 MB)
+   ---------------------------------------- 6.4/6.4 MB 3.8 MB/s  0:00:02
+Downloading torchaudio-2.11.0%2Bcu130-cp313-cp313-win_amd64.whl (1.7 MB)
+   ---------------------------------------- 1.7/1.7 MB 4.9 MB/s  0:00:00
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Downloading pillow-13.0.0-cp313-cp313-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 1.7 MB/s  0:00:04
+Using cached setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached filelock-4.2.4-py3-none-any.whl (162 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp313-cp313-win_amd64.whl (15 kB)
+Downloading numpy-2.5.4-cp313-cp313-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 1.5 MB/s  0:00:08
+Installing collected packages: torchaudio, mpmath, typing-extensions, sympy, setuptools, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-2.5.4 pillow-13.0.0 setuptools-78.1.0 sympy-1.14.0 torch-2.14.0+cu130 torchaudio-2.11.0+cu130 torchvision-0.29.0+cu130 typing-extensions-4.16.0

@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "D:\learning\interview_prep\projects\AgentPostTrain\scripts\sample_completion.py", line 145, in main
+    rows, batch_logs = sample_tasks(engine, tasks, episodes, temperature=args.temperature,
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                batch_size=args.batch_size, max_new_tokens=args.max_new_tokens, memory_mode=args.memory_mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\AgentPostTrain\scripts\sample_completion.py", line 68, in sample_tasks
+    outputs = engine.generate(messages, temperature=temperature, max_new_tokens=max_new_tokens)
+  File "D:\learning\interview_prep\projects\AgentPostTrain\src\agentposttrain\local_vllm.py", line 107, in generate
+    with ThreadPoolExecutor(max_workers=len(prepared)) as pool:outputs=list(pool.map(one,prepared))
+                                                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\learning\interview_prep\projects\AgentPostTrain\src\agentposttrain\local_vllm.py", line 88, in one
+    response=self._http('/generate',body)
+  File "D:\learning\interview_prep\projects\AgentPostTrain\src\agentposttrain\local_vllm.py", line 68, in _http
+    raise BackendError('LOCAL_HTTP_ERROR') from None
+agentposttrain.inference.BackendError: LOCAL_HTTP_ERROR

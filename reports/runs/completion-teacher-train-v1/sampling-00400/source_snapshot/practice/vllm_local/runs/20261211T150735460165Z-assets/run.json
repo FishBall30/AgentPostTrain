@@ -1,0 +1,86 @@
+{
+  "started_at": "2026-12-11T15:07:35.461902+00:00",
+  "stage": "assets",
+  "source_sha256": "9b3739ce409d390dc2e452c7cb5f1ef84dbe12f930c6c154007e2f58f6a8c6a1",
+  "steps": [
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-c",
+        "import sys; assert sys.version_info[:3] == (3,13,14); print(sys.version)"
+      ],
+      "started_at": "2026-12-11T15:09:24.749873+00:00",
+      "stdout": "python-identity.stdout.txt",
+      "stderr": "python-identity.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:09:24.804022+00:00",
+      "elapsed_seconds": 0.05419880000408739,
+      "stdout_sha256": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "download_events": [
+    {
+      "asset": "python.3.13.14.nupkg",
+      "action": "verified_range_download",
+      "at": "2026-12-11T15:07:38.120238+00:00",
+      "exit_code": 0,
+      "record": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T150735474518Z-range-python.3.13.14.nupkg\\run.json",
+      "range_helper_sha256": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904"
+    },
+    {
+      "asset": "get-pip.py",
+      "attempt": 1,
+      "offset": 0,
+      "status": 200,
+      "at": "2026-12-11T15:07:44.545544+00:00"
+    },
+    {
+      "asset": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "action": "verified_range_download",
+      "at": "2026-12-11T15:09:16.956980+00:00",
+      "exit_code": 0,
+      "record": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T150744548244Z-range-vllm-0.34.0-cp313-cp313-win_amd64.whl\\run.json",
+      "range_helper_sha256": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904"
+    },
+    {
+      "asset": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "attempt": 1,
+      "offset": 0,
+      "status": 200,
+      "at": "2026-12-11T15:09:24.070759+00:00"
+    }
+  ],
+  "status": "completed",
+  "community_build": true,
+  "official_linux_vllm": false,
+  "gpu_used": false,
+  "asset_manifest": [
+    {
+      "name": "python.3.13.14.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.14/python.3.13.14.nupkg",
+      "size": 14345376,
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c"
+    },
+    {
+      "name": "get-pip.py",
+      "url": "https://raw.githubusercontent.com/pypa/get-pip/5e84c8360eaf92009551b3eec69d734137f31cec/public/get-pip.py",
+      "size": 2226848,
+      "sha256": "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+    },
+    {
+      "name": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "size": 163637104,
+      "sha256": "d50542112c9a9872664cc07870d73ee7ee1d11d8690c1213ba77d35f1141a555"
+    },
+    {
+      "name": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/multi_turboquant-0.1.0-py3-none-any.whl",
+      "size": 136429,
+      "sha256": "5b310e05904b588539d9a8e3374dfa6c160f025f9c2099ba5c7877c79b2fa149"
+    }
+  ],
+  "completed_at": "2026-12-11T15:09:24.804833+00:00",
+  "source_unchanged": true
+}

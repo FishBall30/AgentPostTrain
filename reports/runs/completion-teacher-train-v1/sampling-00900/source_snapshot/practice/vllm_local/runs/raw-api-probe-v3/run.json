@@ -1,0 +1,334 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T15:53:04.578676+00:00",
+  "source_sha256": {
+    "serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "record_raw_probe.py": "a07ecf2e5f701d516b77dfe54acf38bcf36083044acc108ab8b2fd4d1c141074",
+    "vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e"
+  },
+  "scope": "4 actual raw-token API requests; not Agent task accuracy",
+  "calls": [
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只输出一个 JSON 对象，包含编号和一条简短建议，不要解释。"
+          },
+          {
+            "role": "user",
+            "content": "编号 0，请给出一条工具调用超时后的处理建议。"
+          }
+        ],
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "seed": 20261211
+      },
+      "response": {
+        "request_id": "raw-a714f353b61a41ecad68dcd60f936fe8",
+        "output_ids": [
+          515,
+          220,
+          330,
+          15,
+          788,
+          330,
+          102618,
+          100649,
+          71304,
+          13343,
+          20450,
+          57191,
+          103983,
+          46100,
+          102111,
+          698,
+          92,
+          151645
+        ],
+        "prompt_ids_sha256": "c9f2682f6770a7ab374bc156e4e854c93708d608e292288c98fbe79863038be4",
+        "raw_text": "{\n  \"0\": \"适当增加超时时间或优化代码性能\"\n}<|im_end|>",
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "input_tokens": 46,
+        "output_tokens": 18,
+        "seed": 20261211,
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "server_elapsed_seconds": 1.2275137999968138,
+        "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+        "identity_sha256": "8ddec1e60398c9df7e942e868045cc897b91fa4033d5109df65f66385cfb305d"
+      },
+      "independent_prompt_and_raw_decode_verified": true,
+      "client_seconds": 1.2905238999810535,
+      "success": true
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只输出一个 JSON 对象，包含编号和一条简短建议，不要解释。"
+          },
+          {
+            "role": "user",
+            "content": "编号 1，请给出一条工具调用超时后的处理建议。"
+          }
+        ],
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "seed": 20261212
+      },
+      "response": {
+        "request_id": "raw-d438f5390ba54eaa9c31490f05b84e75",
+        "output_ids": [
+          4913,
+          72640,
+          788,
+          16,
+          1335,
+          101898,
+          3252,
+          100649,
+          71304,
+          13343,
+          29258,
+          41321,
+          100674,
+          90395,
+          103983,
+          102011,
+          102111,
+          23031,
+          101940,
+          71304,
+          13343,
+          99726,
+          9207,
+          151645
+        ],
+        "prompt_ids_sha256": "3106aa178d65c9a01a789221c5f28be43cc1c9292246b1a882192c6f06b85d7b",
+        "raw_text": "{\"编号\":1,\"建议\":\"增加超时重试机制，并优化工具性能以减少超时发生\"}<|im_end|>",
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "input_tokens": 46,
+        "output_tokens": 24,
+        "seed": 20261212,
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "server_elapsed_seconds": 5.599436100019375,
+        "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+        "identity_sha256": "8ddec1e60398c9df7e942e868045cc897b91fa4033d5109df65f66385cfb305d"
+      },
+      "independent_prompt_and_raw_decode_verified": true,
+      "client_seconds": 5.653276299999561,
+      "success": true
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只输出一个 JSON 对象，包含编号和一条简短建议，不要解释。"
+          },
+          {
+            "role": "user",
+            "content": "编号 2，请给出一条工具调用超时后的处理建议。"
+          }
+        ],
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "seed": 20261213
+      },
+      "response": {
+        "request_id": "raw-43fd09f004f04e9c9dd22670f4be9a9b",
+        "output_ids": [
+          515,
+          220,
+          330,
+          17,
+          788,
+          330,
+          100649,
+          71304,
+          13343,
+          20450,
+          57191,
+          103983,
+          46100,
+          102111,
+          698,
+          92,
+          151645
+        ],
+        "prompt_ids_sha256": "e38afb261596ed9b634096de01eeddf828fcf3d5598a41ede2be6ca878972e3b",
+        "raw_text": "{\n  \"2\": \"增加超时时间或优化代码性能\"\n}<|im_end|>",
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "input_tokens": 46,
+        "output_tokens": 17,
+        "seed": 20261213,
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "server_elapsed_seconds": 1.160924600000726,
+        "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+        "identity_sha256": "8ddec1e60398c9df7e942e868045cc897b91fa4033d5109df65f66385cfb305d"
+      },
+      "independent_prompt_and_raw_decode_verified": true,
+      "client_seconds": 1.2414568999956828,
+      "success": true
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只输出一个 JSON 对象，包含编号和一条简短建议，不要解释。"
+          },
+          {
+            "role": "user",
+            "content": "编号 3，请给出一条工具调用超时后的处理建议。"
+          }
+        ],
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "seed": 20261214
+      },
+      "response": {
+        "request_id": "raw-1c235911a7124fe596505e78f8747ca2",
+        "output_ids": [
+          4913,
+          307,
+          788,
+          18,
+          1335,
+          101898,
+          3252,
+          100649,
+          71304,
+          13343,
+          29258,
+          41321,
+          100674,
+          90395,
+          103983,
+          46100,
+          23031,
+          101940,
+          75117,
+          20450,
+          9207,
+          151645
+        ],
+        "prompt_ids_sha256": "02c5df9d3a866897c7cbb97eeb5cf446091228405d48ff283e94cff42777f6af",
+        "raw_text": "{\"id\":3,\"建议\":\"增加超时重试机制，并优化代码以减少执行时间\"}<|im_end|>",
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "input_tokens": 46,
+        "output_tokens": 22,
+        "seed": 20261214,
+        "temperature": 0.8,
+        "max_new_tokens": 64,
+        "server_elapsed_seconds": 1.1570155000081286,
+        "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+        "identity_sha256": "8ddec1e60398c9df7e942e868045cc897b91fa4033d5109df65f66385cfb305d"
+      },
+      "independent_prompt_and_raw_decode_verified": true,
+      "client_seconds": 1.5121461000235286,
+      "success": true
+    }
+  ],
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\serve_raw.py",
+    "--model",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b",
+    "--manifest",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\data\\manifests\\completion_qwen7b.json",
+    "--identity-output",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\raw-api-probe-v3\\server_identity.json",
+    "--port",
+    "18732"
+  ],
+  "server_pid": 43624,
+  "identity": {
+    "status": "ready",
+    "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+    "assets": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "files_sha256": {
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "README.md": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+        "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+        "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+        "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+        "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+        "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "manifest_sha256": "523491d7ab61aa8a1a879e2765a6e4f5ace4929d6c6b37f2d6d27de97740d0b3",
+    "max_context": 4096,
+    "adapter_files_sha256": {},
+    "quantization": "NF4 double quantization via official vllm-bnb-plugin",
+    "compute_dtype": "bfloat16",
+    "sampling": {
+      "top_p": 0.95,
+      "top_k": 20,
+      "repetition_penalty": 1.05,
+      "temperature_and_seed": "explicit per request",
+      "skip_special_tokens": false,
+      "json_repair": false,
+      "structured_decoding": false
+    },
+    "template": "official apply_chat_template(tokenize=True, add_generation_prompt=True)",
+    "source_sha256": {
+      "serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+      "raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+      "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+      "vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+      "vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e"
+    },
+    "packages": {
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "transformers": "5.22.2",
+      "vllm-bnb-plugin": "0.0.3",
+      "bitsandbytes": "0.50.2"
+    },
+    "prefix_caching": false,
+    "memory_fraction": 0.75,
+    "max_num_seqs": 4,
+    "official_linux": false,
+    "identity_sha256": "8ddec1e60398c9df7e942e868045cc897b91fa4033d5109df65f66385cfb305d"
+  },
+  "startup_seconds": 73.2422231999808,
+  "exit_code": 0,
+  "cleanup_owned_pids": [
+    45700,
+    43624
+  ],
+  "server_exit_after_cleanup": 15,
+  "finished_at": "2026-12-11T15:54:30.763022+00:00",
+  "source_unchanged": true,
+  "artifact_sha256": {
+    "server.stderr.txt": "5e69910f19924944460382761da54fb10798c78944fb8dcf71912adcd5a33de4",
+    "server.stdout.txt": "9ea557e415abb47f9e2542e25517f9ee2e45e2405d97230fd60a87c63370b1d3",
+    "server_identity.json": "bf16802f39259ba57b98eaf8c5314ae52bcca105e0d13130db3f78865c6bfc0c",
+    "source_snapshot/raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "source_snapshot/record_raw_probe.py": "a07ecf2e5f701d516b77dfe54acf38bcf36083044acc108ab8b2fd4d1c141074",
+    "source_snapshot/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "source_snapshot/serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa"
+  }
+}

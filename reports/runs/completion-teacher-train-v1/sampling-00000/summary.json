@@ -1,0 +1,558 @@
+{
+  "overall": {
+    "episodes": 100,
+    "strict_pass_at_1": {
+      "numerator": 40,
+      "denominator": 100,
+      "value": 0.4,
+      "undefined_reason": null
+    },
+    "action_schema_rate": {
+      "numerator": 280,
+      "denominator": 307,
+      "value": 0.9120521172638436,
+      "undefined_reason": null
+    },
+    "tool_schema_rate": {
+      "numerator": 209,
+      "denominator": 227,
+      "value": 0.920704845814978,
+      "undefined_reason": null
+    },
+    "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+    "unfounded_argument_rate": {
+      "numerator": 15,
+      "denominator": 209,
+      "value": 0.07177033492822966,
+      "undefined_reason": null
+    },
+    "plan_milestone_rate": {
+      "numerator": 183,
+      "denominator": 323,
+      "value": 0.56656346749226,
+      "undefined_reason": null
+    },
+    "actual_tool_calls": 194,
+    "actual_model_turns": 307,
+    "episodes_with_memory_eviction": 0,
+    "episodes_with_summary_injection": 0,
+    "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+  },
+  "by_family": {
+    "cancel_missing_order": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 8,
+        "value": 0.125,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 10,
+        "denominator": 17,
+        "value": 0.5882352941176471,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 3,
+        "denominator": 24,
+        "value": 0.125,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 3,
+      "actual_model_turns": 17,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "cancel_notify": {
+      "episodes": 7,
+      "strict_pass_at_1": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 32,
+        "denominator": 32,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 25,
+        "denominator": 25,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 25,
+        "denominator": 28,
+        "value": 0.8928571428571429,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 25,
+      "actual_model_turns": 32,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "change_confirm": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 4,
+        "denominator": 8,
+        "value": 0.5,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 40,
+        "denominator": 44,
+        "value": 0.9090909090909091,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 36,
+        "denominator": 40,
+        "value": 0.9,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 36,
+        "denominator": 48,
+        "value": 0.75,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 36,
+      "actual_model_turns": 44,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "change_notify": {
+      "episodes": 7,
+      "strict_pass_at_1": {
+        "numerator": 5,
+        "denominator": 7,
+        "value": 0.7142857142857143,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 51,
+        "denominator": 52,
+        "value": 0.9807692307692307,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 45,
+        "denominator": 46,
+        "value": 0.9782608695652174,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 45,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 45,
+        "denominator": 49,
+        "value": 0.9183673469387755,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 45,
+      "actual_model_turns": 52,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "intent_switch": {
+      "episodes": 7,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 24,
+        "denominator": 25,
+        "value": 0.96,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 18,
+        "denominator": 19,
+        "value": 0.9473684210526315,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 18,
+        "denominator": 28,
+        "value": 0.6428571428571429,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 18,
+      "actual_model_turns": 25,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "missing_order": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 31,
+        "denominator": 33,
+        "value": 0.9393939393939394,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 18,
+        "denominator": 19,
+        "value": 0.9473684210526315,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 13,
+        "denominator": 24,
+        "value": 0.5416666666666666,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 18,
+      "actual_model_turns": 33,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "missing_quantity": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 0,
+      "actual_model_turns": 8,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "missing_target": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 0,
+      "actual_model_turns": 8,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "order": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 14,
+        "denominator": 15,
+        "value": 0.9333333333333333,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 7,
+      "actual_model_turns": 15,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "payment": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 1,
+        "denominator": 8,
+        "value": 0.125,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 6,
+        "denominator": 9,
+        "value": 0.6666666666666666,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 1,
+        "denominator": 8,
+        "value": 0.125,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 1,
+      "actual_model_turns": 9,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "product": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 10,
+        "denominator": 13,
+        "value": 0.7692307692307693,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 5,
+      "actual_model_turns": 13,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "recovery": {
+      "episodes": 7,
+      "strict_pass_at_1": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 31,
+        "denominator": 35,
+        "value": 0.8857142857142857,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 28,
+        "denominator": 32,
+        "value": 0.875,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 22,
+        "denominator": 42,
+        "value": 0.5238095238095238,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 28,
+      "actual_model_turns": 35,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    },
+    "shipping": {
+      "episodes": 8,
+      "strict_pass_at_1": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "action_schema_rate": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "tool_schema_denominator_scope": "only outputs whose parsed kind is tool; action_schema_rate also counts invalid kinds and malformed JSON",
+      "unfounded_argument_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0,
+        "undefined_reason": null
+      },
+      "plan_milestone_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "undefined_reason": null
+      },
+      "actual_tool_calls": 8,
+      "actual_model_turns": 16,
+      "episodes_with_memory_eviction": 0,
+      "episodes_with_summary_injection": 0,
+      "ast_note": "strict JSON action structure and typed tool arguments; not arbitrary program AST semantics"
+    }
+  },
+  "stop_reasons": {
+    "final": 55,
+    "INVALID_ACTION_KIND": 9,
+    "UNGROUNDED_ARGUMENT": 15,
+    "INVALID_ARGUMENT": 18,
+    "ASKED_KNOWN_OR_UNAVAILABLE_SLOT": 3
+  },
+  "cleaning_not_applied_to_evaluation_denominator": true
+}

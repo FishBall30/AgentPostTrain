@@ -1,0 +1,96 @@
+{
+  "started_at": "2026-12-11T15:14:24.566339+00:00",
+  "stage": "install",
+  "source_sha256": "37bb52c09c9d7c2b82ef0da33ee77c1c0366a1b00c927caa75cbb27a4c1c7023",
+  "steps": [
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-c",
+        "import sys; assert sys.version_info[:3] == (3,13,14); print(sys.version)"
+      ],
+      "started_at": "2026-12-11T15:14:24.669022+00:00",
+      "stdout": "python-identity.stdout.txt",
+      "stderr": "python-identity.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:14:24.702639+00:00",
+      "elapsed_seconds": 0.03364280000096187,
+      "stdout_sha256": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "download_events": [
+    {
+      "asset": "python.3.13.14.nupkg",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:14:24.579697+00:00",
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c"
+    },
+    {
+      "asset": "get-pip.py",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:14:24.581807+00:00",
+      "sha256": "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+    },
+    {
+      "asset": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:14:24.667878+00:00",
+      "sha256": "d50542112c9a9872664cc07870d73ee7ee1d11d8690c1213ba77d35f1141a555"
+    },
+    {
+      "asset": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "action": "verified_existing",
+      "at": "2026-12-11T15:14:24.668518+00:00",
+      "sha256": "5b310e05904b588539d9a8e3374dfa6c160f025f9c2099ba5c7877c79b2fa149"
+    },
+    {
+      "asset": "torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+      "action": "verified_range_download",
+      "at": "2026-12-11T15:17:16.649481+00:00",
+      "exit_code": 1,
+      "record": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T151424714136Z-range-torch-2.14.0+cu130-cp313-cp313-win_amd64.whl\\run.json",
+      "range_helper_sha256": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904"
+    }
+  ],
+  "status": "failed",
+  "community_build": true,
+  "official_linux_vllm": false,
+  "gpu_used": false,
+  "asset_manifest": [
+    {
+      "name": "python.3.13.14.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.14/python.3.13.14.nupkg",
+      "size": 14345376,
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c"
+    },
+    {
+      "name": "get-pip.py",
+      "url": "https://raw.githubusercontent.com/pypa/get-pip/5e84c8360eaf92009551b3eec69d734137f31cec/public/get-pip.py",
+      "size": 2226848,
+      "sha256": "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+    },
+    {
+      "name": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "size": 163637104,
+      "sha256": "d50542112c9a9872664cc07870d73ee7ee1d11d8690c1213ba77d35f1141a555"
+    },
+    {
+      "name": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/multi_turboquant-0.1.0-py3-none-any.whl",
+      "size": 136429,
+      "sha256": "5b310e05904b588539d9a8e3374dfa6c160f025f9c2099ba5c7877c79b2fa149"
+    }
+  ],
+  "torch_asset": {
+    "name": "torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+    "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp313-cp313-win_amd64.whl",
+    "size": 1990601610,
+    "sha256": "a980c9af25fbe3f5d8cf3880dd66628bcb45ad5aaf82ee380fd04f35d5e2e96b",
+    "source": "https://download.pytorch.org/whl/cu130/torch/"
+  },
+  "error": "RuntimeError: Range download failed; original chunk evidence retained: torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+  "completed_at": "2026-12-11T15:17:16.650477+00:00",
+  "source_unchanged": true
+}

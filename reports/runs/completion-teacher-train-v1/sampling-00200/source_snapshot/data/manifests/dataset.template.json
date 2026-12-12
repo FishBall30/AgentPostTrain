@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "is_template": true,
+  "dataset_id": null,
+  "source_url": null,
+  "revision": null,
+  "license": null,
+  "data_origin": null,
+  "fields": {},
+  "units_and_coordinates": {},
+  "split_policy": null,
+  "split_ids_path": null,
+  "files": [],
+  "retrieval_or_rebuild_instructions": null,
+  "limitations": []
+}

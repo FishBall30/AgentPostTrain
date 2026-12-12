@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "scope": "frozen before actual task SFT; synthetic shared skill families, not unseen semantic generalization",
+  "tasks": {
+    "train": {
+      "count": 1500,
+      "sha256": "7a400b3d6854b002ab429a27a270fbb811341ef221ba0f7f0dcc2b9cc2efeffa"
+    },
+    "validation": {
+      "count": 100,
+      "sha256": "294191b30638b4c59bef8c1aec2350ad6c6360ad85b321239afa17d0e8f0ba13"
+    },
+    "test": {
+      "count": 200,
+      "sha256": "b4589048d433ee87d4b62b092d56039e61bce4596ca16b81d3ebeaf845434de5"
+    }
+  },
+  "framework": {
+    "split": "validation",
+    "count": 26,
+    "sha256": "2d453b12c91a3d1bbb10cf26ac21799be5d54ba10c6145ddc7c20c63c8beb9d7",
+    "selection_allowed": false
+  },
+  "general_anchors": {
+    "count": 24,
+    "sha256": "55cda512c6917ed7e5cd5b3dc604a5e44906fcb82c4844bdfb88614059f97a73",
+    "selection_allowed": false
+  },
+  "sft_selection": "minimum common validation causal loss; ties smaller rank then smaller learning rate",
+  "dpo_selection": "within beta min preference validation loss; across beta full 100 validation strict success, ties beta 0.1",
+  "teacher": {
+    "temperature": 0.7,
+    "max_new_tokens": 256,
+    "memory_mode": "full",
+    "backend": "community Windows vLLM raw token",
+    "prefix_caching": true
+  },
+  "final_evaluation": {
+    "temperature": 0.0,
+    "max_new_tokens": 256,
+    "memory_mode": "full",
+    "test_count": 200,
+    "backend": "community Windows vLLM raw token",
+    "prefix_caching": true
+  }
+}

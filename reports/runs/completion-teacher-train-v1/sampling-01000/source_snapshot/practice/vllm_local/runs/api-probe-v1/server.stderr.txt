@@ -1,0 +1,83 @@
+W1211 23:30:53.851000 33264 runtime\Lib\site-packages\torch\_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 23:30:53.852000 33264 runtime\Lib\site-packages\torch\_library\opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 23:30:53.853000 33264 runtime\Lib\site-packages\torch\_library\opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\model_executor\model_loader\weight_utils.py:1238: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  cpu_u8 = torch.from_numpy(byte_slice)
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.66s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.66s/it]
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\serve_probe.py", line 54, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\serve_probe.py", line 45, in main
+[rank0]:     llm=LLM(model=str(args.model.resolve()),dtype='float16',trust_remote_code=False,
+[rank0]:         gpu_memory_utilization=args.memory,max_model_len=args.context,max_num_seqs=args.max_seqs,
+[rank0]:         max_num_batched_tokens=args.context,enforce_eager=True,enable_prefix_caching=False,
+[rank0]:         attention_config=AttentionConfig(backend='TRITON_ATTN'),seed=20261211)
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\entrypoints\llm.py", line 352, in __init__
+[rank0]:     self.llm_engine = LLMEngine.from_engine_args(
+[rank0]:                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\engine\llm_engine.py", line 191, in from_engine_args
+[rank0]:     return cls(
+[rank0]:         vllm_config=vllm_config,
+[rank0]:     ...<4 lines>...
+[rank0]:         multiprocess_mode=enable_multiprocessing,
+[rank0]:     )
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\engine\llm_engine.py", line 116, in __init__
+[rank0]:     self.engine_core = EngineCoreClient.make_client(
+[rank0]:                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         multiprocess_mode=multiprocess_mode,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     ...<4 lines>...
+[rank0]:         renderer=renderer,
+[rank0]:         ^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\engine\core_client.py", line 145, in make_client
+[rank0]:     return InprocClient(vllm_config, executor_class, log_stats)
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\engine\core_client.py", line 416, in __init__
+[rank0]:     self.engine_core = EngineCore(
+[rank0]:                        ~~~~~~~~~~^
+[rank0]:         vllm_config,
+[rank0]:         ^^^^^^^^^^^^
+[rank0]:     ...<2 lines>...
+[rank0]:         executor_fail_callback=executor_fail_callback,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\engine\core.py", line 164, in __init__
+[rank0]:     self.model_executor = executor_class(vllm_config)
+[rank0]:                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\tracing\otel.py", line 175, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\executor\abstract.py", line 121, in __init__
+[rank0]:     self._init_executor()
+[rank0]:     ~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\executor\uniproc_executor.py", line 74, in _init_executor
+[rank0]:     self.driver_worker.load_model()
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\worker\gpu_worker.py", line 603, in load_model
+[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\worker\gpu\model_runner.py", line 513, in load_model
+[rank0]:     self.sampler = Sampler(**sampler_kwargs)
+[rank0]:                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\worker\gpu\sample\sampler.py", line 92, in __init__
+[rank0]:     not return_sampling_mask and flashinfer_sampler_supported()
+[rank0]:                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\v1\sample\ops\topk_topp_sampler.py", line 88, in flashinfer_sampler_supported
+[rank0]:     if not envs.VLLM_USE_FLASHINFER_SAMPLER:
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\envs.py", line 2457, in __getattr__
+[rank0]:     return environment_variables[name]()
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\envs.py", line 945, in <lambda>
+[rank0]:     bool(int(os.environ["VLLM_USE_FLASHINFER_SAMPLER"]))
+[rank0]:          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: ValueError: invalid literal for int() with base 10: 'False'

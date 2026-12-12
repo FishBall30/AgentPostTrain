@@ -1,0 +1,1 @@
+{"step": 18, "epoch": 3, "evaluation_loss": 0.5796312263547019, "resumed": false}

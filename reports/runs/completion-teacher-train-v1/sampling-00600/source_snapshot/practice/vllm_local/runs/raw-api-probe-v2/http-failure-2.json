@@ -1,0 +1,20 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "只输出一个 JSON 对象，包含编号和一条简短建议，不要解释。"
+      },
+      {
+        "role": "user",
+        "content": "编号 2，请给出一条工具调用超时后的处理建议。"
+      }
+    ],
+    "temperature": 0.8,
+    "max_new_tokens": 64,
+    "seed": 20261213
+  },
+  "http_status": 500,
+  "body": "{\"detail\":\"invalid tokenizer result\"}",
+  "success": false
+}

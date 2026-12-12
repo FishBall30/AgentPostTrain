@@ -1,0 +1,82 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T15:38:01.043581+00:00",
+  "source_sha256": "e8148f6a629d92d6c25b91c06bfd648b16a34fbd5f53192466f1fec98d217b84",
+  "steps": [
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--require-hashes",
+        "--no-deps",
+        "-r",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T153801041395Z-bnb-install\\requirements.txt",
+        "--report",
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T153801041395Z-bnb-install\\pip-install.json",
+        "--no-warn-script-location"
+      ],
+      "started_at": "2026-12-11T15:38:01.044709+00:00",
+      "stdout": "install.stdout.txt",
+      "stderr": "install.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:38:04.020516+00:00",
+      "elapsed_seconds": 2.97586279999814,
+      "stdout_sha256": "e0ae007a2a134ffd2c15087498e75bf321d9c00497e25cf437f66291316f75a1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-12-11T15:38:04.022331+00:00",
+      "stdout": "pip-check.stdout.txt",
+      "stderr": "pip-check.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:38:04.765014+00:00",
+      "elapsed_seconds": 0.7427023999916855,
+      "stdout_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "started_at": "2026-12-11T15:38:04.765704+00:00",
+      "stdout": "freeze.stdout.txt",
+      "stderr": "freeze.stderr.txt",
+      "exit_code": 0,
+      "completed_at": "2026-12-11T15:38:05.185857+00:00",
+      "elapsed_seconds": 0.4201765999896452,
+      "stdout_sha256": "e7043c8167d0b779d604627bad79edd79474b39966f44c733bac82c93425d567",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "official_plugin_docs": "https://docs.vllm.ai/en/stable/features/quantization/bnb/",
+  "dependency_policy": "prior actual pip dry-run; only these two new packages; pip check afterwards",
+  "gpu_used": false,
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:38:05.186507+00:00",
+  "source_unchanged": true,
+  "artifacts_sha256": {
+    "freeze.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freeze.stdout.txt": "e7043c8167d0b779d604627bad79edd79474b39966f44c733bac82c93425d567",
+    "install.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "install.stdout.txt": "e0ae007a2a134ffd2c15087498e75bf321d9c00497e25cf437f66291316f75a1",
+    "install_bnb.py": "e8148f6a629d92d6c25b91c06bfd648b16a34fbd5f53192466f1fec98d217b84",
+    "pip-check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pip-check.stdout.txt": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "pip-install.json": "037cc9ccddcade17f80bb674a4706c8af1a2e2206b363fa978e2a1c5ac4d6806",
+    "prepare.executed.py": "7a8e9e7373ca9f51c5c15d0309471a4586dc8235dd032d7861ebc4f65e73134c",
+    "prior-dry-run.json": "4e4744f2ba7dc627218c38805af0d89690f693c88feea570475cfdd0fc876638",
+    "requirements.txt": "856cdf2f3c655f6919083a6a5f43f27460cd8310fe472b633c8f75b7fb8a736b"
+  }
+}

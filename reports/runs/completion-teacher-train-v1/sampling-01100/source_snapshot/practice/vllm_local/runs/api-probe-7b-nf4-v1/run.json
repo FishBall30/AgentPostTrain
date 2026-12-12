@@ -1,0 +1,1294 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-11T15:40:27.989524+00:00",
+  "model_directory": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b",
+  "input_sha256": {
+    "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+  },
+  "source_sha256": {
+    "serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "record_probe.py": "42b108475fa4df67c94a85331dfeea84d3792d62d9e5f497efcdd163515f09c8",
+    "vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e"
+  },
+  "community_windows_vllm": true,
+  "official_linux_deployment": false,
+  "scope": "bounded local API/runtime probe; not Agent task-success evaluation",
+  "environment": {
+    "torch": "2.14.0+cu130",
+    "vllm": "0.34.0",
+    "transformers": "5.22.2",
+    "triton-windows": "3.8.0.post29"
+  },
+  "prefix_caching": false,
+  "quantization": "bitsandbytes",
+  "adapter": null,
+  "dtype": "bfloat16",
+  "adapter_sha256": {},
+  "memory_fraction": 0.75,
+  "max_context": 4096,
+  "startup_budget_seconds": 240,
+  "responses": [
+    {
+      "concurrency": 1,
+      "requests": 16,
+      "wall_seconds": 39.75909720000345,
+      "completion_tokens": 1024,
+      "output_tokens_per_second": 25.755111964662795,
+      "p50_seconds": 2.4929393499915022,
+      "p99_nearest_rank_seconds": 2.62424760000431,
+      "p99_note": "16 samples only: nearest-rank P99 equals maximum; not production tail-latency evidence",
+      "raw_responses": [
+        {
+          "index": 0,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 0。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-4929f695cea6",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，是因为直接使用幂等键重试可能会导致重复处理，从而引发数据不一致或其他错误。幂等操作设计的初衷是确保即使多次执行同一操作，结果也只会有一次有效结果，但前提是该操作已经成功执行"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.2399404000025243
+        },
+        {
+          "index": 1,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 1。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-35358523a454",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.3242508999828715
+        },
+        {
+          "index": 2,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 2。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-5ff791eac5e6",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.5742401000170503
+        },
+        {
+          "index": 3,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 3。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-e8908d88bcef",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.62424760000431
+        },
+        {
+          "index": 4,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 4。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-43891b65f01a",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，从而引发数据不一致或其他逻辑错误。\n\n2. **检查状态**"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.5619905999919865
+        },
+        {
+          "index": 5,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 5。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-27ea816e3bff",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.4858499000256415
+        },
+        {
+          "index": 6,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 6。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-dd6f6e119bb7",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.549168199999258
+        },
+        {
+          "index": 7,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 7。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-2a383e6d6bfc",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "在工具调用出现超时后，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果工具调用超时是因为网络问题或系统暂时不可用，而实际请求已经成功处理并返回了结果，此时立即重"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.4669613000005484
+        },
+        {
+          "index": 8,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 8。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-0b53cf7f42cc",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果工具调用超时是因为网络问题或系统暂时不可用，而实际操作已经成功完成，立即重试可能会导致重复处理，"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.550570499995956
+        },
+        {
+          "index": 9,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 9。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-2f6e52d81d91",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.5665123000217136
+        },
+        {
+          "index": 10,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 10。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-e6297e4b70cf",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.4549625999934506
+        },
+        {
+          "index": 11,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 11。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-4b9c94b5c655",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.3636319000215735
+        },
+        {
+          "index": 12,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 12。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-94509ba3bf35",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多业务场景中是不允许的，比如扣款、转账"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.565389600000344
+        },
+        {
+          "index": 13,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 13。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-18067a2273c8",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.4923101000022143
+        },
+        {
+          "index": 14,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 14。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-be217b47e19f",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.443316099990625
+        },
+        {
+          "index": 15,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 15。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-258ef4aa272d",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.49356859998079
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 16,
+      "wall_seconds": 10.75638100001379,
+      "completion_tokens": 1024,
+      "output_tokens_per_second": 95.1993054168207,
+      "p50_seconds": 2.6319689499941887,
+      "p99_nearest_rank_seconds": 3.0198539000120945,
+      "p99_note": "16 samples only: nearest-rank P99 equals maximum; not production tail-latency evidence",
+      "raw_responses": [
+        {
+          "index": 0,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 0。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-c80e6e2bb1e0",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，是因为直接使用幂等键重试可能会导致重复处理。幂等操作是指无论执行多少次，结果都是一样的，但前提是该操作已经至少执行了一次。如果在确认之前就重试，可能会对已经处理过的"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 3.0198539000120945
+        },
+        {
+          "index": 1,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 1。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-22a3886bdba6",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.9943586999725085
+        },
+        {
+          "index": 2,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 2。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-1851109cae17",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.9724026000185404
+        },
+        {
+          "index": 3,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 3。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-b04016cd42d1",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.9847967000096105
+        },
+        {
+          "index": 4,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 4。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-ff7a66ac3488",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，从而引发数据不一致或其他逻辑错误。\n\n2. **检查状态**"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.6455958999868017
+        },
+        {
+          "index": 5,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 5。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-270d7b0542bf",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，从而引发数据不一致或其他逻辑错误。\n\n2. **检查状态**"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.6830235999950673
+        },
+        {
+          "index": 6,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 6。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-281441535c55",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.658663999987766
+        },
+        {
+          "index": 7,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 7。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-024378691e1d",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "在工具调用出现超时后，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果工具调用超时是因为网络问题或系统暂时不可用，而实际操作已经成功完成，立即重试可能会导致重复处理"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.685299600008875
+        },
+        {
+          "index": 8,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 8。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-be7b6fdcbe4f",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.4178263999929186
+        },
+        {
+          "index": 9,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 9。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-035bca4eaca1",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多业务场景中是不允许的，比如转账、订单确认"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 66,
+              "total_tokens": 130
+            }
+          },
+          "latency_seconds": 2.4857658999972045
+        },
+        {
+          "index": 10,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 10。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-3402510df3df",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，从而引发数据不一致或其他逻辑错误。\n\n2. **检查状态**"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.459230900014518
+        },
+        {
+          "index": 11,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 11。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-419b69ae4c54",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.4319455999939237
+        },
+        {
+          "index": 12,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 12。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-554fa5ce3a80",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.6060852000082377
+        },
+        {
+          "index": 13,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 13。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-e2cd56bcfcd1",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.618342000001576
+        },
+        {
+          "index": 14,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 14。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-cb5c027605f4",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多场景下是不允许的，比如银行转账等金融交易"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.6179391000187024
+        },
+        {
+          "index": 15,
+          "request": {
+            "model": "portfolio-local-qwen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "编号 15。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64,
+            "stream": false
+          },
+          "response": {
+            "id": "chatcmpl-b33acbfaab85",
+            "object": "chat.completion",
+            "model": "portfolio-local-qwen",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，这在很多业务场景中是不允许的，比如转账、订单确认"
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 67,
+              "total_tokens": 131
+            }
+          },
+          "latency_seconds": 2.5918117000255734
+        }
+      ]
+    }
+  ],
+  "argv": [
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+    "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\serve_probe.py",
+    "--model",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b",
+    "--port",
+    "18731",
+    "--quantization",
+    "bitsandbytes",
+    "--dtype",
+    "bfloat16",
+    "--memory",
+    "0.75",
+    "--context",
+    "4096"
+  ],
+  "server_pid": 35656,
+  "models_response": {
+    "object": "list",
+    "data": [
+      {
+        "id": "portfolio-local-qwen",
+        "object": "model",
+        "owned_by": "vllm"
+      }
+    ]
+  },
+  "startup_seconds": 57.19583599999896,
+  "warmup": {
+    "index": -1,
+    "request": {
+      "model": "portfolio-local-qwen",
+      "messages": [
+        {
+          "role": "user",
+          "content": "编号 -1。请用简短中文说明：工具调用出现超时后，为什么要先确认是否已经提交，而不能立即换一个幂等键重试？"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 64,
+      "stream": false
+    },
+    "response": {
+      "id": "chatcmpl-ee00849718b6",
+      "object": "chat.completion",
+      "model": "portfolio-local-qwen",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "当工具调用出现超时时，先确认是否已经提交，而不是立即换一个幂等键重试的原因是：\n\n1. **避免重复处理**：如果直接重试，可能会导致已经处理过的事务被重复处理，从而引发数据不一致或其他逻辑错误。\n\n2. **检查状态**"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 66,
+        "total_tokens": 130
+      }
+    },
+    "latency_seconds": 3.271025900001405
+  },
+  "cleanup_owned_pids": [
+    41300,
+    35656
+  ],
+  "server_exit_code_after_cleanup": 15,
+  "finished_at": "2026-12-11T15:42:19.239779+00:00",
+  "source_unchanged": true,
+  "model_inputs_unchanged": true,
+  "adapter_inputs_unchanged": true,
+  "artifact_sha256": {
+    "server.stderr.txt": "001bb82db5691e560899f883370000d087e7e5a72feed6b5c655e693bb58c79a",
+    "server.stdout.txt": "e7d12ab8434a7e686920b0832f542057c150b9ab7821883253acc52e21a066fe",
+    "source_snapshot/record_probe.py": "42b108475fa4df67c94a85331dfeea84d3792d62d9e5f497efcdd163515f09c8",
+    "source_snapshot/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "asset": "python.3.13.14.nupkg",
+  "attempts_sha256": "8d14a0fac7531c09fbb21d590829b294d366ef77c16c00fbf3fe0aab26456838",
+  "ca_bundle": "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+  "ca_bundle_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "chunk_bytes": 33554432,
+  "chunks": [
+    {
+      "attempt": 1,
+      "bytes_written": 14345376,
+      "chunk_index": 0,
+      "content_range": "bytes 0-14345375/14345376",
+      "end": 14345375,
+      "finished_at": "2026-12-11T15:07:38.089159+00:00",
+      "http_status": 206,
+      "partial": "chunk-0000-attempt-1.part",
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c",
+      "start": 0,
+      "started_at": "2026-12-11T15:07:35.489449+00:00",
+      "status": "completed"
+    }
+  ],
+  "chunks_directory": "artifacts/downloads/20261211T150735474972Z-python.3.13.14.nupkg",
+  "deadline_seconds": 900,
+  "elapsed_seconds": 2.64186219999101,
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:07:38.117448+00:00",
+  "max_attempts_per_chunk": 3,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "result": {
+    "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c",
+    "size_bytes": 14345376,
+    "target": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\downloads\\python.3.13.14.nupkg"
+  },
+  "schema_version": 1,
+  "script_sha256": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904",
+  "specification": {
+    "hash_source": "https://github.com/aivrar/vllm-windows-build/blob/v0.34.0-win-cu130/install.bat",
+    "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c",
+    "size_bytes": 14345376,
+    "target": "downloads/python.3.13.14.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.14/python.3.13.14.nupkg"
+  },
+  "started_at": "2026-12-11T15:07:35.475343+00:00",
+  "status": "completed",
+  "tls_verification": true,
+  "workers": 8
+}

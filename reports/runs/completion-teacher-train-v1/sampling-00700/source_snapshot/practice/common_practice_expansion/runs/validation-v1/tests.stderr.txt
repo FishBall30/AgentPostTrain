@@ -1,0 +1,28 @@
+test_cache_not_modified_and_first_inputs_not_aliased (test_expansion.GQATests.test_cache_not_modified_and_first_inputs_not_aliased) ... ok
+test_invalid_inputs_and_cache_capacity (test_expansion.GQATests.test_invalid_inputs_and_cache_capacity) ... ok
+test_later_inputs_do_not_change_earlier_output (test_expansion.GQATests.test_later_inputs_do_not_change_earlier_output) ... ok
+test_mha_and_mqa_extremes (test_expansion.GQATests.test_mha_and_mqa_extremes) ... ok
+test_steps_match_independent_causal_sdpa_and_gradients (test_expansion.GQATests.test_steps_match_independent_causal_sdpa_and_gradients) ... ok
+test_bad_shape_dtype_and_nonfinite (test_expansion.PatchTests.test_bad_shape_dtype_and_nonfinite) ... ok
+test_conv2d_reference_value_and_gradient (test_expansion.PatchTests.test_conv2d_reference_value_and_gradient) ... ok
+test_patch_and_pixel_order_hand_computed (test_expansion.PatchTests.test_patch_and_pixel_order_hand_computed) ... ok
+test_reject_bad_config_or_data_hash (test_expansion.ResumeTests.test_reject_bad_config_or_data_hash) ... ok
+test_reject_bad_rng_and_nonfinite (test_expansion.ResumeTests.test_reject_bad_rng_and_nonfinite) ... ok
+test_reject_bad_sampler_order_cursor_and_rng (test_expansion.ResumeTests.test_reject_bad_sampler_order_cursor_and_rng) ... ok
+test_reject_invalid_step_and_output_overwrite (test_expansion.ResumeTests.test_reject_invalid_step_and_output_overwrite) ... ok
+test_reject_missing_optimizer_state (test_expansion.ResumeTests.test_reject_missing_optimizer_state) ... ok
+test_reject_optimizer_config_changed (test_expansion.ResumeTests.test_reject_optimizer_config_changed) ... ok
+test_reload_resumes_parameters_optimizer_rng_and_history (test_expansion.ResumeTests.test_reload_resumes_parameters_optimizer_rng_and_history) ... ok
+test_truncated_checkpoint_is_not_silently_reset (test_expansion.ResumeTests.test_truncated_checkpoint_is_not_silently_reset) ... ok
+test_weights_only_restart_diverges (test_expansion.ResumeTests.test_weights_only_restart_diverges) ... ok
+test_wrong_dropout_rng_diverges (test_expansion.ResumeTests.test_wrong_dropout_rng_diverges) ... ok
+test_bce_reference_value_and_gradient (test_expansion.SigLIPTests.test_bce_reference_value_and_gradient) ... ok
+test_finite_extreme_logits_and_large_features (test_expansion.SigLIPTests.test_finite_extreme_logits_and_large_features) ... ok
+test_hand_two_pairs_uses_sum_div_batch (test_expansion.SigLIPTests.test_hand_two_pairs_uses_sum_div_batch) ... ok
+test_joint_permutation_invariance (test_expansion.SigLIPTests.test_joint_permutation_invariance) ... ok
+test_reject_zero_and_invalid_scalars (test_expansion.SigLIPTests.test_reject_zero_and_invalid_scalars) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.238s
+
+OK
