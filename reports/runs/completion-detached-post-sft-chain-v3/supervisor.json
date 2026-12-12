@@ -1,0 +1,23 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-12T07:07:18.052573+00:00",
+  "supervisor_pid": 34412,
+  "supervisor_sha256": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5",
+  "launch_config_sha256": "30bbc8261778994287e367564bf32d3e718af539ebb8897353107ae56217c498",
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_resume_v3.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "Complete both beta arms from exact selected SFT and original 22/6 pairs, two epochs with official per-microbatch unused-cache release; new seeded variable-length resource profile, all100 validation each, eight-step GRPO; prior partial beta excluded",
+  "owned_pid": 25868,
+  "child_started_at": "2026-12-12T07:07:18.054483+00:00",
+  "actual_process_exit_code": 1,
+  "finished_at": "2026-12-12T08:41:42.369464+00:00",
+  "elapsed_seconds": 5664.317213200004,
+  "stdout_sha256": "a8490bcb8a4c7d0e02cd5adc061a7915976d808bf04ec0a176e01890f5e4027c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

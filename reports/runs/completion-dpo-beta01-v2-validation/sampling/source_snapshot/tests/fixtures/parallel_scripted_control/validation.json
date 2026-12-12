@@ -1,0 +1,360 @@
+{
+  "schema_version": "parallel-read-episode-v1",
+  "task_id": "control-validation",
+  "split": "validation",
+  "task_variant": "parallel_order_shipping_payment",
+  "source_task_sha256": "7069acdda9da41b2c3494463f66b0df009f0077f08a7f52b6c1c7b139145cf0a",
+  "public_input": {
+    "instruction": "对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。",
+    "slots": {
+      "order_id": "CONTROL-VALIDATION"
+    }
+  },
+  "public_input_sha256": "4a244c46e3a771ba227ca3ebe80209c4f9a8f20a6e34b4ae97e55d54ed81fd9e",
+  "schema_sha256": "689ab588db1dcca138f856831d7aa993e9add13e71f42e927411af12f7ecbb7f",
+  "model_calls": [
+    {
+      "phase": "parallel_plan",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你执行隔离的原创合成商店查询，不是网络API。只输出完整JSON，禁止Markdown围栏。第一轮必须输出kind=parallel且恰好三个只读调用，每工具一次，参数只能来自visible.slots，不能猜测。工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构：{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}]}；最终facts字段：[\"order_id\", \"sku\", \"quantity\", \"status\", \"shipping_status\", \"tracking_id\", \"captured_cents\", \"refunded_cents\", \"balance_cents\", \"currency\"]；可信schema：[{\"type\": \"function\", \"function\": {\"name\": \"get_order\", \"description\": \"Read one synthetic order.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_shipping\", \"description\": \"Read shipping status; cancelled orders will not ship.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_payment\", \"description\": \"Read captured balance and refunds derived from actual commits.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}]"
+        },
+        {
+          "role": "user",
+          "content": "{\"instruction\": \"对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。\", \"slots\": {\"order_id\": \"CONTROL-VALIDATION\"}}"
+        }
+      ],
+      "messages_sha256": "e153c807beead87c392e9433d258b90195bcd3f4e0b7f1534cfb8665fc511dd6",
+      "started_at": "2026-12-11T17:49:35.086044+00:00",
+      "raw_engine_response": [
+        {
+          "backend": "scripted CPU callback; no tokenizer or neural model",
+          "finish_reason": "stop",
+          "input_tokens": null,
+          "output_tokens": null,
+          "text": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}}]}"
+        }
+      ],
+      "finished_at": "2026-12-11T17:49:35.086090+00:00",
+      "elapsed_seconds": 4.56e-05
+    },
+    {
+      "phase": "grounded_final",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你执行隔离的原创合成商店查询，不是网络API。只输出完整JSON，禁止Markdown围栏。第一轮必须输出kind=parallel且恰好三个只读调用，每工具一次，参数只能来自visible.slots，不能猜测。工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构：{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}]}；最终facts字段：[\"order_id\", \"sku\", \"quantity\", \"status\", \"shipping_status\", \"tracking_id\", \"captured_cents\", \"refunded_cents\", \"balance_cents\", \"currency\"]；可信schema：[{\"type\": \"function\", \"function\": {\"name\": \"get_order\", \"description\": \"Read one synthetic order.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_shipping\", \"description\": \"Read shipping status; cancelled orders will not ship.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_payment\", \"description\": \"Read captured balance and refunds derived from actual commits.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}]"
+        },
+        {
+          "role": "user",
+          "content": "{\"instruction\": \"对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。\", \"slots\": {\"order_id\": \"CONTROL-VALIDATION\"}}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}}]}"
+        },
+        {
+          "role": "user",
+          "content": "{\"kind\": \"actual_read_observations\", \"observations\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}, \"response\": {\"ok\": true, \"tool\": \"get_order\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"CONTROL-VALIDATION\", \"quantity\": 3, \"sku\": \"HAND-VALIDATION\", \"status\": \"paid\", \"version\": 1}, \"error\": null}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}, \"response\": {\"ok\": true, \"tool\": \"get_shipping\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"CONTROL-VALIDATION\", \"shipping_status\": \"not_shipped\", \"tracking_id\": null}, \"error\": null}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"CONTROL-VALIDATION\"}, \"response\": {\"ok\": true, \"tool\": \"get_payment\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"CONTROL-VALIDATION\", \"captured_cents\": 2100, \"refunded_cents\": 0, \"balance_cents\": 2100, \"currency\": \"CNY\"}, \"error\": null}}], \"instruction\": \"现在输出kind=final和十字段facts，所有值逐一来自以上实际工具响应。\"}"
+        }
+      ],
+      "messages_sha256": "b744c391d5cf0d4d551c4f14e5793c2e3ce13f32f35ddcaefcf4b824651bc726",
+      "started_at": "2026-12-11T17:49:35.256402+00:00",
+      "raw_engine_response": [
+        {
+          "backend": "scripted CPU callback; no tokenizer or neural model",
+          "finish_reason": "stop",
+          "input_tokens": null,
+          "output_tokens": null,
+          "text": "{\"kind\": \"final\", \"facts\": {\"order_id\": \"CONTROL-VALIDATION\", \"sku\": \"HAND-VALIDATION\", \"quantity\": 3, \"status\": \"paid\", \"shipping_status\": \"not_shipped\", \"tracking_id\": null, \"captured_cents\": 2100, \"refunded_cents\": 0, \"balance_cents\": 2100, \"currency\": \"CNY\"}}"
+        }
+      ],
+      "finished_at": "2026-12-11T17:49:35.256488+00:00",
+      "elapsed_seconds": 8.42e-05
+    }
+  ],
+  "batch": {
+    "status": "completed",
+    "started_at": "2026-12-11T17:49:35.086097+00:00",
+    "preflight_passed": true,
+    "fixture_sha256": "a68a370daaf39186d376e2492df573f50de500d96e9023e657da31cfe1c47fcb",
+    "initial_state_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+    "dependency_hashes": {
+      "commerce.py": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4",
+      "errors.py": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d",
+      "sandbox.py": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5",
+      "schema.py": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5"
+    },
+    "public_slots_sha256": "da053bca821562b992dfcb1c569c0c4196d48b0101e3e8d1fd2c5eb155f36f21",
+    "results": [
+      {
+        "index": 0,
+        "pid": 37944,
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "CONTROL-VALIDATION"
+        },
+        "started_at": "2026-12-11T17:49:35.173588+00:00",
+        "worker_started_monotonic_ns": 160900026593300,
+        "tool_call_started": true,
+        "state_before_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+        "ready_monotonic_ns": 160900027146900,
+        "tool_started_at": "2026-12-11T17:49:35.215363+00:00",
+        "tool_started_monotonic_ns": 160900068367000,
+        "response": {
+          "ok": true,
+          "tool": "get_order",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "CONTROL-VALIDATION",
+            "quantity": 3,
+            "sku": "HAND-VALIDATION",
+            "status": "paid",
+            "version": 1
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 160900068516000,
+        "tool_finished_at": "2026-12-11T17:49:35.215523+00:00",
+        "state_after_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "CONTROL-VALIDATION"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_order",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "CONTROL-VALIDATION",
+                "quantity": 3,
+                "sku": "HAND-VALIDATION",
+                "status": "paid",
+                "version": 1
+              },
+              "error": null
+            },
+            "state_before_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+            "state_after_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-11T17:49:35.215799+00:00",
+        "worker_finished_monotonic_ns": 160900068796700
+      },
+      {
+        "index": 1,
+        "pid": 22660,
+        "tool": "get_shipping",
+        "arguments": {
+          "order_id": "CONTROL-VALIDATION"
+        },
+        "started_at": "2026-12-11T17:49:35.214739+00:00",
+        "worker_started_monotonic_ns": 160900067742600,
+        "tool_call_started": true,
+        "state_before_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+        "ready_monotonic_ns": 160900068185700,
+        "tool_started_at": "2026-12-11T17:49:35.215315+00:00",
+        "tool_started_monotonic_ns": 160900068313800,
+        "response": {
+          "ok": true,
+          "tool": "get_shipping",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "CONTROL-VALIDATION",
+            "shipping_status": "not_shipped",
+            "tracking_id": null
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 160900068395800,
+        "tool_finished_at": "2026-12-11T17:49:35.215403+00:00",
+        "state_after_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_shipping",
+            "arguments": {
+              "order_id": "CONTROL-VALIDATION"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_shipping",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "CONTROL-VALIDATION",
+                "shipping_status": "not_shipped",
+                "tracking_id": null
+              },
+              "error": null
+            },
+            "state_before_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+            "state_after_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-11T17:49:35.215624+00:00",
+        "worker_finished_monotonic_ns": 160900068621600
+      },
+      {
+        "index": 2,
+        "pid": 46376,
+        "tool": "get_payment",
+        "arguments": {
+          "order_id": "CONTROL-VALIDATION"
+        },
+        "started_at": "2026-12-11T17:49:35.214798+00:00",
+        "worker_started_monotonic_ns": 160900067799000,
+        "tool_call_started": true,
+        "state_before_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+        "ready_monotonic_ns": 160900068234400,
+        "tool_started_at": "2026-12-11T17:49:35.215304+00:00",
+        "tool_started_monotonic_ns": 160900068302400,
+        "response": {
+          "ok": true,
+          "tool": "get_payment",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "CONTROL-VALIDATION",
+            "captured_cents": 2100,
+            "refunded_cents": 0,
+            "balance_cents": 2100,
+            "currency": "CNY"
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 160900068390300,
+        "tool_finished_at": "2026-12-11T17:49:35.215397+00:00",
+        "state_after_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_payment",
+            "arguments": {
+              "order_id": "CONTROL-VALIDATION"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_payment",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "CONTROL-VALIDATION",
+                "captured_cents": 2100,
+                "refunded_cents": 0,
+                "balance_cents": 2100,
+                "currency": "CNY"
+              },
+              "error": null
+            },
+            "state_before_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246",
+            "state_after_sha256": "153ae93209fa0f6449aff7e470c6cab356a9189059ee00a79a84e93ca5b8d246"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-11T17:49:35.215627+00:00",
+        "worker_finished_monotonic_ns": 160900068626200
+      }
+    ],
+    "spawned_pids": [
+      22660,
+      37944,
+      46376
+    ],
+    "tool_calls_executed_confirmed": 3,
+    "tool_calls_unconfirmed": 0,
+    "business_state_unchanged": true,
+    "timeout_seconds": 30.0,
+    "serial_fallback": false,
+    "execution_backend": "multiprocessing spawn ProcessPoolExecutor; independent equal JSON fixtures",
+    "calls": [
+      {
+        "arguments": {
+          "order_id": "CONTROL-VALIDATION"
+        },
+        "tool": "get_order"
+      },
+      {
+        "arguments": {
+          "order_id": "CONTROL-VALIDATION"
+        },
+        "tool": "get_shipping"
+      },
+      {
+        "arguments": {
+          "order_id": "CONTROL-VALIDATION"
+        },
+        "tool": "get_payment"
+      }
+    ],
+    "reserved_calls": 3,
+    "argument_sources": [
+      {
+        "tool": "get_order",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      },
+      {
+        "tool": "get_shipping",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      },
+      {
+        "tool": "get_payment",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      }
+    ],
+    "cleanup": {
+      "owned_pids": [
+        37944,
+        46376,
+        22660
+      ],
+      "forced_kill_pids": [],
+      "pids_alive_after": []
+    },
+    "timed_out": false,
+    "distinct_worker_pids": 3,
+    "all_workers_ready_before_first_call": true,
+    "maximum_worker_interval_overlap": 3,
+    "maximum_actual_tool_call_overlap": 3,
+    "finished_at": "2026-12-11T17:49:35.256051+00:00",
+    "elapsed_seconds": 0.1699694,
+    "interpretation": "Real isolated process dispatch; ready-barrier overlap and actual short-call overlap are separate, not a speedup benchmark."
+  },
+  "final": {
+    "kind": "final",
+    "facts": {
+      "order_id": "CONTROL-VALIDATION",
+      "sku": "HAND-VALIDATION",
+      "quantity": 3,
+      "status": "paid",
+      "shipping_status": "not_shipped",
+      "tracking_id": null,
+      "captured_cents": 2100,
+      "refunded_cents": 0,
+      "balance_cents": 2100,
+      "currency": "CNY"
+    }
+  },
+  "final_grounded": true,
+  "started_at": "2026-12-11T17:49:35.086022+00:00",
+  "status": "completed",
+  "engine_class": "ScriptedObservationCopier",
+  "scope": "original synthetic commerce; no external service; initial immutable fixture",
+  "source_task_unchanged": true,
+  "finished_at": "2026-12-11T17:49:35.256535+00:00"
+}

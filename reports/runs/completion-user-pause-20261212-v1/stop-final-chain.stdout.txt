@@ -1,0 +1,2 @@
+SUCCESS: The process with PID 42740 (child process of PID 51524) has been terminated.
+SUCCESS: The process with PID 51524 (child process of PID 48676) has been terminated.

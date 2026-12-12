@@ -1,0 +1,11 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_resume_v3.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "Complete both beta arms from exact selected SFT and original 22/6 pairs, two epochs with official per-microbatch unused-cache release; new seeded variable-length resource profile, all100 validation each, eight-step GRPO; prior partial beta excluded"
+}

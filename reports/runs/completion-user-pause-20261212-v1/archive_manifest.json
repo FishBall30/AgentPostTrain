@@ -1,0 +1,27 @@
+{
+  "scope": "All files present in this pause folder after finalization, excluding this manifest itself",
+  "artifacts_sha256": {
+    "final-gpu-run.before-stop.json": "6b5e455e5562c8ba97bc81d4329b474b9ede0c9c839aa40f40e3c84a748371e7",
+    "gpu-after-stop.txt": "cc73e235ded8db88b952b47d35f5b1cc3da66f55ecd231f73e6c18d896ba997c",
+    "pause_receipt.json": "3293df0cb39296e3441da21daec22d37164d234405e3bc67c142e8731d73755b",
+    "post-sft-run.before-stop.json": "534696c540bfa2a505306dc568874aed6b75c08aa1579601b19ffd9fb542ccd6",
+    "processes-after-stop.json": "1834bc0c5bf4d357dceb397bb7bd5611a79f3663d275bbcc24e3f8b14820b33d",
+    "processes-before-stop.json": "c62401d7535b33e476b14b6246698e32bd040ddcf99c69feee7f627cdb4f1daa",
+    "record_pause.py": "2036393a951de47a5017031d9fceadb6bed8311406d76e71618f82c9c287f0f8",
+    "stop-final-chain.stdout.txt": "c7a15d0c6ae75de78e755358a0362262b956f80b184a1b3382e6215020ee6032",
+    "stop-post-sft-chain.stdout.txt": "d687c59be817a9ae7bc676a9c6714db673b291f23aba2147790e4afaa6aae9d3",
+    "stop-request.json": "fe62cf9187249d8bb624baef133da110486410c78ea011aa08cab7928c589386",
+    "unexecuted_delivery_helpers/assemble_agent_results.py": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+    "unexecuted_delivery_helpers/assemble_three_cases.py": "907964abf078a2daeee7dc8981d2855d559320bd072f7fe264696fe3134abdf6",
+    "unexecuted_delivery_helpers/build_agent_delivery.py": "2c7033dba5850cef493df385771f2e5505282136247066b0666f5af5f1e77a4e",
+    "unexecuted_delivery_helpers/completion_reproduction.md": "6845b8e1c147763996da211e7fce238643a4781ab3210e48f135ec57b0f240ab",
+    "unexecuted_delivery_helpers/final_evaluation_chain.py": "a98dd52a1a39e4c5f427df02b35ed41cf2094816bb5afff070e63c92724273c2",
+    "unexecuted_delivery_helpers/package_selected_adapter.py": "4c050c4ae681af4ff107a55798da388757147ef7e9f6f80d8bcd386a207b5114",
+    "unexecuted_delivery_helpers/plot_agent_completion.py": "08f8f1687a11bbc6f1dc9172e8098951445795f9b1572e7aed17ec351e6ffe83",
+    "unexecuted_delivery_helpers/prepare_throughput.py": "99c0cd76826920459fcb170f158eb392fca31e279d0837d1bb0484f80674fed3",
+    "unexecuted_delivery_helpers/test_dpo_allocator.py": "07ecf9c742f6b13bd0341b48d5c4fb0de12ab41dae5c1ed48414d22750913a4e",
+    "unexecuted_helper_manifest.json": "682d773bc5da38edee1a40bc1647b193a7ac7e83f8fac6a8953772bbca850712",
+    "validation-sampling.before-stop.json": "72bdb4292f43e8b49602557ffcf1fabb20f9d5d40617df86b4c0eec64e1e31a6",
+    "validation-wrapper.before-stop.json": "4cb46ed6ce2e2745fd9f6da15ee09c1437878ba9b129e51c397998a9e9f8792b"
+  }
+}

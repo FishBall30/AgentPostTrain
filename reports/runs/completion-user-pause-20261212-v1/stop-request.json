@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-12-12T16:41:42.3596540+08:00",
+  "requested_by": "user pause relayed by root",
+  "first_stopped_final_chain_pid": 51524,
+  "final_taskkill_exit": 0,
+  "then_stopped_post_sft_tree_pid": 25868,
+  "post_taskkill_exit": 0,
+  "scope": "Only exact previously observed task-owned process trees. Existing incomplete run.json files are preserved, not rewritten as completed."
+}

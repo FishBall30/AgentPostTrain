@@ -1,6 +1,18 @@
 # 实验索引
 
-当前没有模型训练；Day 5 已执行真实 GPU 推理，五组任务成功率均为 0/12，完整失败证据保留。
+本页同时保留历史阶段与本机7B补全实验。旧 Day 5 的五组 0/12 是当时真实推理结果，不能覆盖或替代后来新合同的训练和评价。
+
+## 7B 补全实验：已完成阶段
+
+截至2026-12-12 16:28（UTC+8），四臂 SFT、完整 N=4 偏好采样和 beta=0.1 的第一条完整 DPO 臂已实际完成；其余 DPO、GRPO、四模型评价和部署仍在继续，不能把阶段完成写成总任务完成。
+
+- [冻结合同与分母](../completion_contract.md) · [实现原理和面试追问](../completion_walkthrough.md)。
+- [真实清洗 v2](../../reports/runs/completion-unified-clean-v2/completion-unified-clean-v2-execution/run.json)：1640 primary候选/1624独立源任务，642个L2候选全部真实BGE/Judge；最终24train/16validation行。原6行负结果和一次有界方法修正见[记录](completion-clean-method-v2.md)。
+- [四臂 SFT 结果](completion-sft-results.md)：每臂2epoch/6次实际更新，按共同validation CE选rank16/lr1e-4；低CE不替代任务成功率。
+- [真实偏好结果](completion-preference-results.md)：91任务×4=364终态轨迹，1666实际模型输出；22/6偏好对来自14/4任务，不补造同质组输家。
+- [beta0.1 完整 DPO](../../reports/runs/completion-dpo-beta01-v2/run.json)：source A `1088b77f707774f64613d09dbb87ef1fa7c95768`，产物 B `8f5107a60b78c6f2a24e03d3011bf3b9ab132d35`；44微批/12更新，reference前后相同，实际导出与best checkpoint12逐tensor一致。此处的偏好验证loss不是完整100validation任务成功率。
+- [资源负尝试与修订](completion-memory-layout.md)：原失败/部分训练、BF16准备、unused-cache策略和实测慢窗口均保留，不宣称共享显存已彻底消失或唯一原因已证明。
+- [本轮日报](../daily/2026-12-12-completion.md)记录完成与继续运行的边界。
 
 ## Day 5 真实 GPU 推理与失败基线
 
@@ -36,3 +48,6 @@ Day 1 骨架检查如果有运行记录，仅证明文件与模板检查，不�
 ## Day 3 正式验证
 
 - [20261206T123429164852+0800-day3](20261206T123429164852+0800-day3.md)：A `ec3250333565395d7c4a410ab786e709bcc01b1e`，干净运行93 tests通过，14产物独立重建及全新克隆一致；包括原始候选、清洗漏斗、reference/no_retry脚本对照与全部失败。
+# 当前暂停状态
+
+2026-12-12 16:42（UTC+8）按用户要求保存并暂停；整体任务尚未完成。已完成beta0.1训练，其100条验证持久化47条。后续阶段没有启动，准确恢复边界见[暂停交接](../PAUSED_COMPLETION.md)。

@@ -1,0 +1,11 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "C:/Users/43441/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\finish_agent_gpu_after_chain.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "Wait for completed owned post-sft-v3; fixed final evaluations and selected adapter throughput, no retries"
+}

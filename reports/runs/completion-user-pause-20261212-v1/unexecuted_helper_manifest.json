@@ -1,0 +1,16 @@
+{
+  "scope": "Pause backup of prepared delivery sources, not integrated production or proof of final model runs. Some helpers have separate recorded CPU controls; packaging has an unresolved binding guard noted below.",
+  "files": {
+    "assemble_agent_results.py": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+    "assemble_three_cases.py": "907964abf078a2daeee7dc8981d2855d559320bd072f7fe264696fe3134abdf6",
+    "build_agent_delivery.py": "2c7033dba5850cef493df385771f2e5505282136247066b0666f5af5f1e77a4e",
+    "completion_reproduction.md": "6845b8e1c147763996da211e7fce238643a4781ab3210e48f135ec57b0f240ab",
+    "final_evaluation_chain.py": "a98dd52a1a39e4c5f427df02b35ed41cf2094816bb5afff070e63c92724273c2",
+    "package_selected_adapter.py": "4c050c4ae681af4ff107a55798da388757147ef7e9f6f80d8bcd386a207b5114",
+    "plot_agent_completion.py": "08f8f1687a11bbc6f1dc9172e8098951445795f9b1572e7aed17ec351e6ffe83",
+    "prepare_throughput.py": "99c0cd76826920459fcb170f158eb392fca31e279d0837d1bb0484f80674fed3",
+    "test_dpo_allocator.py": "07ecf9c742f6b13bd0341b48d5c4fb0de12ab41dae5c1ed48414d22750913a4e"
+  },
+  "known_open_review": "package_selected_adapter.py must authenticate completion_results.inputs_sha256 and the exact selection/training/test bindings and score denominator before any future packaging or release. No patch/control/packaging/release executed in this review.",
+  "portable_staging": "artifacts/completion-portable-data-work/delivery_manifest.json; six integration files remain unmerged; source snapshots and author/owner controls already public in completion-portable-data-controls-v1 and completion-portable-data-review-v1."
+}

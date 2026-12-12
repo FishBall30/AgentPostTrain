@@ -1,0 +1,23 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-12T07:12:14.191685+00:00",
+  "supervisor_pid": 48676,
+  "supervisor_sha256": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5",
+  "launch_config_sha256": "f197243b81f56cf20dcbce95b1d34d362ef7796e2f100897050e61fdc9e7cee2",
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "C:/Users/43441/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\finish_agent_gpu_after_chain.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "Wait for completed owned post-sft-v3; fixed final evaluations and selected adapter throughput, no retries",
+  "owned_pid": 51524,
+  "child_started_at": "2026-12-12T07:12:14.193710+00:00",
+  "actual_process_exit_code": 1,
+  "finished_at": "2026-12-12T08:41:41.912938+00:00",
+  "elapsed_seconds": 5367.721838600002,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

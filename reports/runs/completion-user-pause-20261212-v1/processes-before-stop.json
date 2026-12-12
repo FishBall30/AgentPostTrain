@@ -1,0 +1,62 @@
+[
+  {
+    "ProcessId": 34412,
+    "ParentProcessId": 48024,
+    "CreationDate": "2026-12-12T15:07:17.886338+08:00",
+    "CommandLine": "\"C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\" -X utf8 artifacts/completion-detached-launches/supervise.py artifacts\\completion-detached-launches\\post-sft-chain-v3\\config.json"
+  },
+  {
+    "ProcessId": 25868,
+    "ParentProcessId": 34412,
+    "CreationDate": "2026-12-12T15:07:18.053685+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_resume_v3.py"
+  },
+  {
+    "ProcessId": 45076,
+    "ParentProcessId": 25868,
+    "CreationDate": "2026-12-12T15:07:18.064164+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_resume_v3.py"
+  },
+  {
+    "ProcessId": 48676,
+    "ParentProcessId": 49096,
+    "CreationDate": "2026-12-12T15:12:14.130055+08:00",
+    "CommandLine": "\"C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\" -X utf8 artifacts/completion-detached-launches/supervise.py artifacts\\completion-detached-launches\\final-gpu-chain-v1\\config.json"
+  },
+  {
+    "ProcessId": 51524,
+    "ParentProcessId": 48676,
+    "CreationDate": "2026-12-12T15:12:14.192711+08:00",
+    "CommandLine": "C:/Users/43441/AppData/Local/Python/pythoncore-3.14-64/python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\finish_agent_gpu_after_chain.py"
+  },
+  {
+    "ProcessId": 53880,
+    "ParentProcessId": 45076,
+    "CreationDate": "2026-12-12T16:28:26.341025+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 scripts/record_completion_vllm.py --output reports/runs/completion-dpo-beta01-v2-validation --server-python ../portfolio_delivery/vllm_local/runtime/python.exe --server-script ../portfolio_delivery/vllm_local/serve_raw.py --operation sample --enable-prefix-caching --timeout 14400 --allow-dirty --adapter D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-beta01-v2\\selected_policy\\policy --split validation --limit 100 --temperature 0"
+  },
+  {
+    "ProcessId": 41452,
+    "ParentProcessId": 53880,
+    "CreationDate": "2026-12-12T16:28:26.351743+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 scripts/record_completion_vllm.py --output reports/runs/completion-dpo-beta01-v2-validation --server-python ../portfolio_delivery/vllm_local/runtime/python.exe --server-script ../portfolio_delivery/vllm_local/serve_raw.py --operation sample --enable-prefix-caching --timeout 14400 --allow-dirty --adapter D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-beta01-v2\\selected_policy\\policy --split validation --limit 100 --temperature 0"
+  },
+  {
+    "ProcessId": 51756,
+    "ParentProcessId": 41452,
+    "CreationDate": "2026-12-12T16:28:28.003475+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\serve_raw.py --model D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b --manifest D:\\learning\\interview_prep\\projects\\AgentPostTrain\\data\\manifests\\completion_qwen7b.json --identity-output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v2-validation\\server_identity.json --port 18732 --adapter D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-beta01-v2\\selected_policy\\policy --enable-prefix-caching"
+  },
+  {
+    "ProcessId": 48988,
+    "ParentProcessId": 41452,
+    "CreationDate": "2026-12-12T16:30:04.297947+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 scripts/sample_completion.py --backend vllm --endpoint http://127.0.0.1:18732 --split validation --limit 100 --offset 0 --seed 20261211 --batch-size 4 --temperature 0.0 --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v2-validation\\sampling --allow-dirty --adapter D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-beta01-v2\\selected_policy\\policy"
+  },
+  {
+    "ProcessId": 43044,
+    "ParentProcessId": 48988,
+    "CreationDate": "2026-12-12T16:30:04.3072+08:00",
+    "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 scripts/sample_completion.py --backend vllm --endpoint http://127.0.0.1:18732 --split validation --limit 100 --offset 0 --seed 20261211 --batch-size 4 --temperature 0.0 --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v2-validation\\sampling --allow-dirty --adapter D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-beta01-v2\\selected_policy\\policy"
+  }
+]
