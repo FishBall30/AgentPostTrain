@@ -1,0 +1,13 @@
+test_exact_range_capture_and_reject_200_or_wrong_range (__main__.RangeDownloadTests.test_exact_range_capture_and_reject_200_or_wrong_range) ... ok
+test_finite_retries_preserve_attempts_and_reject_untrusted_redirects (__main__.RangeDownloadTests.test_finite_retries_preserve_attempts_and_reject_untrusted_redirects) ... ok
+test_official_hash_and_no_overwrite_publication (__main__.RangeDownloadTests.test_official_hash_and_no_overwrite_publication) ... ok
+test_resume_rebuilds_from_attempts_but_missing_range_cannot_publish (__main__.RangeDownloadTests.test_resume_rebuilds_from_attempts_but_missing_range_cannot_publish) ... ok
+test_resume_rejects_running_run_and_changed_chunk_hash (__main__.RangeDownloadTests.test_resume_rejects_running_run_and_changed_chunk_hash) ... ok
+test_resume_rejects_wrong_spec_wrong_range_and_path_escape (__main__.RangeDownloadTests.test_resume_rejects_wrong_spec_wrong_range_and_path_escape) ... ok
+test_tls_eof_has_bounded_retry_but_certificate_failure_does_not (__main__.RangeDownloadTests.test_tls_eof_has_bounded_retry_but_certificate_failure_does_not) ... ok
+test_short_206_retries_with_new_partial_and_no_silent_fill (__main__.TruncatedResponseTests.test_short_206_retries_with_new_partial_and_no_silent_fill) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.082s
+
+OK

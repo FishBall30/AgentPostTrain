@@ -1,0 +1,18 @@
+W1212 09:47:31.409000 13756 runtime\Lib\site-packages\torch\_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 09:47:31.412000 13756 runtime\Lib\site-packages\torch\_library\opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 09:47:31.413000 13756 runtime\Lib\site-packages\torch\_library\opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+2026-12-12 09:47:45,889 INFO Registered model loader `<class 'vllm_bnb_plugin.bitsandbytes_loader.BitsAndBytesModelLoader'>` with load format `bitsandbytes`
+2026-12-12 09:47:50,399 INFO Loading weights with BitsAndBytes quantization. May take a while ...
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+D:\learning\interview_prep\projects\portfolio_delivery\vllm_local\runtime\Lib\site-packages\vllm\model_executor\model_loader\weight_utils.py:1238: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  cpu_u8 = torch.from_numpy(byte_slice)
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:05<00:17,  5.73s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:12<00:13,  6.54s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:20<00:06,  6.95s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:26<00:00,  6.78s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:26<00:00,  6.70s/it]
+
+INFO:     Started server process [13756]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18732 (Press CTRL+C to quit)
