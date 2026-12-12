@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-12T06:22:23.321703+00:00",
+  "scope": "Actual failed detached process receipt; preserve original child status, including interrupted running records.",
+  "artifacts_sha256": {
+    "archive_failed.py": "f4455368bf0364a2ee8ae7c786a9bb9df623869a4884de0a645b3fb182b33698",
+    "config.json": "a1c5cedc1979d04bab4cc258e6b76b75f3fef64e7d59a6286470df57119ec252",
+    "launch.json": "053b85e0b12aa4cb6c221cd7e57575fb7d8400d0f22f398f6d038c0b464adfc1",
+    "launch.ps1": "a8413bb16cd8093a23734d53b682904d767be617b6979b9ac9e3587494e105ff",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.txt": "4fc7342769ded708b182a3c744a73e0290d4a8da9e0f133e6cebbb0ef2b815ed",
+    "supervise.py": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5",
+    "supervisor.json": "a1f86fa23905b3f1980b7cba0449bc0be5810d54b83a0cbf19e35cfb5fa9def3"
+  }
+}

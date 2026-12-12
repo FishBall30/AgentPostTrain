@@ -1,0 +1,2 @@
+SUCCESS: The process with PID 23408 (child process of PID 41244) has been terminated.
+SUCCESS: The process with PID 41244 (child process of PID 52508) has been terminated.

@@ -1,0 +1,46 @@
+{
+  "completed_microbatches_observed": false,
+  "completed_microbatch_count": null,
+  "nvidia_smi": "100 %, 11930 MiB, 42.28 W, 59",
+  "process_counters": [
+    {
+      "IDProcess": 23408,
+      "PercentProcessorTime": 93,
+      "IOReadBytesPersec": 0,
+      "IOWriteBytesPersec": 0,
+      "PageFaultsPersec": 0,
+      "WorkingSetPrivate": 3900854272
+    }
+  ],
+  "invocation_run_sha256": "5BBAACBD9412730389BD59D3D583D59162A6AA5F5E7EDB1E233BD024A42B5257",
+  "reason": "Bounded resource investigation: prolonged first four-microbatch Adam warmup, no recorded completed case; actual GPU shared allocation exceeds 2.7 GB. Not an observed CUDA OOM.",
+  "processes": [
+    {
+      "ProcessId": 41244,
+      "ParentProcessId": 52508,
+      "CreationDate": "2026-12-12T14:12:34.048918+08:00",
+      "ExecutablePath": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+      "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_lf_dpo.py --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-profile-v1 --allow-dirty --sft-run D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json --preferences reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution --epochs 2 --beta 0.1 --profile-only"
+    },
+    {
+      "ProcessId": 23408,
+      "ParentProcessId": 41244,
+      "CreationDate": "2026-12-12T14:12:34.05285+08:00",
+      "ExecutablePath": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+      "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_lf_dpo.py --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-profile-v1 --allow-dirty --sft-run D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json --preferences reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution --epochs 2 --beta 0.1 --profile-only"
+    }
+  ],
+  "profile_run_sha256": "1AB13238818863BB6AEC2E77B2442090BC2EFC187344B8793E6667DD60987875",
+  "observed_at": "2026-12-12T14:20:13.9621955+08:00",
+  "action": "Terminate only recorder-owned launcher 41244 and its confirmed current descendants; do not rewrite original child run status",
+  "gpu_process_memory": [
+    {
+      "Name": "pid_23408_luid_0x00000000_0x00012D4F_phys_0",
+      "DedicatedUsage": 12501729280,
+      "SharedUsage": 2738880512,
+      "TotalCommitted": 15240609792,
+      "LocalUsage": 12501729280,
+      "NonLocalUsage": 2738880512
+    }
+  ]
+}

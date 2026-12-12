@@ -1,0 +1,11 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_chain.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "prepared fixed sequential preference/DPO/validation/GRPO chain; no execution yet"
+}
