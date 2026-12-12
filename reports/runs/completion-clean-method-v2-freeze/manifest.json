@@ -1,0 +1,16 @@
+{
+  "status": "frozen_before_new_model_judgments",
+  "recorded_at": "2026-12-12T04:33:03.150813+00:00",
+  "scope": "one bounded method revision from train-only real counterexamples; primary fixed 1640 candidates and L2 642; final new/new cell",
+  "files_sha256": {
+    "src/agentposttrain/completion_clean_semantics.py": "32ab3a7a8918756bdcde50aa74929172fd61effcee335898110d0c4c75e4589a",
+    "src/agentposttrain/unified_clean.py": "3a75742ca502642cfce3dcb505f9e90d73792a144ec70110b0c07dba10c130a3",
+    "scripts/clean_completion.py": "0c331867521e05c05b6f3ac533ca47aa04942ab535f2b95751c0b9ae6fea2102",
+    "tests/test_completion_clean_semantics.py": "1c99626976eac2d12d5b28c05e4a9f89245bd8893375b35572cafee1f43706fe",
+    "data/manifests/completion_experiment_matrix.json": "cc7a2d8ca2f1b6668e5db8b38194a8679060d8b8227b58104c4bf927d32b0b85",
+    "docs/experiments/completion-clean-method-v2.md": "b1c5bf890a3988a241708b21e5e834d5c6d32b477913462dbb550fdfe48eef75"
+  },
+  "controls": "reports/runs/completion-clean-method-v2-controls-v1/run.json",
+  "controls_count": 33,
+  "followup_source_change": "experiment matrix documentation fields only after affected controls; code unchanged"
+}

@@ -219,14 +219,17 @@ def load_no_tool_candidates(root, folder, tokenizer, manifest):
     return result, evidence
 
 
-def clean_union(candidates, vectors, judgements, *, threshold=.92):
+def clean_union(candidates, vectors, judgements, *, threshold=.92, comparison_keys=None):
     validate_candidates(candidates)
     if type(threshold) not in (float, int) or not math.isfinite(threshold) or not 0 <= threshold <= 1:
         raise ValueError("finite cosine threshold required")
     eligible = {c["candidate_id"] for c in candidates if c["initial_stage"] is None}
     if set(vectors) != eligible or set(judgements) != eligible:
         raise ValueError("one actual embedding and judge result for every L2-passing candidate required")
-    representatives = {"train": [], "validation": []}
+    if comparison_keys is not None and (set(comparison_keys) != eligible or any(
+            type(value) is not str or not value for value in comparison_keys.values())):
+        raise ValueError("one explicit nonempty behavior comparison key per L2-passing candidate required")
+    representatives = {}
     decisions, accepted, dimension = [], [], None
     for item in sorted(candidates, key=lambda c: c["candidate_id"]):
         cid, split = item["candidate_id"], item["task"]["split"]
@@ -237,12 +240,16 @@ def clean_union(candidates, vectors, judgements, *, threshold=.92):
         if "contract_delta" in item:
             decision["contract_delta"] = deepcopy(item["contract_delta"])
         if item["initial_stage"] is None:
+            comparison_key = comparison_keys[cid] if comparison_keys is not None else "all"
+            group = representatives.setdefault((split, comparison_key), [])
+            if comparison_keys is not None:
+                decision["comparison_key"] = comparison_key
             vector = normalize(vectors[cid])
             dimension = len(vector) if dimension is None else dimension
             if len(vector) != dimension:
                 raise ValueError("embedding dimensions differ")
             best, previous_id = -1., None
-            for previous, pv in representatives[split]:
+            for previous, pv in group:
                 score = max(-1., min(1., math.fsum(a * b for a, b in zip(vector, pv))))
                 if score > best:
                     best, previous_id = score, previous
@@ -250,7 +257,7 @@ def clean_union(candidates, vectors, judgements, *, threshold=.92):
             if previous_id and best > threshold:
                 decision.update(stage="L3_BGE_SIMILARITY", duplicate_of=previous_id)
             else:
-                representatives[split].append((cid, vector))
+                group.append((cid, vector))
                 judge = parse_judgement(judgements[cid])
                 decision["judge"] = judge
                 if judge["accept"]:
@@ -260,7 +267,8 @@ def clean_union(candidates, vectors, judgements, *, threshold=.92):
                     decision["stage"] = "L3_MODEL_JUDGE"
         decisions.append(decision)
     summary = {"input": len(candidates), "accepted": len(accepted), "cosine_threshold_strict_greater_than": threshold,
-        "embedding_dimension": dimension, "deduplication": "one deterministic greedy union per original split, sorted (task_id, variant); representatives fixed before judge",
+        "embedding_dimension": dimension, "deduplication": ("one deterministic greedy union per original split, sorted (task_id, variant); representatives fixed before judge" if comparison_keys is None else
+            "split- and public-behavior-shape-local greedy, sorted (task_id, variant); representatives fixed before judge"),
         "judge_is_human_ground_truth": False, "new_contract_rejections": sum(d["stage"] == "NEW_CONTRACT_REJECTION" for d in decisions),
         "l1_scored": sum(d["l1_pass"] is not None for d in decisions), "l1_pass": sum(d["l1_pass"] is True for d in decisions),
         "l2_pass": sum(d["l2_pass"] is True for d in decisions),
