@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-12T01:46:28.948581+00:00",
+  "failure_artifact_commit": "86809df173c139928e87d58cd46c609e3ec287f2",
+  "original_wrapper": "reports/runs/completion-teacher-train-v1/run.json",
+  "original_wrapper_sha256": "dc79daa22a0e429daf868ed540f51edac33c45d698537c104f5ee87b8268d1c4",
+  "original_failed_chunk": "reports/runs/completion-teacher-train-v1/sampling-01100/run.json",
+  "original_failed_chunk_sha256": "4dac83a134f2a022de21ed58dec0e8d239c0b59c7722a74f1ffc307396225b3b",
+  "original_status": "failed",
+  "original_completed_full_chunks": 11,
+  "original_persisted_terminal_prefix_count": 1188,
+  "original_actual_completed_but_terminal_record_missing_global_indices": [
+    1188,
+    1189,
+    1190
+  ],
+  "original_backend_failure_global_indices": [
+    1191,
+    1192,
+    1193,
+    1194
+  ],
+  "previously_unattempted_global_index_range_inclusive": [
+    1195,
+    1499
+  ],
+  "recovery_global_index_range_inclusive": [
+    1188,
+    1499
+  ],
+  "recovery_task_count": 312,
+  "infrastructure_retry_task_count": 7,
+  "fixed_attempt_policy": "Exactly one newly recorded infrastructure/persistence retry for indices 1188..1194, and the first attempt for 1195..1499. Never select attempts by task success. Preserve all original failure and raw bytes; primary complete training-candidate coverage uses persisted first-attempt prefix 0..1187 plus this predetermined new attempt range.",
+  "model_sampling_unchanged": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "temperature": 0.7,
+    "context": 4096,
+    "max_new_tokens": 256,
+    "episode_concurrency": 4,
+    "prefix_caching": true
+  },
+  "seed_policy": "Existing recorder: base 20261211 + new task-window offset*32; per-request increments. New grouping/seeds/cache history mean retried output is not claimed bit-identical to the interrupted first attempt.",
+  "not_claimed": "This recovery plan is not a completed sampling result, not successful model quality, and not a silent replacement of the failed run."
+}
