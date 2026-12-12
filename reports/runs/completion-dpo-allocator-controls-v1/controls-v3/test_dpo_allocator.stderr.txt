@@ -1,0 +1,17 @@
+test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight (test_dpo_allocator.AllocatorTests.test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight) ... FAIL
+test_new_profile_rejects_old_contract_partial_windows_order_and_validation_cache (test_dpo_allocator.AllocatorTests.test_new_profile_rejects_old_contract_partial_windows_order_and_validation_cache) ... ok
+test_policy_rejects_dropped_tail_and_wrong_sampler_seed (test_dpo_allocator.AllocatorTests.test_policy_rejects_dropped_tail_and_wrong_sampler_seed) ... ok
+
+======================================================================
+FAIL: test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight (test_dpo_allocator.AllocatorTests.test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\learning\interview_prep\projects\AgentPostTrain\artifacts\completion-allocator-work\tests\test_dpo_allocator.py", line 68, in test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight
+    self.assertFalse(torch.cuda.is_initialized())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.623s
+
+FAILED (failures=1)

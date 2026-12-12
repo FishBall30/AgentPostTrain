@@ -19,3 +19,11 @@ GRPO 的真实 CPU 控制发现一个连带问题：在没有 autocast 的生成
 `reports/runs/completion-dpo-profile-v2/run.json` 已在源 `6e21a4832c44ac7316c1b6c9520d9f7b57fea90e` 上完整执行，并归档到提交 `a227dc8bde8e5747adcc968179082bddffd7227f`。真实 NF4 模型中的两个词表矩阵各占 1,089,994,752 字节，维持 BF16 原存储；57 个 norm 参数为 FP32。预热 4 微批耗时 51.50 秒；Adam 状态驻留后的最大 pair 再执行 4 微批，耗时 62.44 秒；所选 validation 形状也均完成无梯度前向。
 
 探针实际做了 2 次训练更新，policy 发生变化，reference 的 40,370,176 个参数前后哈希不变。整个探针峰值 allocated 为 12,023,664,640 字节，reserved 为 12,731,809,792 字节。显存余量仍紧，这份有限形状探针不保证以后任意样本不会 OOM，也不能把参数 payload 的差额说成测得的全部显存降幅。探针权重被丢弃，正式两个 beta 仍从同一选定 SFT 开始。
+
+## 第二次资源修订：正式变长序列的缓存释放
+
+`completion-dpo-beta01-v1` 在官方默认不主动清理缓存时完成了 6 次更新，随后在第 1 轮验证期间受控停止；原始运行状态、事件和 WDDM 专用/共享显存观察保留在 `completion-dpo-allocator-resource-stop-v1`。它不进入选模，未完成的模型不能冒充两轮 DPO。有限的重复最大形状 profile 通过，也不能保证正式变长序列的资源行为相同。
+
+两个完整 beta 臂统一使用 Transformers 4.57.6 的 `torch_empty_cache_steps=1`。实码位置是每个训练微批 forward 之后、backward 之前；它只释放未使用的缓存块，不释放活跃张量，不能证明碎片是共享显存增长的唯一原因。验证阶段不人为加入额外清缓存。目标、22/6 对偏好、两轮、SFT 起点、seed、学习率和 accumulation=4 均保持不变。每轮 22 条的最后 2 条仍形成一次更新，两轮共 44 微批、12 更新。
+
+新 `lf-dpo-resource-v4` profile 保留原 shape/Adam 驻留/validation 探针，另做两个实际 prepared dataloader epoch=0 的连续四条窗口，新增 2 次丢弃的 profile 更新。取序时完整耗尽 22 条，保留原 Python/NumPy/Torch RNG 与 active loader 状态；实际正式训练再核前 8 条的哈希顺序，不用手写 randperm 冒充框架顺序。每个 train 微批记录 cache 前后 allocated/reserved，所有窗口记录梯度、Adam 驻留和峰值。新 source、config 和合同必须匹配，旧 v3 profile 不授权新训练。

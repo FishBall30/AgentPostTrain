@@ -86,7 +86,8 @@
     "reference": "same selected SFT, no gradients, exact full tensor hash invariant",
     "within_beta_selection": "preference validation loss",
     "across_beta_selection": "all 100 primary validation strict successes, tie beta0.1",
-    "profile_required": "prepared policy/reference, Adam resident, actual train accumulation and validation shape probes"
+    "profile_required": "lf-dpo-resource-v4: original prepared-model shape/Adam/validation probes plus two four-row windows from actual seeded prepared dataloader; source/config identity exact",
+    "torch_empty_cache_steps": 1
   },
   "grpo": {
     "initial_model": "selected SFT",
@@ -152,5 +153,16 @@
     "unchanged_budget": "Same selected SFT, same 22 train and 6 validation preference pairs, two beta arms with two epochs each; eight actual GRPO steps",
     "scope": "Same frozen base and selected adapter weight sources; changed base precision layout can change policy/reference logps and generated tokens. Not bitwise equivalent to old PEFT FP32 preparation. CPU controls do not prove 7B CUDA memory fit."
   },
-  "evidence_rule": "Only actual completed run manifests establish execution. Failed, truncated, interrupted and negative outcomes remain public. No promise of model improvement or human mastery."
+  "evidence_rule": "Only actual completed run manifests establish execution. Failed, truncated, interrupted and negative outcomes remain public. No promise of model improvement or human mastery.",
+  "training_allocator_revision": {
+    "negative_evidence": "reports/runs/completion-dpo-allocator-resource-stop-v1",
+    "partial_beta01_updates": 6,
+    "partial_arm_excluded_from_selection": true,
+    "cache_policy": "official HF 4.57.6 torch_empty_cache_steps=1, each train microbatch after forward and before backward; no extra validation cache call",
+    "profile_contract": "lf-dpo-resource-v4",
+    "profile_additional_optimizer_updates": 2,
+    "formal_first_eight_order_verification": true,
+    "unchanged_budget": "22 train / 6 validation pairs, 2 epochs, 44 microbatches and 12 optimizer updates per beta; last two-row accumulation window preserved",
+    "scope": "releases unused allocator blocks only; shared-memory observations do not establish a sole cause; finite probes do not guarantee all-data fit"
+  }
 }

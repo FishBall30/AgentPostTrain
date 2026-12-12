@@ -1,0 +1,12 @@
+{
+  "created_at": "2026-12-12T07:05:32.252201+00:00",
+  "scope": "four production files; other copied dependencies are not merge targets",
+  "files_sha256": {
+    "src/agentposttrain/dpo_allocator.py": "2fc77c0af074c404d9c6504733b15d3778d04a224f7a0abf0fb8f624c5ffa889",
+    "src/agentposttrain/resource_profiles.py": "216e68080a2f8527a3ca26170a8a3345e77396112978d504056b467ec4199644",
+    "scripts/train_completion_lf_dpo.py": "4f92914966c89623632cc0eb19b572481231823d8f5e41347e877f7c4bdde1d2",
+    "tests/test_dpo_allocator.py": "5b6ef693af36dd95eb3d24bd8bad1cec37a884d07303674199d6b3ce6ae0d647"
+  },
+  "controls_run": "controls-v6/run.json",
+  "controls_sha256": "7064246ed9c44bc5b1fdf5585fe9b1f0cc11e5b70d8b4e8fcf021b6f99a3dcec"
+}

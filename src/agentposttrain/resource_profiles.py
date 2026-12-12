@@ -88,11 +88,18 @@ def validate_profile_coverage(profile, datasets, *, kind, accumulation):
     if type(cases) is not list or len(cases)!=len(expected):
         raise ValueError('resource profile lacks the exact warmup/train/validation case set')
     required_updates=1+len(expected_plans['train']['selected'])
+    allocator_updates=0
+    if kind=='dpo' and profile.get('profile_contract')=='lf-dpo-resource-v4':
+        from agentposttrain.dpo_allocator import validate_allocator_profile
+        validate_allocator_profile(profile,profile.get('seeded_train_order',{}))
+        allocator_updates=2
+        if profile.get('shape_optimizer_updates')!=required_updates:
+            raise ValueError('shape update count changed')
     if (profile.get('prepared_forward') is not True or profile.get('prepared_optimizer') is not True
             or type(profile.get('actual_gradient_accumulation_steps')) is not int
             or profile['actual_gradient_accumulation_steps']!=accumulation
             or profile.get('validation_used_for_optimization') is not False
-            or type(profile.get('optimizer_updates')) is not int or profile['optimizer_updates']!=required_updates):
+            or type(profile.get('optimizer_updates')) is not int or profile['optimizer_updates']!=required_updates+allocator_updates):
         raise ValueError('prepared paths, exact train-only updates and accumulation required')
     hash_key='row_sha256' if kind=='sft' else 'pair_sha256'
     for case,wanted in zip(cases,expected):
@@ -118,5 +125,6 @@ def validate_profile_coverage(profile, datasets, *, kind, accumulation):
             raise ValueError('validation must have no gradient')
         if split=='train' and (type(grad) not in (int,float) or not math.isfinite(grad) or grad<=0):
             raise ValueError('finite nonzero train gradient required')
-    return {'verified_cases':len(cases),'train_optimizer_updates':required_updates,
+    return {'verified_cases':len(cases),'train_optimizer_updates':required_updates+allocator_updates,
+            'shape_train_optimizer_updates':required_updates,'allocator_train_optimizer_updates':allocator_updates,
             'validation_forward_cases':len(expected_plans['validation']['selected'])}

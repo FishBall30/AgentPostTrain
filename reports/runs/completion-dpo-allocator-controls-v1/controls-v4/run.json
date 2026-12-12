@@ -1,0 +1,65 @@
+{
+  "started_at": "2026-12-12T07:03:20.691029+00:00",
+  "source_before": {
+    "src/agentposttrain/dpo_allocator.py": "2fc77c0af074c404d9c6504733b15d3778d04a224f7a0abf0fb8f624c5ffa889",
+    "src/agentposttrain/resource_profiles.py": "216e68080a2f8527a3ca26170a8a3345e77396112978d504056b467ec4199644",
+    "scripts/train_completion_lf_dpo.py": "4f92914966c89623632cc0eb19b572481231823d8f5e41347e877f7c4bdde1d2",
+    "tests/test_dpo_allocator.py": "65a516c8a52d10a2c9b9478d1654cd4ceca79cb12659bda4a4f32e3613392eeb",
+    "tests/test_resource_profiles.py": "7630ff6e6432c52310529de073d233898bfc45716145e35778f1d5968c2b9817"
+  },
+  "scope": "CPU-only real HF Trainer/Accelerate cache order, seeded loader, 22-row two-epoch tail; original shape validator regression; no model benchmark",
+  "steps": [
+    {
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-allocator-work\\tests",
+        "-p",
+        "test_dpo_allocator.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "seconds": 7.150280899979407
+    },
+    {
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-allocator-work\\tests",
+        "-p",
+        "test_resource_profiles.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11101829999824986
+    }
+  ],
+  "source_after": {
+    "src/agentposttrain/dpo_allocator.py": "2fc77c0af074c404d9c6504733b15d3778d04a224f7a0abf0fb8f624c5ffa889",
+    "src/agentposttrain/resource_profiles.py": "216e68080a2f8527a3ca26170a8a3345e77396112978d504056b467ec4199644",
+    "scripts/train_completion_lf_dpo.py": "4f92914966c89623632cc0eb19b572481231823d8f5e41347e877f7c4bdde1d2",
+    "tests/test_dpo_allocator.py": "65a516c8a52d10a2c9b9478d1654cd4ceca79cb12659bda4a4f32e3613392eeb",
+    "tests/test_resource_profiles.py": "7630ff6e6432c52310529de073d233898bfc45716145e35778f1d5968c2b9817"
+  },
+  "finished_at": "2026-12-12T07:03:27.953456+00:00",
+  "source_unchanged": true,
+  "status": "failed",
+  "artifacts_sha256": {
+    "test_dpo_allocator.stderr.txt": "1743fb0f8709b516d1c0522b14a5e75b909bbe08e2be558d2d0b900c7d5e6d9d",
+    "test_dpo_allocator.stdout.txt": "b0fc0b5b253b027bca54da0b82d2e8d51677c2bdeb1ecd9dd5ee238daf9bb22d",
+    "test_resource_profiles.stderr.txt": "532ba9efd360e3debc8692ef4ef530a2ad7438e89531cb9958f01010c0f9f6e5",
+    "test_resource_profiles.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

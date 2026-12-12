@@ -1,0 +1,8 @@
+test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight (test_dpo_allocator.AllocatorTests.test_actual_seeded_order_preserves_rng_active_state_and_formal_first_eight) ... ok
+test_new_profile_rejects_old_contract_partial_windows_order_and_validation_cache (test_dpo_allocator.AllocatorTests.test_new_profile_rejects_old_contract_partial_windows_order_and_validation_cache) ... ok
+test_policy_rejects_dropped_tail_and_wrong_sampler_seed (test_dpo_allocator.AllocatorTests.test_policy_rejects_dropped_tail_and_wrong_sampler_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.292s
+
+OK

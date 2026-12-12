@@ -1,0 +1,11 @@
+test_bounded_subset_preserves_extremes_and_discloses_omitted_frontier (test_resource_profiles.ResourceProfileTests.test_bounded_subset_preserves_extremes_and_discloses_omitted_frontier) ... ok
+test_complete_case_set_required_not_just_one_validation_case (test_resource_profiles.ResourceProfileTests.test_complete_case_set_required_not_just_one_validation_case) ... ok
+test_midrange_joint_shape_can_be_nondominated (test_resource_profiles.ResourceProfileTests.test_midrange_joint_shape_can_be_nondominated) ... ok
+test_random_frontier_matches_pairwise_dominance_and_ties (test_resource_profiles.ResourceProfileTests.test_random_frontier_matches_pairwise_dominance_and_ties) ... ok
+test_row_identity_resident_adam_accumulation_and_no_validation_updates (test_resource_profiles.ResourceProfileTests.test_row_identity_resident_adam_accumulation_and_no_validation_updates) ... ok
+test_shapes_and_boolean_values_cannot_pass_as_integer_measurements (test_resource_profiles.ResourceProfileTests.test_shapes_and_boolean_values_cannot_pass_as_integer_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
