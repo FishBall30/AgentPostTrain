@@ -1,0 +1,258 @@
+(MainProcess pid=43092) INFO 12-12 09:57:03 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'seed': 20261211, 'max_model_len': 4096, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.75, 'max_num_batched_tokens': 4096, 'max_num_seqs': 4, 'disable_log_stats': True, 'quantization': 'bitsandbytes', 'enforce_eager': True, 'attention_config': AttentionConfig(backend=<AttentionBackendEnum.TRITON_ATTN: 'vllm.v1.attention.backends.triton_attn.TritonAttentionBackend'>, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, trtllm_ragged_backend='trtllm-gen', indexer_kv_dtype='auto', indexer_decode_cp=False, indexer_sparse_logits=None, indexer_logits_dtype='auto', indexer_tp_shard_min_rows=None, sparse_mla_shard_q=True, sparse_mla_shard_q_min_tokens=1024, minimax_m3_indexer_cp=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None), 'generation_config': 'vllm', 'model': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b'}
+(MainProcess pid=43092) INFO 12-12 09:57:03 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=43092) INFO 12-12 09:57:03 [model.py:2214] Using max model len 4096
+(MainProcess pid=43092) INFO 12-12 09:57:03 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(MainProcess pid=43092) WARNING 12-12 09:57:04 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=43092) WARNING 12-12 09:57:04 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=43092) INFO 12-12 09:57:04 [kernel.py:518] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=43092) INFO 12-12 09:57:04 [kernel.py:526] Disabling CuTe DSL warmup on Windows
+(MainProcess pid=43092) INFO 12-12 09:57:04 [vllm.py:1917] Cudagraph is disabled under eager mode
+(MainProcess pid=43092) INFO 12-12 09:57:04 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=43092) INFO 12-12 09:57:07 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b', speculative_config=None, tokenizer='D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen7b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=bitsandbytes, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=bitsandbytes, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=20261211, served_model_name=D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=False, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(MainProcess pid=43092) INFO 12-12 09:57:08 [parallel_state.py:1949] world_size=1 rank=0 local_rank=0 distributed_init_method=file://C:\Users\43441\AppData\Local\Temp/vllm_dist_0b02263d02c648f8b18c3af3eb527f81 backend=nccl
+(MainProcess pid=43092) WARNING 12-12 09:57:08 [parallel_state.py:1962] Distributed backend nccl is not available; falling back to fake.
+(MainProcess pid=43092) INFO 12-12 09:57:08 [parallel_state.py:2415] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=43092) INFO 12-12 09:57:09 [cuda.py:237] NVIDIA Confidential Computing not detected: NVML failed: NVMLError_NotSupported(3)
+(MainProcess pid=43092) INFO 12-12 09:57:09 [model_runner.py:412] Loading model from scratch...
+(MainProcess pid=43092) INFO 12-12 09:57:10 [cuda.py:489] Using AttentionBackendEnum.TRITON_ATTN backend.
+(MainProcess pid=43092) INFO 12-12 09:57:10 [base_loader.py:95] Initializing model took 1.314202 seconds
+(MainProcess pid=43092) INFO 12-12 09:57:10 [weight_utils.py:1310] Filesystem type for checkpoints: unknown. Checkpoint size: 14.19 GiB. Available RAM: 3.09 GiB.
+(MainProcess pid=43092) INFO 12-12 09:57:10 [weight_utils.py:1340] Auto-prefetch is disabled because the filesystem (unknown) is not a recognized network FS (NFS/Lustre) and the checkpoint size (14.19 GiB) exceeds 90% of available RAM (3.09 GiB).
+(MainProcess pid=43092) INFO 12-12 09:57:41 [model_runner.py:441] Model loading took 5.54 GiB memory and 32.759127 seconds
+(MainProcess pid=43092) INFO 12-12 09:57:42 [topk_topp_sampler.py:89] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(MainProcess pid=43092) INFO 12-12 09:57:42 [torch_utils.py:311] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=43092) WARNING 12-12 09:57:42 [abstract.py:175] Disabling the extensible KV cache: Could not load libcuda.so.1. The GPU driver library is required for VMM-backed tensors.. The KV cache will be sized from profiling estimates instead of measured memory.
+(MainProcess pid=43092) INFO 12-12 09:57:42 [utils.py:419] Using LBNHC KV cache layout.
+(MainProcess pid=43092) INFO 12-12 09:57:45 [gpu_worker.py:795] Available KV cache memory: 2.41 GiB
+(MainProcess pid=43092) INFO 12-12 09:57:45 [kv_cache_utils.py:1168] GPU KV cache size: 45,056 tokens, Maximum concurrency for 4,096 tokens per request: 11.00x
+(MainProcess pid=43092) INFO 12-12 09:57:45 [_ll_router_common.py:28] cuteDSL (CUTLASS Python) not available, ll_bf16_gemm disabled
+(MainProcess pid=43092) INFO 12-12 09:57:45 [gpu_worker.py:1175] Free memory on device (10.7/11.94 GiB) on startup. Desired GPU memory utilization is (0.75, 8.96 GiB). Actual usage is 5.85 GiB for consumed memory (weights + non-torch), 0.69 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=2426658816` (2.26 GiB) to fit into requested memory, or `--kv-cache-memory=4297400320` (4.0 GiB) to fully utilize gpu memory. Current kv cache memory in use is 2.41 GiB.
+(MainProcess pid=43092) INFO 12-12 09:57:46 [core.py:458] init engine (profile, create kv cache, warmup model) took 4.39 s
+(MainProcess pid=43092) INFO 12-12 09:57:46 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INFO:     127.0.0.1:61818 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61957 - "GET /health HTTP/1.1" 200 OK
+(MainProcess pid=43092) WARNING 12-12 09:58:38 [input_processor.py:396] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+INFO:     127.0.0.1:62100 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62099 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62098 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62101 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62144 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62145 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62146 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62143 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53551 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53554 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53552 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53553 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64051 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64052 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64050 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64049 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51915 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51916 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51913 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51914 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51963 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51962 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51964 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51965 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52008 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52011 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52009 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52010 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52036 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52038 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52035 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52037 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64923 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64924 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64925 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64922 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65003 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65005 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65004 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65002 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65096 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65099 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65097 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65098 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65151 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65152 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65153 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65150 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65216 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65217 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65214 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65215 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65249 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65252 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65251 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65250 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65343 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65341 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65342 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65340 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55558 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55559 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55560 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55557 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55606 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55609 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55608 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55607 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64115 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64113 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64116 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64114 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64225 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64226 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64227 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64224 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64275 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64277 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64276 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64274 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63880 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63882 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63881 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63883 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58048 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58050 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58047 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58105 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58103 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58104 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63755 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63758 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63757 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63756 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63789 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63792 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63793 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63791 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63818 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63815 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63817 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63816 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63832 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63835 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63833 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63834 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63946 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63947 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63944 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63945 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63072 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63071 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63073 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63070 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63130 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63132 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63131 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63133 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63167 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63169 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63168 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63166 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56786 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56784 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56787 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56785 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56859 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56862 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56861 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56860 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56446 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56445 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56443 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56444 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49355 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49352 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49353 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49354 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49403 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49404 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49405 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49402 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49687 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49686 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49684 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49720 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49718 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49721 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49719 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49785 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49786 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49783 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49816 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49815 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49814 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49813 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60645 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60646 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60644 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60643 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55159 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55161 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55160 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55158 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55208 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55207 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55205 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55206 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55249 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55248 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55247 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55250 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55305 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55304 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55306 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55303 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55389 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55388 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55390 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55387 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55421 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55423 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55420 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55422 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55520 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55519 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55517 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55518 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55559 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55558 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55557 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55556 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60544 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60546 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60545 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60543 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57196 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57197 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57195 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57194 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57248 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57249 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57251 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57256 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57253 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57255 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57252 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57279 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57280 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57278 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57277 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57331 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57373 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57374 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57376 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57375 - "POST /generate HTTP/1.1" 200 OK

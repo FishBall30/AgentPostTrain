@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-12-11T15:06:02.0516787Z",
+  "process_id": 32700,
+  "action": "terminated_stalled_bootstrap",
+  "reason": "No asset bytes written after more than seven minutes; original run/source retained; retry with bounded range downloader",
+  "original_run": "20261211T145754594058Z-assets",
+  "gpu_used": false,
+  "process_exit_code": 1,
+  "original_run_json_preserved": true
+}
