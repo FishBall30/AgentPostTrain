@@ -1,0 +1,28 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/record_completion_vllm.py",
+    "--output",
+    "reports/runs/completion-teacher-validation-v1",
+    "--server-python",
+    "../portfolio_delivery/vllm_local/runtime/python.exe",
+    "--server-script",
+    "../portfolio_delivery/vllm_local/serve_raw.py",
+    "--split",
+    "validation",
+    "--limit",
+    "100",
+    "--chunk-size",
+    "100",
+    "--temperature",
+    "0.7",
+    "--enable-prefix-caching",
+    "--timeout",
+    "14400"
+  ],
+  "timeout_seconds": 18000,
+  "scope": "planned actual full 100 validation teacher candidates; start only after successful train recovery and archival commit"
+}

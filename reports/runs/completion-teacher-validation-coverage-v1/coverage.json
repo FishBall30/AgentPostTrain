@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "observed_at": "2026-12-12T03:47:05.895389+00:00",
+  "task_count": 100,
+  "task_manifest_sha256": "294191b30638b4c59bef8c1aec2350ad6c6360ad85b321239afa17d0e8f0ba13",
+  "original_contract_successes": 33,
+  "scope": "all 100 unfiltered original-contract validation teacher candidates; not cleaned or selected-model evaluation",
+  "wrapper_run_sha256": "aba71d7a71e7c55f9851aca50332388fa22867a67d0cd7c0bbf1017a87c690cb",
+  "sampling_run_sha256": "9e538f81692b41761c1c8b37ed6136e83db5f45a2f7ca3060e4d9600925bd464"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "vllm_launcher.py",
+    "git_revision": "b9bf9af514436ff7b82a721a81fb4cb966140578",
+    "git_blob_sha1": "1dab4fb0e082931ae62c5c978a8a685e76671ba2",
+    "size": 40475,
+    "sha256": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "source": "https://github.com/aivrar/vllm-windows-build/blob/b9bf9af514436ff7b82a721a81fb4cb966140578/vllm_launcher.py"
+  },
+  {
+    "name": "engine_dispatcher.py",
+    "git_revision": "b9bf9af514436ff7b82a721a81fb4cb966140578",
+    "git_blob_sha1": "ba1f5737a6c8603906bec3841fc81a55b9377201",
+    "size": 2493,
+    "sha256": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "source": "https://github.com/aivrar/vllm-windows-build/blob/b9bf9af514436ff7b82a721a81fb4cb966140578/engine_dispatcher.py"
+  },
+  {
+    "name": "LICENSE",
+    "git_revision": "b9bf9af514436ff7b82a721a81fb4cb966140578",
+    "git_blob_sha1": "6200b5d6f22be79a71d0dfa5436a29141ec72148",
+    "size": 1063,
+    "sha256": "ec534dee156098098594cdd32f8c7715b49cfd91ab06d814c505869d54d767b7",
+    "source": "https://github.com/aivrar/vllm-windows-build/blob/b9bf9af514436ff7b82a721a81fb4cb966140578/LICENSE"
+  }
+]
