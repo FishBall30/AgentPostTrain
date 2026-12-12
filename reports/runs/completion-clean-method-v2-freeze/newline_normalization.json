@@ -1,0 +1,8 @@
+{
+  "path": "data/manifests/completion_experiment_matrix.json",
+  "reason": "normalize working bytes to committed LF; JSON semantic equality verified",
+  "before_sha256": "cc7a2d8ca2f1b6668e5db8b38194a8679060d8b8227b58104c4bf927d32b0b85",
+  "after_sha256": "6417a96645ee774b7d7d43cf100adb33dd8094d7bf2aec826491ce40407b18de",
+  "json_equal": true,
+  "matches_git_head_blob": true
+}
