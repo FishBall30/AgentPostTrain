@@ -1,0 +1,7 @@
+{
+  "name": "torch-2.14.0+cu130-cp313-cp313-win_amd64.whl",
+  "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp313-cp313-win_amd64.whl",
+  "size": 1990601610,
+  "sha256": "a980c9af25fbe3f5d8cf3880dd66628bcb45ad5aaf82ee380fd04f35d5e2e96b",
+  "source": "https://download.pytorch.org/whl/cu130/torch/"
+}

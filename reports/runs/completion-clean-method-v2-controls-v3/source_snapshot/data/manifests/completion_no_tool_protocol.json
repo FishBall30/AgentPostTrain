@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evaluation_contract": "completion-no-tool-v1",
+  "tasks": {
+    "train": {
+      "count": 16,
+      "sha256": "f8426bbfe820f8b950cad2363026445fe16e9bebda5ca0a1d1f05fb77b069fee"
+    },
+    "validation": {
+      "count": 8,
+      "sha256": "46d44759e1ae40a4e50b49bc8df1f3f6eea46f33ff74dbb790853c4e4d5a2afb"
+    },
+    "test": {
+      "count": 12,
+      "sha256": "478aee6eb0a3ccca9fc9f23595bc495dc0dea2b19b2e5de976a2fc811177c0cf"
+    }
+  },
+  "teacher": {
+    "temperature": 0.7,
+    "max_new_tokens": 256,
+    "splits": [
+      "train",
+      "validation"
+    ],
+    "base_only": true
+  },
+  "diagnostic": {
+    "temperature": 0.0,
+    "max_new_tokens": 256,
+    "split": "test",
+    "selection_allowed": false,
+    "requires_completed_validation_only_dpo_selection": true
+  },
+  "scope": "separate original synthetic no-tool refusal/terminal clarification supplement; no broad refusal safety claim; main1500/100/200 unchanged",
+  "unified_cleaner": {
+    "raw_candidates": 1640,
+    "unique_source_tasks": 1624,
+    "general_fraction_basis": "final encoded train rows"
+  }
+}

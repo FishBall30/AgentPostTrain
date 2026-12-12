@@ -1,0 +1,24 @@
+{
+  "status": "refrozen_before_any_new_Judge_or_BGE_run",
+  "recorded_at": "2026-12-12T04:38:42.729600+00:00",
+  "changes_since_first_freeze": [
+    "Explicit original judge_model field binding for authentic old cleaner only; old run remains unchanged",
+    "Candidate-shared deterministic first-occurrence opaque aliases preserve same/different entity relations"
+  ],
+  "files_sha256": {
+    "src/agentposttrain/completion_clean_semantics.py": "1e7832aefdd8830f4cf12392630ad5247bf72e7eb4cc40950fa309e820777189",
+    "src/agentposttrain/historical_replay.py": "747bc301d4ec2e607be5507e83fb700a9a6947ef7582eddab37ed032774ed2a9",
+    "src/agentposttrain/unified_clean.py": "3a75742ca502642cfce3dcb505f9e90d73792a144ec70110b0c07dba10c130a3",
+    "scripts/clean_completion.py": "0c331867521e05c05b6f3ac533ca47aa04942ab535f2b95751c0b9ae6fea2102",
+    "tests/test_completion_clean_semantics.py": "fc078f7112a4aa56ebca6c5942bdf79be4af981086e3b2ff6b01bf5add265e8c",
+    "data/manifests/completion_experiment_matrix.json": "6417a96645ee774b7d7d43cf100adb33dd8094d7bf2aec826491ce40407b18de",
+    "docs/experiments/completion-clean-method-v2.md": "26f5e3675846d048b951400a1abfee795dd88ffe0a99607b96ea2db5caaf5776"
+  },
+  "affected_controls": "reports/runs/completion-clean-method-v2-controls-v3/run.json",
+  "affected_controls_count": 35,
+  "historical_default_contract_controls": "reports/runs/completion-clean-method-v2-interruption-controls/run.json",
+  "retained_failed_full_preflight": "reports/runs/completion-clean-method-v2-preflight-v1/run.json",
+  "final_cell": "new_dedup_new_judge",
+  "all642_newjudgments_required": true,
+  "no_retention_count_tuning": true
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "predeclared_experiment_matrix_not_a_result",
+  "base_model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "primary_protocol": "data/manifests/completion_protocol.json",
+  "no_tool_protocol": "data/manifests/completion_no_tool_protocol.json",
+  "raw_candidates": {
+    "serial_train": 1500,
+    "serial_validation": 100,
+    "parallel_train_variants": 8,
+    "parallel_validation_variants": 8,
+    "no_tool_train": 16,
+    "no_tool_validation": 8,
+    "total_candidates": 1640,
+    "independent_source_tasks": 1624
+  },
+  "parallel_prompt_development": {
+    "retained_development_run": "reports/runs/completion-parallel-train-v1/completion-parallel-train-v1-execution",
+    "train_only_development_records": 8,
+    "development_strict_successes": 0,
+    "development_actual_model_outputs": 16,
+    "development_actual_confirmed_read_calls": 24,
+    "observed_failure": "all eight FINAL_FIELDS: facts arrays despite successful three-source reads",
+    "bounded_change": "one public JSON-object structure clarification; no reference values, no validator relaxation",
+    "primary_record_version": "parallel-read-episode-v2",
+    "primary_fixed_train_and_validation": [
+      8,
+      8
+    ],
+    "further_prompt_tuning_allowed": false,
+    "planned_completed_candidate_record_ledger": 1648,
+    "ledger_scope": "1640 primary candidate records plus eight complete development records only; not all infrastructure attempts, raw outputs or distinct source tasks. Interrupted/unclosed teacher raw calls are reported separately."
+  },
+  "cleaning": {
+    "old_source_replay": "authenticate original Git source A and raw artifact B, then report current-contract deltas without rewriting historical execution",
+    "partial_inputs": "explicit contiguous persisted prefixes only; preserve every original failure and unknown-exit interruption receipt",
+    "union_identity": "task_id plus variant",
+    "bge_similarity": 0.92,
+    "duplicate_rule": "strictly >.92; sorted candidate_id, within original split and actual public behavior shape; representatives fixed before Judge; no duplicate resurrection",
+    "judge": "same pinned local base model; not human ground truth",
+    "general_fraction_encoded_train_rows": [
+      0.15,
+      0.2
+    ],
+    "class_quota_padding": false,
+    "deduplication_method": "public-behavior-shape-plus-bge-v2",
+    "bounded_revision": "docs/experiments/completion-clean-method-v2.md; one train-evidence-driven method correction, no further retention-count tuning",
+    "baseline_negative_run": "reports/runs/completion-unified-clean-v1/completion-unified-clean-v1-execution",
+    "judge_revision": "all same 642 L2 candidates rejudged under explicit authorized behavior/refusal/clarification rubric; same pinned base",
+    "descriptive_comparison": "old/new deduplication method by old/new Judge; grouping and representation change together; final cell predeclared new/new"
+  },
+  "sft": {
+    "framework": "LLaMA-Factory 0.9.5",
+    "precision": "NF4 double quantization, BF16 compute",
+    "ranks": [
+      16,
+      32
+    ],
+    "learning_rates": [
+      0.0001,
+      2e-05
+    ],
+    "epochs_each": 2,
+    "accumulation": 8,
+    "alpha_rule": "2 * rank",
+    "selection": "common validation causal loss, then lower rank, then lower learning rate",
+    "profile_required": "rank32 actual prepared-model train accumulation and validation shape probes, Adam resident; discarded profile adapter"
+  },
+  "preferences": {
+    "model": "selected SFT",
+    "train_tasks": 65,
+    "validation_tasks": 26,
+    "samples_per_task": 4,
+    "temperature": 0.8,
+    "pair_rule": "same actual visible prefix, first divergent assistant action, actual final success/failure; no synthetic loser or label repair"
+  },
+  "dpo": {
+    "framework": "LLaMA-Factory 0.9.5 DPO",
+    "betas": [
+      0.1,
+      0.2
+    ],
+    "epochs_each": 2,
+    "learning_rate": 5e-06,
+    "accumulation": 4,
+    "reference": "same selected SFT, no gradients, exact full tensor hash invariant",
+    "within_beta_selection": "preference validation loss",
+    "across_beta_selection": "all 100 primary validation strict successes, tie beta0.1",
+    "profile_required": "prepared policy/reference, Adam resident, actual train accumulation and validation shape probes"
+  },
+  "grpo": {
+    "initial_model": "selected SFT",
+    "optimizer_steps": 8,
+    "generations_per_group": 4,
+    "temperature": 0.8,
+    "kl_beta": 0.0,
+    "reward_weights": {
+      "format": 0.3,
+      "execution": 0.5,
+      "efficiency_on_success_only": 0.2
+    },
+    "scope": "first current action token policy loss, actual complete-episode reward; report homogeneous groups and actual parameter changes",
+    "selection": "predeclared final checkpoint, no validation/test selection"
+  },
+  "post_selection_comparison": {
+    "models": [
+      "base",
+      "selected_sft",
+      "selected_dpo",
+      "predeclared_final_grpo"
+    ],
+    "primary_test": 200,
+    "general_anchors": 24,
+    "separate_no_tool_diagnostic": 12,
+    "backend": "pinned community Windows vLLM raw token service",
+    "prefix_caching": true,
+    "temperature": 0.0,
+    "max_new_tokens_primary_and_no_tool": 256,
+    "max_new_tokens_anchor": 96,
+    "test_based_tuning_allowed": false
+  },
+  "framework_ablation": {
+    "model": "selected DPO",
+    "split": "validation",
+    "tasks_each": 26,
+    "arms": [
+      "react_full",
+      "plan_full",
+      "plan_window",
+      "plan_summary",
+      "plan_summary_bge"
+    ],
+    "model_selection_allowed": false
+  },
+  "deployment": {
+    "model": "selected DPO adapter",
+    "service": "pinned community Windows vLLM, not official Linux deployment",
+    "throughput_requests_each": 16,
+    "concurrency": [
+      1,
+      4
+    ],
+    "max_new_tokens": 64,
+    "prefix_caching": false
+  },
+  "evidence_rule": "Only actual completed run manifests establish execution. Failed, truncated, interrupted and negative outcomes remain public. No promise of model improvement or human mastery."
+}

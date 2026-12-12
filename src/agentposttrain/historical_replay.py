@@ -132,7 +132,9 @@ class CommittedRun:
     authenticated against the exact Git A blob and recorded SHA256. Every raw
     result, request, task and original run manifest must be committed in B.
     """
-    def __init__(self,root,folder,*,allow_partial=False):
+    def __init__(self,root,folder,*,allow_partial=False,model_field='model'):
+        if model_field not in ('model','judge_model'):
+            raise ValueError('explicit supported producer model field required')
         self.root=Path(root).resolve();self.folder=Path(folder).resolve()
         if not self.folder.is_relative_to(self.root/'reports/runs'):
             raise ValueError('sampling evidence must be inside this repository reports/runs')
@@ -148,6 +150,8 @@ class CommittedRun:
         runpath=_safe_file(self.folder,'run.json')
         run_sha=authenticate(runpath)
         self.run=json.loads(runpath.read_text(encoding='utf-8'))
+        if model_field=='judge_model' and self.run.get('cleaner_contract')!='unified-teacher-clean-v2-no-tool':
+            raise ValueError('judge_model binding is limited to the authentic original cleaning baseline')
         completed=self.run.get('status')=='completed' and type(self.run.get('exit_code')) is int and self.run['exit_code']==0
         partial=allow_partial is True and self.run.get('status')=='failed' and type(self.run.get('exit_code')) is int and self.run['exit_code']>0
         interrupted=allow_partial is True and self.run.get('status')=='running'
@@ -198,7 +202,7 @@ class CommittedRun:
                     raise ValueError('unbound duplicate source snapshot artifact')
             else:authenticate(path,expected)
         self.binding={'path':str(self.folder),'run_sha256':run_sha,'code_commit':self.run['code_commit'],
-            'artifact_commit':self.artifact_commit,'model':self.run['model'],
+            'artifact_commit':self.artifact_commit,'model':self.run[model_field],
             'original_run_status':self.run['status'],'original_run_exit_code':self.run.get('exit_code'),
             'partial_evidence_selected':partial,
             'artifact_files_verified':len(artifacts),'source_files_verified':len(self.run['source_manifest']),
@@ -211,7 +215,8 @@ class CommittedRun:
                 process_observation_stdout_sha256=self.interruption_observation['process_observation_stdout_sha256'],
                 exit_code_known=False,
                 process_absence_scope='external archived observation at its recorded time only; not an inferred exit code or current OS claim')
-        if self.run['model']['assets']['model_id']!='Qwen/Qwen2.5-7B-Instruct':
+        if model_field!='model':self.binding['original_model_field']=model_field
+        if self.run[model_field]['assets']['model_id']!='Qwen/Qwen2.5-7B-Instruct':
             raise ValueError('actual pinned Qwen7B teacher evidence required')
 
     def verify_current_bytes(self):

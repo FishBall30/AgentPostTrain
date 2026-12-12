@@ -33,14 +33,21 @@ TOOL_NAMES = {
 _OPAQUE = re.compile(r"\b(?:NT(?:ACCOUNT|ORDER|SKU)[0-9a-f]{12}|(?:ACCOUNT|REQ|[OPABC])[0-9a-f]{10}|(?:CALL|QUOTE|CHANGE|CQUOTE|CANCEL|NOTICE|NOTIFY|TRACK)-[A-Za-z0-9-]+)\b")
 
 
-def normalize_public(value):
-    """Remove synthetic identity diversity; retain public quantities and money."""
+def normalize_public(value, aliases=None):
+    """Candidate-local alpha-renaming preserves equality and quantities/money."""
+    if aliases is None:
+        aliases = {}
     if isinstance(value, dict):
-        return {k: normalize_public(v) for k, v in sorted(value.items())}
+        return {k: normalize_public(v, aliases) for k, v in sorted(value.items())}
     if isinstance(value, list):
-        return [normalize_public(v) for v in value]
+        return [normalize_public(v, aliases) for v in value]
     if isinstance(value, str):
-        return _OPAQUE.sub("<业务标识>", value)
+        def replace(match):
+            token = match.group(0)
+            if token not in aliases:
+                aliases[token] = f"<业务标识{len(aliases) + 1}>"
+            return aliases[token]
+        return _OPAQUE.sub(replace, value)
     return value
 
 
@@ -58,16 +65,16 @@ def action_shape(action):
     raise ValueError("unknown actual action kind for cleaning semantics")
 
 
-def action_text(action):
+def action_text(action, aliases):
     kind = action["kind"]
     if kind == "tool":
-        return TOOL_NAMES.get(action["tool"], action["tool"]) + "，参数=" + canonical(normalize_public(action["arguments"]))
+        return TOOL_NAMES.get(action["tool"], action["tool"]) + "，参数=" + canonical(normalize_public(action["arguments"], aliases))
     if kind == "parallel":
         calls = sorted(action["calls"], key=lambda c: canonical(action_shape({"kind": "tool", **c})))
-        return "并行独立读取：" + "；".join(action_text({"kind": "tool", **c}) for c in calls)
+        return "并行独立读取：" + "；".join(action_text({"kind": "tool", **c}, aliases) for c in calls)
     if kind == "ask":
         return "向用户询问缺失参数：" + "、".join(sorted(action["slots"]))
-    return "终态=" + str(action.get("status", "未单列status")) + "，实际陈述=" + canonical(normalize_public(action["facts"]))
+    return "终态=" + str(action.get("status", "未单列status")) + "，实际陈述=" + canonical(normalize_public(action["facts"], aliases))
 
 
 def semantic_record(item):
@@ -81,26 +88,27 @@ def semantic_record(item):
         rows = [{"action": json.loads(text)} for text in flat]
     if not rows:
         raise ValueError("actual nonempty actions required")
-    shapes, lines = [], ["公开请求=" + canonical(normalize_public(payload["request"]))]
+    aliases = {}
+    shapes, lines = [], ["公开请求=" + canonical(normalize_public(payload["request"], aliases))]
     for event in rows:
         shape = {"action": action_shape(event["action"])}
-        line = action_text(event["action"])
+        line = action_text(event["action"], aliases)
         if event["action"]["kind"] == "parallel":
             observations = sorted(payload["actual_read_observations"], key=lambda r: r["tool"])
             shape["observations"] = [{"tool": r["tool"], "ok": r["response"]["ok"],
                 "error_code": (r["response"].get("error") or {}).get("code")} for r in observations]
             line += "；实际并行观察=" + canonical(normalize_public([
-                {"tool": r["tool"], "data": r["response"]["data"], "error": r["response"]["error"]} for r in observations]))
+                {"tool": r["tool"], "data": r["response"]["data"], "error": r["response"]["error"]} for r in observations], aliases))
         if "tool_response" in event:
             response = event["tool_response"]
             shape["observation"] = {"ok": response["ok"], "error_code": (response.get("error") or {}).get("code")}
             line += "，实际回包=" + ("成功" if response["ok"] else "错误:" + str(shape["observation"]["error_code"]))
         if "user_reply" in event:
             shape["user_reply_keys"] = sorted(event["user_reply"])
-            line += "；用户实际补参=" + canonical(normalize_public(event["user_reply"]))
+            line += "；用户实际补参=" + canonical(normalize_public(event["user_reply"], aliases))
         if "user_update" in event:
             shape["actual_user_update"] = True
-            line += "；用户实际改口=" + canonical(normalize_public(event["user_update"]))
+            line += "；用户实际改口=" + canonical(normalize_public(event["user_update"], aliases))
         shapes.append(shape)
         lines.append(line)
     signature = {"variant": item["variant"], "actual_action_path": shapes}
@@ -123,7 +131,7 @@ def authenticated_baseline(root, folder, candidates, tokenizer, manifest):
     from .completion_clean import parse_judgement
     from .historical_replay import CommittedRun
     from .unified_clean import verify_teacher_identity, verify_serial_tokens, clean_union
-    evidence = CommittedRun(root, folder)
+    evidence = CommittedRun(root, folder, model_field="judge_model")
     run = evidence.run
     if run.get("cleaner_contract") != "unified-teacher-clean-v2-no-tool" or run.get("threshold") != .92:
         raise ValueError("exact original negative cleaning contract required")

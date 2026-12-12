@@ -28,7 +28,17 @@ class SemanticsControls(unittest.TestCase):
         left, right = semantic_record(a), semantic_record(b)
         self.assertEqual(left["comparison_key"], right["comparison_key"])
         self.assertEqual(left["semantic_text"], right["semantic_text"])
-        self.assertEqual(normalize_public("NTORDER012345abcdef REQ0123456789 TRACK-O0123456789"), "<业务标识> <业务标识> <业务标识>")
+        self.assertEqual(normalize_public("NTORDER012345abcdef REQ0123456789 TRACK-O0123456789"), "<业务标识1> <业务标识2> <业务标识3>")
+
+    def test_aliases_preserve_same_vs_different_entities_across_request_and_path(self):
+        a = item(); b = deepcopy(a)
+        b["judge_payload"]["events"][-1]["action"]["facts"]["order_id"] = "Pabcdef0123"
+        left, right = semantic_record(a), semantic_record(b)
+        self.assertEqual(left["comparison_key"], right["comparison_key"])
+        self.assertNotEqual(left["semantic_text"], right["semantic_text"])
+        self.assertNotIn("<业务标识2>", left["semantic_text"])
+        self.assertIn("<业务标识2>", right["semantic_text"])
+        self.assertEqual(normalize_public("O0123456789 Pabcdef0123 O0123456789"), "<业务标识1> <业务标识2> <业务标识1>")
 
     def test_quantity_changes_text_not_behavior_group(self):
         a = item(); b = deepcopy(a); b["judge_payload"]["request"]["slots"]["quantity"] = 3
@@ -96,6 +106,19 @@ class SemanticsControls(unittest.TestCase):
         self.assertNotEqual(JUDGE_V1, JUDGE_V2)
         for clause in ("而不是评判或执行", "UNSUPPORTED_OPERATION", "ask即终态", "问错信息", "独立判断"):
             self.assertIn(clause, JUDGE_V2)
+
+    def test_authentic_baseline_judge_identity_has_explicit_original_field(self):
+        from agentposttrain.historical_replay import CommittedRun
+        folder = ROOT / "reports/runs/completion-unified-clean-v1/completion-unified-clean-v1-execution"
+        evidence = CommittedRun(ROOT, folder, model_field="judge_model")
+        self.assertNotIn("model", evidence.run)
+        self.assertEqual(evidence.binding["model"], evidence.run["judge_model"])
+        self.assertEqual(evidence.binding["original_model_field"], "judge_model")
+        self.assertTrue(evidence.verify_current_bytes())
+        with self.assertRaises(ValueError):
+            CommittedRun(ROOT, ROOT / "reports/runs/completion-teacher-validation-v1/sampling", model_field="judge_model")
+        with self.assertRaises(ValueError):
+            CommittedRun(ROOT, folder, model_field="untrusted_arbitrary_field")
 
 
 if __name__ == "__main__":

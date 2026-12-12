@@ -1,0 +1,19 @@
+test_default_rejects_nonfinalized_running_run (test_interruption.RealCommittedEvidenceTests.test_default_rejects_nonfinalized_running_run) ... ok
+test_dirty_original_byte_digest_is_rejected_without_touching_real_file (test_interruption.RealCommittedEvidenceTests.test_dirty_original_byte_digest_is_rejected_without_touching_real_file) ... ok
+test_existing_completed_and_failed_partial_contracts_still_load (test_interruption.RealCommittedEvidenceTests.test_existing_completed_and_failed_partial_contracts_still_load) ... ok
+test_explicit_receipt_preserves_and_replays_all_68_prefix_records (test_interruption.RealCommittedEvidenceTests.test_explicit_receipt_preserves_and_replays_all_68_prefix_records) ... ok
+test_missing_committed_or_dirty_observer_stdout_is_rejected (test_interruption.RealCommittedEvidenceTests.test_missing_committed_or_dirty_observer_stdout_is_rejected) ... ok
+test_uncommitted_receipt_cannot_authenticate_old_run (test_interruption.RealCommittedEvidenceTests.test_uncommitted_receipt_cannot_authenticate_old_run) ... ok
+test_actual_exit_field_cannot_be_silently_omitted (test_interruption.ReceiptTests.test_actual_exit_field_cannot_be_silently_omitted) ... ok
+test_actual_observer_receipt_retains_unknown_exit (test_interruption.ReceiptTests.test_actual_observer_receipt_retains_unknown_exit) ... ok
+test_false_flags_cannot_override_recorded_live_process (test_interruption.ReceiptTests.test_false_flags_cannot_override_recorded_live_process) ... ok
+test_mutated_receipt_statements_are_rejected (test_interruption.ReceiptTests.test_mutated_receipt_statements_are_rejected) ... ok
+test_observation_stdout_json_must_match_exact_statement (test_interruption.ReceiptTests.test_observation_stdout_json_must_match_exact_statement) ... ok
+test_run_source_failure_cannot_be_overridden_by_observer (test_interruption.ReceiptTests.test_run_source_failure_cannot_be_overridden_by_observer) ... ok
+test_self_referential_manifest_is_rejected (test_interruption.ReceiptTests.test_self_referential_manifest_is_rejected) ... ok
+test_unsafe_or_missing_observation_path_is_rejected (test_interruption.ReceiptTests.test_unsafe_or_missing_observation_path_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.459s
+
+OK
