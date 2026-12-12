@@ -1,0 +1,144 @@
+{
+  "kind": "descriptive old/new deduplication method by old/new Judge; grouping and representation change together",
+  "predeclared_final_cell": "new_dedup_new_judge",
+  "selected_by_outcome": false,
+  "cells": {
+    "old_dedup_old_judge": {
+      "summary": {
+        "input": 1640,
+        "accepted": 9,
+        "cosine_threshold_strict_greater_than": 0.92,
+        "embedding_dimension": 512,
+        "deduplication": "one deterministic greedy union per original split, sorted (task_id, variant); representatives fixed before judge",
+        "judge_is_human_ground_truth": false,
+        "new_contract_rejections": 47,
+        "l1_scored": 1593,
+        "l1_pass": 1188,
+        "l2_pass": 642,
+        "bge_representatives": 15,
+        "judge_accepted": 9,
+        "rejections": {
+          "L1_STRUCTURE": 405,
+          "L2_EXECUTION_OR_FACTS": 546,
+          "L3_BGE_SIMILARITY": 627,
+          "L3_MODEL_JUDGE": 6,
+          "NEW_CONTRACT_REJECTION": 47
+        }
+      },
+      "accepted_episodes": {
+        "train": {
+          "serial_dialogue": 5
+        },
+        "validation": {
+          "no_tool_terminal": 1,
+          "serial_dialogue": 2,
+          "parallel_order_shipping_payment": 1
+        }
+      }
+    },
+    "old_dedup_new_judge": {
+      "summary": {
+        "input": 1640,
+        "accepted": 13,
+        "cosine_threshold_strict_greater_than": 0.92,
+        "embedding_dimension": 512,
+        "deduplication": "one deterministic greedy union per original split, sorted (task_id, variant); representatives fixed before judge",
+        "judge_is_human_ground_truth": false,
+        "new_contract_rejections": 47,
+        "l1_scored": 1593,
+        "l1_pass": 1188,
+        "l2_pass": 642,
+        "bge_representatives": 15,
+        "judge_accepted": 13,
+        "rejections": {
+          "L1_STRUCTURE": 405,
+          "L2_EXECUTION_OR_FACTS": 546,
+          "L3_BGE_SIMILARITY": 627,
+          "L3_MODEL_JUDGE": 2,
+          "NEW_CONTRACT_REJECTION": 47
+        }
+      },
+      "accepted_episodes": {
+        "train": {
+          "no_tool_terminal": 2,
+          "serial_dialogue": 5
+        },
+        "validation": {
+          "no_tool_terminal": 3,
+          "serial_dialogue": 2,
+          "parallel_order_shipping_payment": 1
+        }
+      }
+    },
+    "new_dedup_old_judge": {
+      "summary": {
+        "input": 1640,
+        "accepted": 30,
+        "cosine_threshold_strict_greater_than": 0.92,
+        "embedding_dimension": 512,
+        "deduplication": "split- and public-behavior-shape-local greedy, sorted (task_id, variant); representatives fixed before judge",
+        "judge_is_human_ground_truth": false,
+        "new_contract_rejections": 47,
+        "l1_scored": 1593,
+        "l1_pass": 1188,
+        "l2_pass": 642,
+        "bge_representatives": 43,
+        "judge_accepted": 30,
+        "rejections": {
+          "L1_STRUCTURE": 405,
+          "L2_EXECUTION_OR_FACTS": 546,
+          "L3_BGE_SIMILARITY": 599,
+          "L3_MODEL_JUDGE": 13,
+          "NEW_CONTRACT_REJECTION": 47
+        }
+      },
+      "accepted_episodes": {
+        "train": {
+          "no_tool_terminal": 2,
+          "serial_dialogue": 14,
+          "parallel_order_shipping_payment": 1
+        },
+        "validation": {
+          "no_tool_terminal": 1,
+          "serial_dialogue": 11,
+          "parallel_order_shipping_payment": 1
+        }
+      }
+    },
+    "new_dedup_new_judge": {
+      "summary": {
+        "input": 1640,
+        "accepted": 34,
+        "cosine_threshold_strict_greater_than": 0.92,
+        "embedding_dimension": 512,
+        "deduplication": "split- and public-behavior-shape-local greedy, sorted (task_id, variant); representatives fixed before judge",
+        "judge_is_human_ground_truth": false,
+        "new_contract_rejections": 47,
+        "l1_scored": 1593,
+        "l1_pass": 1188,
+        "l2_pass": 642,
+        "bge_representatives": 43,
+        "judge_accepted": 34,
+        "rejections": {
+          "L1_STRUCTURE": 405,
+          "L2_EXECUTION_OR_FACTS": 546,
+          "L3_BGE_SIMILARITY": 599,
+          "L3_MODEL_JUDGE": 9,
+          "NEW_CONTRACT_REJECTION": 47
+        }
+      },
+      "accepted_episodes": {
+        "train": {
+          "no_tool_terminal": 4,
+          "serial_dialogue": 14,
+          "parallel_order_shipping_payment": 1
+        },
+        "validation": {
+          "no_tool_terminal": 3,
+          "serial_dialogue": 11,
+          "parallel_order_shipping_payment": 1
+        }
+      }
+    }
+  }
+}
