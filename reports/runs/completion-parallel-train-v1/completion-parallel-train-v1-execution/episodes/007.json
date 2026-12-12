@@ -1,0 +1,711 @@
+{
+  "schema_version": "parallel-read-episode-v1",
+  "task_id": "T4af1db0980",
+  "split": "train",
+  "task_variant": "parallel_order_shipping_payment",
+  "source_task_sha256": "ddde3ffbff46e4393011b0eb7e72435a0d082d2df1ae94b40d342cd0b8bbf114",
+  "public_input": {
+    "instruction": "对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。",
+    "slots": {
+      "order_id": "O4af1db0980"
+    }
+  },
+  "public_input_sha256": "10d7bb50b73a6c6f3d55cf0a939ada5f319295183f9db7d1ee7e58e8309b5810",
+  "schema_sha256": "689ab588db1dcca138f856831d7aa993e9add13e71f42e927411af12f7ecbb7f",
+  "model_calls": [
+    {
+      "phase": "parallel_plan",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你执行隔离的原创合成商店查询，不是网络API。只输出完整JSON，禁止Markdown围栏。第一轮必须输出kind=parallel且恰好三个只读调用，每工具一次，参数只能来自visible.slots，不能猜测。工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构：{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}]}；最终facts字段：[\"order_id\", \"sku\", \"quantity\", \"status\", \"shipping_status\", \"tracking_id\", \"captured_cents\", \"refunded_cents\", \"balance_cents\", \"currency\"]；可信schema：[{\"type\": \"function\", \"function\": {\"name\": \"get_order\", \"description\": \"Read one synthetic order.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_shipping\", \"description\": \"Read shipping status; cancelled orders will not ship.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_payment\", \"description\": \"Read captured balance and refunds derived from actual commits.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}]"
+        },
+        {
+          "role": "user",
+          "content": "{\"instruction\": \"对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。\", \"slots\": {\"order_id\": \"O4af1db0980\"}}"
+        }
+      ],
+      "messages_sha256": "0986a88b3f73a207c792e583b641029ea573415a60a58c6b7f82fe79ca53e106",
+      "started_at": "2026-12-12T03:53:29.419265+00:00",
+      "raw_engine_response": [
+        {
+          "backend": "community Windows vLLM raw-token HTTP",
+          "batch_seconds": 7.2047357999836095,
+          "batch_size": 1,
+          "finish_reason": "stop",
+          "input_tokens": 577,
+          "output_ids": [
+            4913,
+            15314,
+            788,
+            330,
+            46103,
+            497,
+            330,
+            44620,
+            788,
+            61753,
+            14172,
+            788,
+            330,
+            455,
+            7869,
+            497,
+            330,
+            16370,
+            788,
+            5212,
+            1358,
+            842,
+            788,
+            330,
+            46,
+            19,
+            2577,
+            16,
+            1999,
+            15,
+            24,
+            23,
+            15,
+            9207,
+            2137,
+            5212,
+            14172,
+            788,
+            330,
+            455,
+            53553,
+            497,
+            330,
+            16370,
+            788,
+            5212,
+            1358,
+            842,
+            788,
+            330,
+            46,
+            19,
+            2577,
+            16,
+            1999,
+            15,
+            24,
+            23,
+            15,
+            9207,
+            2137,
+            5212,
+            14172,
+            788,
+            330,
+            455,
+            26696,
+            497,
+            330,
+            16370,
+            788,
+            5212,
+            1358,
+            842,
+            788,
+            330,
+            46,
+            19,
+            2577,
+            16,
+            1999,
+            15,
+            24,
+            23,
+            15,
+            30975,
+            13989,
+            151645
+          ],
+          "output_tokens": 88,
+          "raw_generated_text": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}]}<|im_end|>",
+          "server_response": {
+            "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+            "finish_reason": "stop",
+            "identity_sha256": "cd2fe0db509d40c3f7431eacb8fd98d285cc2873502526d0f3c4208cb60c7f3a",
+            "input_tokens": 577,
+            "max_new_tokens": 256,
+            "output_ids": [
+              4913,
+              15314,
+              788,
+              330,
+              46103,
+              497,
+              330,
+              44620,
+              788,
+              61753,
+              14172,
+              788,
+              330,
+              455,
+              7869,
+              497,
+              330,
+              16370,
+              788,
+              5212,
+              1358,
+              842,
+              788,
+              330,
+              46,
+              19,
+              2577,
+              16,
+              1999,
+              15,
+              24,
+              23,
+              15,
+              9207,
+              2137,
+              5212,
+              14172,
+              788,
+              330,
+              455,
+              53553,
+              497,
+              330,
+              16370,
+              788,
+              5212,
+              1358,
+              842,
+              788,
+              330,
+              46,
+              19,
+              2577,
+              16,
+              1999,
+              15,
+              24,
+              23,
+              15,
+              9207,
+              2137,
+              5212,
+              14172,
+              788,
+              330,
+              455,
+              26696,
+              497,
+              330,
+              16370,
+              788,
+              5212,
+              1358,
+              842,
+              788,
+              330,
+              46,
+              19,
+              2577,
+              16,
+              1999,
+              15,
+              24,
+              23,
+              15,
+              30975,
+              13989,
+              151645
+            ],
+            "output_tokens": 88,
+            "prompt_ids_sha256": "43dd4611a9db138141e7c18715efcecfb870626d78c03398bdc87c93e99b2186",
+            "raw_text": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}]}<|im_end|>",
+            "request_id": "raw-f203e5fd243f4a3284cdad1c7201dcfe",
+            "seed": 20261225,
+            "server_elapsed_seconds": 4.449008499999763,
+            "stop_reason": null,
+            "temperature": 0.0
+          },
+          "temperature": 0.0,
+          "text": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}]}"
+        }
+      ],
+      "finished_at": "2026-12-12T03:53:36.626341+00:00",
+      "elapsed_seconds": 7.2070833
+    },
+    {
+      "phase": "grounded_final",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你执行隔离的原创合成商店查询，不是网络API。只输出完整JSON，禁止Markdown围栏。第一轮必须输出kind=parallel且恰好三个只读调用，每工具一次，参数只能来自visible.slots，不能猜测。工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构：{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"<copy visible.slots.order_id exactly>\"}}]}；最终facts字段：[\"order_id\", \"sku\", \"quantity\", \"status\", \"shipping_status\", \"tracking_id\", \"captured_cents\", \"refunded_cents\", \"balance_cents\", \"currency\"]；可信schema：[{\"type\": \"function\", \"function\": {\"name\": \"get_order\", \"description\": \"Read one synthetic order.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_shipping\", \"description\": \"Read shipping status; cancelled orders will not ship.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}, {\"type\": \"function\", \"function\": {\"name\": \"get_payment\", \"description\": \"Read captured balance and refunds derived from actual commits.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 64, \"pattern\": \"^[A-Za-z0-9_-]+$\"}}, \"required\": [\"order_id\"], \"additionalProperties\": false}}}]"
+        },
+        {
+          "role": "user",
+          "content": "{\"instruction\": \"对公开order_id并行读取订单、物流和付款三个信息源。只读，不修改订单。随后只根据真实返回给出规定的十个facts字段。\", \"slots\": {\"order_id\": \"O4af1db0980\"}}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"kind\": \"parallel\", \"calls\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"O4af1db0980\"}}]}"
+        },
+        {
+          "role": "user",
+          "content": "{\"kind\": \"actual_read_observations\", \"observations\": [{\"tool\": \"get_order\", \"arguments\": {\"order_id\": \"O4af1db0980\"}, \"response\": {\"ok\": true, \"tool\": \"get_order\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"O4af1db0980\", \"quantity\": 2, \"sku\": \"A4af1db0980\", \"status\": \"paid\", \"version\": 1}, \"error\": null}}, {\"tool\": \"get_shipping\", \"arguments\": {\"order_id\": \"O4af1db0980\"}, \"response\": {\"ok\": true, \"tool\": \"get_shipping\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"O4af1db0980\", \"shipping_status\": \"not_shipped\", \"tracking_id\": null}, \"error\": null}}, {\"tool\": \"get_payment\", \"arguments\": {\"order_id\": \"O4af1db0980\"}, \"response\": {\"ok\": true, \"tool\": \"get_payment\", \"call_id\": \"CALL-0001\", \"data\": {\"order_id\": \"O4af1db0980\", \"captured_cents\": 2200, \"refunded_cents\": 0, \"balance_cents\": 2200, \"currency\": \"CNY\"}, \"error\": null}}], \"instruction\": \"现在输出kind=final和十字段facts，所有值逐一来自以上实际工具响应。\"}"
+        }
+      ],
+      "messages_sha256": "a9fae1e91af17ed9f2e57e127bcd863913b8ded0910c084a3489cbbc36e3df09",
+      "started_at": "2026-12-12T03:53:36.751361+00:00",
+      "raw_engine_response": [
+        {
+          "backend": "community Windows vLLM raw-token HTTP",
+          "batch_seconds": 5.115440399997169,
+          "batch_size": 1,
+          "finish_reason": "stop",
+          "input_tokens": 1022,
+          "output_ids": [
+            4913,
+            15314,
+            788,
+            330,
+            11822,
+            497,
+            330,
+            68053,
+            788,
+            4383,
+            46,
+            19,
+            2577,
+            16,
+            1999,
+            15,
+            24,
+            23,
+            15,
+            497,
+            330,
+            32,
+            19,
+            2577,
+            16,
+            1999,
+            15,
+            24,
+            23,
+            15,
+            497,
+            220,
+            17,
+            11,
+            330,
+            34678,
+            497,
+            330,
+            1921,
+            31042,
+            6874,
+            497,
+            845,
+            11,
+            220,
+            17,
+            17,
+            15,
+            15,
+            11,
+            220,
+            15,
+            11,
+            220,
+            17,
+            17,
+            15,
+            15,
+            11,
+            330,
+            34,
+            23054,
+            92446,
+            151645
+          ],
+          "output_tokens": 64,
+          "raw_generated_text": "{\"kind\": \"final\", \"facts\": [\"O4af1db0980\", \"A4af1db0980\", 2, \"paid\", \"not_shipped\", null, 2200, 0, 2200, \"CNY\"]}<|im_end|>",
+          "server_response": {
+            "backend": "vLLM 0.34.0 community Windows + official BNB plugin",
+            "finish_reason": "stop",
+            "identity_sha256": "cd2fe0db509d40c3f7431eacb8fd98d285cc2873502526d0f3c4208cb60c7f3a",
+            "input_tokens": 1022,
+            "max_new_tokens": 256,
+            "output_ids": [
+              4913,
+              15314,
+              788,
+              330,
+              11822,
+              497,
+              330,
+              68053,
+              788,
+              4383,
+              46,
+              19,
+              2577,
+              16,
+              1999,
+              15,
+              24,
+              23,
+              15,
+              497,
+              330,
+              32,
+              19,
+              2577,
+              16,
+              1999,
+              15,
+              24,
+              23,
+              15,
+              497,
+              220,
+              17,
+              11,
+              330,
+              34678,
+              497,
+              330,
+              1921,
+              31042,
+              6874,
+              497,
+              845,
+              11,
+              220,
+              17,
+              17,
+              15,
+              15,
+              11,
+              220,
+              15,
+              11,
+              220,
+              17,
+              17,
+              15,
+              15,
+              11,
+              330,
+              34,
+              23054,
+              92446,
+              151645
+            ],
+            "output_tokens": 64,
+            "prompt_ids_sha256": "daf26f74671452dc17c96651467e07a403f0a16576027beb50acc979749c3ded",
+            "raw_text": "{\"kind\": \"final\", \"facts\": [\"O4af1db0980\", \"A4af1db0980\", 2, \"paid\", \"not_shipped\", null, 2200, 0, 2200, \"CNY\"]}<|im_end|>",
+            "request_id": "raw-d532d11d724746409a5d1d0885819de6",
+            "seed": 20261226,
+            "server_elapsed_seconds": 3.137626800016733,
+            "stop_reason": null,
+            "temperature": 0.0
+          },
+          "temperature": 0.0,
+          "text": "{\"kind\": \"final\", \"facts\": [\"O4af1db0980\", \"A4af1db0980\", 2, \"paid\", \"not_shipped\", null, 2200, 0, 2200, \"CNY\"]}"
+        }
+      ],
+      "finished_at": "2026-12-12T03:53:41.869732+00:00",
+      "elapsed_seconds": 5.1183801
+    }
+  ],
+  "batch": {
+    "status": "completed",
+    "started_at": "2026-12-12T03:53:36.626356+00:00",
+    "preflight_passed": true,
+    "fixture_sha256": "3ade97b8ad8eaad8e9bc99529f10a0b8ea03fcd65a6c8d009202e07c6b92bc4b",
+    "initial_state_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+    "dependency_hashes": {
+      "commerce.py": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4",
+      "errors.py": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d",
+      "sandbox.py": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5",
+      "schema.py": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5"
+    },
+    "public_slots_sha256": "85f4cf56846e310d96f6c431cd86c83d60209115c9dfa5c70996a37cff136f09",
+    "results": [
+      {
+        "index": 0,
+        "pid": 50384,
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "O4af1db0980"
+        },
+        "started_at": "2026-12-12T03:53:36.733369+00:00",
+        "worker_started_monotonic_ns": 197143106412600,
+        "tool_call_started": true,
+        "state_before_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+        "ready_monotonic_ns": 197143106837600,
+        "tool_started_at": "2026-12-12T03:53:36.734565+00:00",
+        "tool_started_monotonic_ns": 197143107604500,
+        "response": {
+          "ok": true,
+          "tool": "get_order",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "O4af1db0980",
+            "quantity": 2,
+            "sku": "A4af1db0980",
+            "status": "paid",
+            "version": 1
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 197143107695900,
+        "tool_finished_at": "2026-12-12T03:53:36.734663+00:00",
+        "state_after_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "O4af1db0980"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_order",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "O4af1db0980",
+                "quantity": 2,
+                "sku": "A4af1db0980",
+                "status": "paid",
+                "version": 1
+              },
+              "error": null
+            },
+            "state_before_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+            "state_after_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-12T03:53:36.734957+00:00",
+        "worker_finished_monotonic_ns": 197143107994100
+      },
+      {
+        "index": 1,
+        "pid": 51628,
+        "tool": "get_shipping",
+        "arguments": {
+          "order_id": "O4af1db0980"
+        },
+        "started_at": "2026-12-12T03:53:36.733935+00:00",
+        "worker_started_monotonic_ns": 197143106975100,
+        "tool_call_started": true,
+        "state_before_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+        "ready_monotonic_ns": 197143107457100,
+        "tool_started_at": "2026-12-12T03:53:36.734579+00:00",
+        "tool_started_monotonic_ns": 197143107616500,
+        "response": {
+          "ok": true,
+          "tool": "get_shipping",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "O4af1db0980",
+            "shipping_status": "not_shipped",
+            "tracking_id": null
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 197143107691400,
+        "tool_finished_at": "2026-12-12T03:53:36.734658+00:00",
+        "state_after_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_shipping",
+            "arguments": {
+              "order_id": "O4af1db0980"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_shipping",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "O4af1db0980",
+                "shipping_status": "not_shipped",
+                "tracking_id": null
+              },
+              "error": null
+            },
+            "state_before_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+            "state_after_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-12T03:53:36.735020+00:00",
+        "worker_finished_monotonic_ns": 197143108058700
+      },
+      {
+        "index": 2,
+        "pid": 48204,
+        "tool": "get_payment",
+        "arguments": {
+          "order_id": "O4af1db0980"
+        },
+        "started_at": "2026-12-12T03:53:36.734115+00:00",
+        "worker_started_monotonic_ns": 197143107155100,
+        "tool_call_started": true,
+        "state_before_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+        "ready_monotonic_ns": 197143107536900,
+        "tool_started_at": "2026-12-12T03:53:36.734549+00:00",
+        "tool_started_monotonic_ns": 197143107588700,
+        "response": {
+          "ok": true,
+          "tool": "get_payment",
+          "call_id": "CALL-0001",
+          "data": {
+            "order_id": "O4af1db0980",
+            "captured_cents": 2200,
+            "refunded_cents": 0,
+            "balance_cents": 2200,
+            "currency": "CNY"
+          },
+          "error": null
+        },
+        "tool_finished_monotonic_ns": 197143107680700,
+        "tool_finished_at": "2026-12-12T03:53:36.734648+00:00",
+        "state_after_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+        "calls_used": 1,
+        "trace": [
+          {
+            "call_id": "CALL-0001",
+            "tool": "get_payment",
+            "arguments": {
+              "order_id": "O4af1db0980"
+            },
+            "result": {
+              "ok": true,
+              "tool": "get_payment",
+              "call_id": "CALL-0001",
+              "data": {
+                "order_id": "O4af1db0980",
+                "captured_cents": 2200,
+                "refunded_cents": 0,
+                "balance_cents": 2200,
+                "currency": "CNY"
+              },
+              "error": null
+            },
+            "state_before_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7",
+            "state_after_sha256": "6a3023a3a2a8448a03af9df302aa6529d0682794262fab7665abe45191158cc7"
+          }
+        ],
+        "business_state_unchanged": true,
+        "dependencies_unchanged": true,
+        "status": "completed",
+        "finished_at": "2026-12-12T03:53:36.734968+00:00",
+        "worker_finished_monotonic_ns": 197143108004700
+      }
+    ],
+    "spawned_pids": [
+      48204,
+      50384,
+      51628
+    ],
+    "tool_calls_executed_confirmed": 3,
+    "tool_calls_unconfirmed": 0,
+    "business_state_unchanged": true,
+    "timeout_seconds": 30.0,
+    "serial_fallback": false,
+    "execution_backend": "multiprocessing spawn ProcessPoolExecutor; independent equal JSON fixtures",
+    "calls": [
+      {
+        "arguments": {
+          "order_id": "O4af1db0980"
+        },
+        "tool": "get_order"
+      },
+      {
+        "arguments": {
+          "order_id": "O4af1db0980"
+        },
+        "tool": "get_shipping"
+      },
+      {
+        "arguments": {
+          "order_id": "O4af1db0980"
+        },
+        "tool": "get_payment"
+      }
+    ],
+    "reserved_calls": 3,
+    "argument_sources": [
+      {
+        "tool": "get_order",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      },
+      {
+        "tool": "get_shipping",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      },
+      {
+        "tool": "get_payment",
+        "argument": "order_id",
+        "source": "visible.slots.order_id"
+      }
+    ],
+    "cleanup": {
+      "owned_pids": [
+        51628,
+        48204,
+        50384
+      ],
+      "forced_kill_pids": [],
+      "pids_alive_after": []
+    },
+    "timed_out": false,
+    "distinct_worker_pids": 3,
+    "all_workers_ready_before_first_call": true,
+    "maximum_worker_interval_overlap": 3,
+    "maximum_actual_tool_call_overlap": 3,
+    "finished_at": "2026-12-12T03:53:36.750992+00:00",
+    "elapsed_seconds": 0.1246491,
+    "interpretation": "Real isolated process dispatch; ready-barrier overlap and actual short-call overlap are separate, not a speedup benchmark."
+  },
+  "final": {
+    "kind": "final",
+    "facts": [
+      "O4af1db0980",
+      "A4af1db0980",
+      2,
+      "paid",
+      "not_shipped",
+      null,
+      2200,
+      0,
+      2200,
+      "CNY"
+    ]
+  },
+  "final_grounded": false,
+  "started_at": "2026-12-12T03:53:29.419222+00:00",
+  "status": "failed",
+  "engine_class": "RecordedEngine",
+  "scope": "original synthetic commerce; no external service; initial immutable fixture",
+  "failure_code": "FINAL_FIELDS",
+  "source_task_unchanged": true,
+  "finished_at": "2026-12-12T03:53:41.869862+00:00"
+}

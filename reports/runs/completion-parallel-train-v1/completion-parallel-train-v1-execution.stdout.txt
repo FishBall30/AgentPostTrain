@@ -1,0 +1,9 @@
+{'completed': 1, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 2, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 3, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 4, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 5, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 6, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 7, 'total': 8, 'strict_grounded_success': 0}
+{'completed': 8, 'total': 8, 'strict_grounded_success': 0}
+{'status': 'completed', 'path': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-parallel-train-v1\\completion-parallel-train-v1-execution\\run.json'}
