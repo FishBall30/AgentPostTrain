@@ -1,0 +1,30 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/record_completion_vllm.py",
+    "--output",
+    "reports/runs/completion-teacher-train-recovery-v3",
+    "--server-python",
+    "../portfolio_delivery/vllm_local/runtime/python.exe",
+    "--server-script",
+    "../portfolio_delivery/vllm_local/serve_raw.py",
+    "--split",
+    "train",
+    "--offset",
+    "1256",
+    "--limit",
+    "244",
+    "--chunk-size",
+    "100",
+    "--temperature",
+    "0.7",
+    "--enable-prefix-caching",
+    "--timeout",
+    "14400"
+  ],
+  "timeout_seconds": 21600,
+  "scope": "detached hidden supervisor of exact fixed recovery window 1256..1499"
+}

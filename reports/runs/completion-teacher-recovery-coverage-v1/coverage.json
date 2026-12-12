@@ -1,0 +1,159 @@
+{
+  "status": "completed",
+  "observed_at": "2026-12-12T03:37:02.969479+00:00",
+  "scope": "raw persisted coverage and old-contract outcomes only; new contract replay and L1/L2/L3 are separate later stages",
+  "selection_policy": "all contiguous persisted primary episodes; recovery starts at first not persisted task index, independent of success",
+  "total_original_train_tasks": 1500,
+  "covered_unique_tasks": 1500,
+  "task_manifest_sha256": "7a400b3d6854b002ab429a27a270fbb811341ef221ba0f7f0dcc2b9cc2efeffa",
+  "old_contract_successes": 572,
+  "segments": [
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00000",
+      "offset": 0,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "003187fdaa401fea7b1effe698b902fd75f02bcaeda0e38c937e119540d9cb5d",
+      "old_contract_successes": 40
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00100",
+      "offset": 100,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "1512aecc30fbd2b5ad9f7721e7f2f4967bf75e253553a1004ef640421ac38592",
+      "old_contract_successes": 38
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00200",
+      "offset": 200,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "d272a20b31666c2314065d262631da0e2096ccf60474dbf14d9552ae7fb2076b",
+      "old_contract_successes": 37
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00300",
+      "offset": 300,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "ec351a675795d91a278bca413f8c6b1856894635ddc04064306a735508de7eba",
+      "old_contract_successes": 40
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00400",
+      "offset": 400,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "aaaccf1e03d3ea9aca7835ea5222afa39118f0d9479db0ffae8cbe066d40a30d",
+      "old_contract_successes": 39
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00500",
+      "offset": 500,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "9009427f646a8912b4e417c9ec47692e42813a4b8579954358b273fd7f6202d2",
+      "old_contract_successes": 39
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00600",
+      "offset": 600,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "cf620a2cedf738cacfb1bb758821b37ed1a74911bcd358338df9aa01c9a5519d",
+      "old_contract_successes": 32
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00700",
+      "offset": 700,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "efae918e65d9143de703f12beedd2abd8443b8a78378aaf5ec2176e427f3fc9f",
+      "old_contract_successes": 37
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00800",
+      "offset": 800,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "76e2855be8faed7df33cf88efec53cf29f2fc92684f073f4c37cf6867d1e738e",
+      "old_contract_successes": 44
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-00900",
+      "offset": 900,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "cf5c319dc9c91c9655b1b91e22c2b4d19ffba2a04464444266b9103b424a5430",
+      "old_contract_successes": 35
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-01000",
+      "offset": 1000,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "0fc5991987d70a0f736e38139dc23ac2d801ceb7cde08cc1d4909dac439ee9f5",
+      "old_contract_successes": 42
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-v1/sampling-01100",
+      "offset": 1100,
+      "count": 88,
+      "partial": true,
+      "original_status": "failed",
+      "run_sha256": "4dac83a134f2a022de21ed58dec0e8d239c0b59c7722a74f1ffc307396225b3b",
+      "old_contract_successes": 39
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-recovery-v2/sampling-01188",
+      "offset": 1188,
+      "count": 68,
+      "partial": true,
+      "original_status": "running",
+      "run_sha256": "6f5e1fa4b30e4276dac82598328193b6617cc354e72b664bf0fe474a3dd238c5",
+      "old_contract_successes": 29
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-recovery-v3/sampling-01256",
+      "offset": 1256,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "8e25c0b079ab671ec448e4cdb5247858bea7370c96e697bf3d765eb1c037ac6b",
+      "old_contract_successes": 35
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-recovery-v3/sampling-01356",
+      "offset": 1356,
+      "count": 100,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "27eca4a2338d190b2217b8764a44af768d12a7005b9f94d484efb7b4a2d2db8b",
+      "old_contract_successes": 33
+    },
+    {
+      "path": "reports/runs/completion-teacher-train-recovery-v3/sampling-01456",
+      "offset": 1456,
+      "count": 44,
+      "partial": false,
+      "original_status": "completed",
+      "run_sha256": "2320be282ff1cb806edb8f2e3ba7eefad58e0523bc18d25479bc45e86845014e",
+      "old_contract_successes": 13
+    }
+  ],
+  "excluded_empty_recovery": "reports/runs/completion-teacher-train-recovery-v1",
+  "all_failed_and_interrupted_original_runs_retained": true,
+  "supervisor_source_sha256": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5"
+}
