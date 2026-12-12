@@ -445,5 +445,6 @@
   "persisted_contiguous_terminal_prefix_count": 68,
   "raw_model_batch_count": 55,
   "raw_model_outputs": 220,
-  "not_claimed": "No process exit code or graceful finalization is known. Original run.json and all original files remain unchanged. Absence is an observation at this time, not proof about all future processes."
+  "not_claimed": "No process exit code or graceful finalization is known. Original run.json and all original files remain unchanged. Absence is an observation at this time, not proof about all future processes.",
+  "process_observation_stdout_path": "reports/runs/completion-teacher-recovery-observation-v3/process_observation.stdout.txt"
 }

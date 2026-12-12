@@ -84,6 +84,8 @@
     1259
   ],
   "observed_partial": "reports\\runs\\completion-teacher-train-recovery-v2\\sampling-01188",
-  "interruption_receipt_sha256": "09abdadab2226e59b291c706eeda467730c69ab3d7622f432dcfcc5934c9ae82",
-  "attempt_policy": "Persisted first terminal prefix only; retry every remaining index exactly once in this recovery window irrespective of any observed outcome. Retain all original raw outputs and interrupted running manifest; never select successful attempts. Random grouping/cache history differs."
+  "interruption_receipt_sha256": "1cfd369c0fcf160979905db4e914cac28c7c455c1d766c7c58825e564c985942",
+  "attempt_policy": "Persisted first terminal prefix only; retry every remaining index exactly once in this recovery window irrespective of any observed outcome. Retain all original raw outputs and interrupted running manifest; never select successful attempts. Random grouping/cache history differs.",
+  "prior_interruption_receipt_sha256": "09abdadab2226e59b291c706eeda467730c69ab3d7622f432dcfcc5934c9ae82",
+  "metadata_revision_note": "Bind the previously archived OS observation stdout by repository-relative path plus its unchanged SHA; original producer run and raw model/terminal files remain unchanged."
 }
