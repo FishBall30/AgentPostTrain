@@ -1,0 +1,27 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/record_completion_vllm.py",
+    "--output",
+    "reports/runs/completion-parallel-validation-v2",
+    "--server-python",
+    "../portfolio_delivery/vllm_local/runtime/python.exe",
+    "--server-script",
+    "../portfolio_delivery/vllm_local/serve_raw.py",
+    "--operation",
+    "parallel",
+    "--enable-prefix-caching",
+    "--timeout",
+    "1800",
+    "--",
+    "--split",
+    "validation",
+    "--limit",
+    "8"
+  ],
+  "timeout_seconds": 2400,
+  "scope": "one bounded public object-schema clarification, complete same fixed eight candidates; no further prompt tuning"
+}
