@@ -1,0 +1,17 @@
+{
+  "episodes": 8,
+  "strict_grounded_success": {
+    "numerator": 8,
+    "denominator": 8,
+    "value": 1.0
+  },
+  "model_calls": 16,
+  "whole_batch_preflight_passed": 8,
+  "actual_confirmed_tool_calls": 24,
+  "unconfirmed_tool_calls": 0,
+  "completed_read_batches": 8,
+  "batches_with_three_distinct_pids": 8,
+  "batches_with_all_workers_ready_before_first_tool": 8,
+  "batches_with_actual_short_tool_overlap": 8,
+  "interpretation": "process dispatch, ready barrier and actual short-call overlap are separately measured; no speedup claim; whole-model tasks use real Qwen outputs, not scripted plans"
+}
