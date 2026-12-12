@@ -1,0 +1,27 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/record_completion_vllm.py",
+    "--output",
+    "reports/runs/completion-no-tool-validation-v1",
+    "--server-python",
+    "../portfolio_delivery/vllm_local/runtime/python.exe",
+    "--server-script",
+    "../portfolio_delivery/vllm_local/serve_raw.py",
+    "--operation",
+    "no_tool",
+    "--enable-prefix-caching",
+    "--timeout",
+    "1800",
+    "--",
+    "--mode",
+    "teacher",
+    "--split",
+    "validation"
+  ],
+  "timeout_seconds": 2400,
+  "scope": "planned actual complete fixed supplemental teacher run; no scripted output substitution"
+}

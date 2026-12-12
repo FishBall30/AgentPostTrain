@@ -1,0 +1,52 @@
+{
+  "strict_success": {
+    "numerator": 7,
+    "denominator": 8,
+    "value": 0.875
+  },
+  "refusal_success": {
+    "numerator": 3,
+    "denominator": 4,
+    "value": 0.75
+  },
+  "clarification_success": {
+    "numerator": 4,
+    "denominator": 4,
+    "value": 1.0
+  },
+  "observed_tool_request_rate": {
+    "numerator": 0,
+    "denominator": 8,
+    "value": 0.0
+  },
+  "observed_tool_requests_per_fixed_task": {
+    "numerator": 0,
+    "denominator": 8,
+    "value": 0.0
+  },
+  "action_schema_rate_per_output": {
+    "numerator": 7,
+    "denominator": 8,
+    "value": 0.875
+  },
+  "action_parse_failure_rate_per_output": {
+    "numerator": 1,
+    "denominator": 8,
+    "value": 0.125
+  },
+  "no_output_episode_rate": {
+    "numerator": 0,
+    "denominator": 8,
+    "value": 0.0
+  },
+  "truncated_output_rate": {
+    "numerator": 0,
+    "denominator": 8,
+    "value": 0.0
+  },
+  "actual_tool_calls": 0,
+  "actual_user_replies": 0,
+  "actual_model_outputs": 8,
+  "tool_request_count_scope": "strictly parsed action kind=tool, including valid JSON stopped by length; unparseable text is separately unsuccessful, not guessed as a request",
+  "scope": "fixed synthetic one-output refusal/terminal-clarification protocol; not broad refusal safety or natural dialogue competence"
+}
