@@ -1,0 +1,2 @@
+Saving the dataset (0/1 shards):   0%|          | 0/6 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 6/6 [00:00<00:00, 862.20 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 6/6 [00:00<00:00, 839.31 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/5 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 5/5 [00:00<00:00, 1840.74 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 5/5 [00:00<00:00, 1754.94 examples/s]

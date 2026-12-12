@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-12T04:21:28.413520+00:00",
+  "scope": "detached owned-process execution receipt; actual experiment is the child run",
+  "artifacts_sha256": {
+    "archive.py": "86dfad7f1f4b3e64fe6e6b8294fffb73e224bb238099b2d801410768e12f81c2",
+    "config.json": "60682d0c8e882356af19c6e1cc59d9beaaea2a4f55638947e10e7328737b17b2",
+    "launch.json": "535a34e84a110b4b940b54cf6b8f493557ef3b0cf4e99e91be080713c1a0b161",
+    "launch.ps1": "a8413bb16cd8093a23734d53b682904d767be617b6979b9ac9e3587494e105ff",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.txt": "fc61086c543e96d3bbdb3c7b32b606573516a9518019a740d6c1d7a79f28e591",
+    "supervise.py": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5",
+    "supervisor.json": "bba31570b98d18fedcfba051dd158ced2578604729272bb1a02acd09653f811c"
+  }
+}
