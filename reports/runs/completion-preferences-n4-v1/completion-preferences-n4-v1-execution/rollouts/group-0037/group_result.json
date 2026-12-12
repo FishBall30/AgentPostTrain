@@ -1,0 +1,15 @@
+{
+  "task_id": "T5772189c5f",
+  "split": "train",
+  "summary": {
+    "samples": 4,
+    "successes": 0,
+    "failures": 4,
+    "pairs": 0,
+    "homogeneous_group": true
+  },
+  "pairs": [],
+  "decisions": [],
+  "encoding_decisions": [],
+  "encoded_pairs": []
+}

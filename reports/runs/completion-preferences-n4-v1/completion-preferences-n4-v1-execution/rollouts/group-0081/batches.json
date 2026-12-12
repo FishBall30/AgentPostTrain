@@ -1,0 +1,28 @@
+[
+  {
+    "status": "completed",
+    "task_count": 4,
+    "input_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seconds": 4.672759399982169,
+    "input_tokens": 6552,
+    "output_tokens": 104
+  },
+  {
+    "status": "completed",
+    "task_count": 4,
+    "input_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seconds": 6.871710700012045,
+    "input_tokens": 7024,
+    "output_tokens": 156
+  }
+]

@@ -1,0 +1,196 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "recorded_at": "2026-12-12T05:28:16.717641+00:00",
+  "wall_seconds": 0.7730971999990288,
+  "evidence_commit": "9b3bc20d02ac92d4079de94085e372c448129c0d",
+  "selection_sha256": "e2f029ea115497d508bbba2e575c6039653f7e878f9353a32ad5546afe1e543a",
+  "inputs": [
+    {
+      "run": "reports/runs/completion-sft-r16-lr1e4-v1/run.json",
+      "run_sha256": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+      "trainer_state_sha256": "435e4a2510c822711f09d7ddff87fdef90d161a178f3de8a18d1204f29127ba5"
+    },
+    {
+      "run": "reports/runs/completion-sft-r32-lr1e4-v1/run.json",
+      "run_sha256": "1dc1e35364c018150aaf9d5d111458eab9be2b5aa53fa64a0ba0812a2094cafc",
+      "trainer_state_sha256": "f4dbe90d94474c5b7152f9de4a7b247fbf4ca9760a11d23b6f7c35fb07856dfd"
+    },
+    {
+      "run": "reports/runs/completion-sft-r16-lr2e5-v1/run.json",
+      "run_sha256": "cf87b8b3468afa2bdc3872ede325909428baaca5b073aee3295142106aad566e",
+      "trainer_state_sha256": "3041327443968d46a65d5f166074e962ae9fb7d26edd38ee42b5bdb3292e6fbb"
+    },
+    {
+      "run": "reports/runs/completion-sft-r32-lr2e5-v1/run.json",
+      "run_sha256": "bf75652c4962c546b3c89cd9762114010d287506fd0a7b84449c0e813dc7f1e1",
+      "trainer_state_sha256": "dfa5b84c6f6f3972edbf9135a308f583d4f3e120a5e07e0cf7c33c195125aa9f"
+    }
+  ],
+  "series": [
+    {
+      "name": "rank 16, lr 0.0001",
+      "train": [
+        [
+          1,
+          0.0459
+        ],
+        [
+          2,
+          0.0269
+        ],
+        [
+          3,
+          0.0181
+        ],
+        [
+          4,
+          0.0122
+        ],
+        [
+          5,
+          0.0162
+        ],
+        [
+          6,
+          0.0068
+        ]
+      ],
+      "validation": [
+        [
+          3,
+          0.0037429500371217728
+        ],
+        [
+          6,
+          0.003576504997909069
+        ]
+      ]
+    },
+    {
+      "name": "rank 32, lr 0.0001",
+      "train": [
+        [
+          1,
+          0.0459
+        ],
+        [
+          2,
+          0.0269
+        ],
+        [
+          3,
+          0.0203
+        ],
+        [
+          4,
+          0.008
+        ],
+        [
+          5,
+          0.0153
+        ],
+        [
+          6,
+          0.0059
+        ]
+      ],
+      "validation": [
+        [
+          3,
+          0.004377416335046291
+        ],
+        [
+          6,
+          0.004959271755069494
+        ]
+      ]
+    },
+    {
+      "name": "rank 16, lr 2e-05",
+      "train": [
+        [
+          1,
+          0.0459
+        ],
+        [
+          2,
+          0.0269
+        ],
+        [
+          3,
+          0.0192
+        ],
+        [
+          4,
+          0.0201
+        ],
+        [
+          5,
+          0.0312
+        ],
+        [
+          6,
+          0.016
+        ]
+      ],
+      "validation": [
+        [
+          3,
+          0.005213774740695953
+        ],
+        [
+          6,
+          0.004297470208257437
+        ]
+      ]
+    },
+    {
+      "name": "rank 32, lr 2e-05",
+      "train": [
+        [
+          1,
+          0.0459
+        ],
+        [
+          2,
+          0.0269
+        ],
+        [
+          3,
+          0.0182
+        ],
+        [
+          4,
+          0.017
+        ],
+        [
+          5,
+          0.0261
+        ],
+        [
+          6,
+          0.0122
+        ]
+      ],
+      "validation": [
+        [
+          3,
+          0.004062280990183353
+        ],
+        [
+          6,
+          0.003646524390205741
+        ]
+      ]
+    }
+  ],
+  "scope": "CPU rendering of actual original scalar observations; no model calls or retraining",
+  "interpolation_note": "Straight lines only connect measured points; no smoothing, extra observations or extrapolation.",
+  "normalization_note": "Training and validation losses have different averaging units. Low teacher-forcing CE is not task success.",
+  "original_figures_preserved": true,
+  "artifacts_sha256": {
+    "plot_sft_comparison.py": "576645c462a71d182986d60f9cbaf0d86a9c3494b202daa790cd3d932d21ccf7",
+    "sft-comparison.png": "3c5d20a266f457d4b8f0737a0e6bd891826a2aef4de942879aa76961534fa2d2"
+  }
+}

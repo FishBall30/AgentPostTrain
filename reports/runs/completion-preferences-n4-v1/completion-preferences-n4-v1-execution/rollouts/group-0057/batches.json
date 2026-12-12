@@ -1,0 +1,64 @@
+[
+  {
+    "status": "completed",
+    "task_count": 4,
+    "input_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seconds": 2.1465572000015527,
+    "input_tokens": 6696,
+    "output_tokens": 44
+  },
+  {
+    "status": "completed",
+    "task_count": 4,
+    "input_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seconds": 8.54413470000145,
+    "input_tokens": 6864,
+    "output_tokens": 197
+  },
+  {
+    "status": "completed",
+    "task_count": 3,
+    "input_indices": [
+      0,
+      1,
+      3
+    ],
+    "seconds": 8.08850120002171,
+    "input_tokens": 5697,
+    "output_tokens": 162
+  },
+  {
+    "status": "completed",
+    "task_count": 3,
+    "input_indices": [
+      0,
+      1,
+      3
+    ],
+    "seconds": 3.460933499998646,
+    "input_tokens": 6384,
+    "output_tokens": 69
+  },
+  {
+    "status": "completed",
+    "task_count": 3,
+    "input_indices": [
+      0,
+      1,
+      3
+    ],
+    "seconds": 9.3706772000005,
+    "input_tokens": 6954,
+    "output_tokens": 189
+  }
+]

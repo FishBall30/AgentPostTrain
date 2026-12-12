@@ -1,0 +1,15 @@
+{
+  "task_id": "T70fb345c54",
+  "split": "validation",
+  "summary": {
+    "samples": 4,
+    "successes": 4,
+    "failures": 0,
+    "pairs": 0,
+    "homogeneous_group": true
+  },
+  "pairs": [],
+  "decisions": [],
+  "encoding_decisions": [],
+  "encoded_pairs": []
+}
