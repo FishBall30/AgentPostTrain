@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-12-12T14:57:05.7700253+08:00",
+  "action": "Terminate only recorder-owned launcher 53032 and its confirmed current descendants; do not rewrite original child run status",
+  "processes": [
+    {
+      "ProcessId": 53032,
+      "ParentProcessId": 26816,
+      "CreationDate": "2026-12-12T14:40:45.681838+08:00",
+      "ExecutablePath": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+      "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_lf_dpo.py --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v1 --allow-dirty --sft-run D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json --preferences reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution --epochs 2 --beta 0.1 --profile-run reports/runs/completion-dpo-profile-v2/run.json"
+    },
+    {
+      "ProcessId": 47676,
+      "ParentProcessId": 53032,
+      "CreationDate": "2026-12-12T14:40:45.686931+08:00",
+      "ExecutablePath": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runtime\\python.exe",
+      "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_lf_dpo.py --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v1 --allow-dirty --sft-run D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json --preferences reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution --epochs 2 --beta 0.1 --profile-run reports/runs/completion-dpo-profile-v2/run.json"
+    }
+  ],
+  "nvidia_smi": "100 %, 11928 MiB, 73.99 W, 70",
+  "completed_microbatch_count": null,
+  "invocation_run_sha256": "E2C69B3310C52466277A51DEB1337E863A03578C4F52994251B9386D0566C372",
+  "process_counters": [
+    {
+      "IDProcess": 47676,
+      "PercentProcessorTime": 0,
+      "IOReadBytesPersec": 0,
+      "IOWriteBytesPersec": 0,
+      "PageFaultsPersec": 0,
+      "WorkingSetPrivate": 3672809472
+    }
+  ],
+  "optimizer_updates_observed": 6,
+  "gpu_process_memory": [
+    {
+      "Name": "pid_47676_luid_0x00000000_0x00012D4F_phys_0",
+      "DedicatedUsage": 12503371776,
+      "SharedUsage": 4647288832,
+      "TotalCommitted": 17150660608,
+      "LocalUsage": 12503371776,
+      "NonLocalUsage": 4647288832
+    }
+  ],
+  "reason": "Bounded resource investigation: variable-length formal DPO training has reached six optimizer updates but significant shared GPU allocation and prolonged microbatches; retain partial attempt and revise allocator policy. Not an observed CUDA OOM.",
+  "profile_run_sha256": "7B77977A28482AC2B361CDDDC80C351DB30C3F528C7464919F7B463853841511"
+}

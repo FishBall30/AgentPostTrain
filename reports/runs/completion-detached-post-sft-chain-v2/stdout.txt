@@ -1,0 +1,5 @@
+{"starting": "reports/runs/completion-dpo-profile-v2"}
+{'status': 'completed', 'path': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-profile-v2-invocation\\run.json'}
+{"starting": "reports/runs/completion-dpo-beta01-v1"}
+{'status': 'failed', 'path': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v1-invocation\\run.json'}
+{"status": "failed", "record": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-post-sft-chain-v2\\run.json"}

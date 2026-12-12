@@ -1,0 +1,2 @@
+SUCCESS: The process with PID 47676 (child process of PID 53032) has been terminated.
+SUCCESS: The process with PID 53032 (child process of PID 26816) has been terminated.

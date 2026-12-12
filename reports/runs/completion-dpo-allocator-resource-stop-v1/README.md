@@ -1,0 +1,7 @@
+# Interrupted formal DPO allocator attempt
+
+The original child `completion-dpo-beta01-v1/run.json` remains `running`, with six recorded optimizer updates. The recorder-owned launcher 53032 and descendant 47676 were verified live immediately before termination. `taskkill /T /F` returned 0; the actual invocation, master, and hidden supervisor subsequently returned failure. No later beta, validation, selection, or GRPO stage was started. A separate post-stop observation confirmed all four relevant process IDs absent and GPU 0 MiB.
+
+The before-stop observation records actual WDDM dedicated/shared allocations. The earlier finite repeated-shape profile had passed, but formal variable-length training entered substantial shared allocation and prolonged batches. This does not prove fragmentation was the sole cause, and no CUDA OOM was observed. Six updates and raw TensorBoard events are retained; no epoch checkpoint completed before the stop. The partial arm is excluded from all model selection and final comparison.
+
+The next predeclared resource revision uses the official Transformers `torch_empty_cache_steps=1` for both complete beta arms, with the same 22/6 pairs, two epochs, seed, selected SFT start, objective, and accumulation of four. A new profile mirrors the cache call after each train forward and before backward, retaining original shape/validation probes and adding two actual seeded-dataloader four-row windows. `empty_cache` releases unused allocator blocks; it does not release live tensors or establish a universal fit guarantee.

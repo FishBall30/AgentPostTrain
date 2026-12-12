@@ -1,0 +1,23 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-12T06:37:39.107821+00:00",
+  "supervisor_pid": 10352,
+  "supervisor_sha256": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5",
+  "launch_config_sha256": "f282a6dacbcc748cea3ad5d0be953a3be44861780e2178004760a2581ab29c05",
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_resume_v2.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "Resume unchanged 22/6 preferences after preserved resource stop; actual new profile, two beta two epoch DPO, 100 validation each, eight-step GRPO",
+  "owned_pid": 45992,
+  "child_started_at": "2026-12-12T06:37:39.109985+00:00",
+  "actual_process_exit_code": 1,
+  "finished_at": "2026-12-12T06:57:10.584870+00:00",
+  "elapsed_seconds": 1171.4763628999935,
+  "stdout_sha256": "1c377ee341c7cc03f0a93dde4dd59e3c46e278e535e4d69cf0223eafd243a869",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,11 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\post_sft_resume_v2.py"
+  ],
+  "timeout_seconds": 86400,
+  "scope": "Resume unchanged 22/6 preferences after preserved resource stop; actual new profile, two beta two epoch DPO, 100 validation each, eight-step GRPO"
+}

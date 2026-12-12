@@ -1,0 +1,1 @@
+[INFO|2026-12-12 14:41:35] llamafactory.model.model_utils.checkpointing:144 >> Upcasting layernorm weights in float32.
