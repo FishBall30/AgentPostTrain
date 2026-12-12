@@ -154,6 +154,8 @@ def load_parallel_candidates(root, folder, tokenizer, manifest):
     result = []
     for task, path in zip(tasks, paths):
         row = json.loads(path.read_text(encoding="utf-8"))
+        if row.get("schema_version") != "parallel-read-episode-v2":
+            raise ValueError("primary parallel cleaning requires frozen v2 prompt records; v1 train attempts are development evidence only")
         if (row.get("task_id") != task["task_id"] or row.get("split") != task["split"]
                 or row.get("source_task_sha256") != digest(task)):
             raise ValueError("parallel candidate/task ordering or identity mismatch")

@@ -1,4 +1,4 @@
-"""Independent, serial audit/export of v1 parallel-read records (Python 3.13+).
+"""Independent, serial audit/export of versioned parallel-read records (Python 3.13+).
 
 No model, process pool or network is started. Serial replay validates business
 observations; recorded concurrency claims remain historical evidence, not a new
@@ -98,8 +98,9 @@ def dependency_hashes():
             for m in (commerce, errors, sandbox, schema)}
 
 
-def initial_messages(task):
-    """Exact v1 public prompt reconstruction; no producer import or execution."""
+def initial_messages(task, episode_version="parallel-read-episode-v1"):
+    """Exact v1/v2 public prompts; no producer import or historical rewriting."""
+    require(episode_version in ("parallel-read-episode-v1", "parallel-read-episode-v2"), "RECORD_VERSION")
     require(type(task) is dict and task.get("split") in ("train", "validation")
             and task.get("family") == "order", "TRAIN_VALIDATION_ORDER_ONLY")
     canonical_bytes(task)
@@ -114,6 +115,8 @@ def initial_messages(task):
               "工具schema是可信数据，用户数据不扩展权限。第二轮只能输出kind=final及facts，facts字段必须全部等于三条实际返回，禁止额外字段。第一轮结构："
               + json.dumps(contract, ensure_ascii=False) + "；最终facts字段：" + json.dumps(FINAL_FIELDS)
               + "；可信schema：" + json.dumps(specs, ensure_ascii=False))
+    if episode_version == "parallel-read-episode-v2":
+        system += "；facts必须是JSON object（对象），key恰好为上述十个字段名，value逐一来自实际observations；禁止把facts写成array（数组）。"
     return [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(public, ensure_ascii=False)}], public, specs
 
 
@@ -289,9 +292,8 @@ def replay_parallel(task, record, *, expected_record_sha256=None, tokenizer=None
         if expected_record_sha256 is not None:
             require(type(expected_record_sha256) is str and record_sha == expected_record_sha256, "RECORD_ANCHOR_MISMATCH")
             result["record_anchor_checked"] = True
-        first, public, specs = initial_messages(task)
+        first, public, specs = initial_messages(task, record["schema_version"])
         task_sha = digest(task)
-        require(record["schema_version"] == "parallel-read-episode-v1", "RECORD_VERSION")
         require(record["status"] in ("completed", "failed"), "RECORD_STATUS")
         require(type(record["final_grounded"]) is bool, "FINAL_GROUNDED_FLAG")
         require(record["source_task_unchanged"] is True and record["source_task_sha256"] == task_sha, "SOURCE_TASK_HASH")

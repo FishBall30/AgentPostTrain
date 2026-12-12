@@ -1,0 +1,20 @@
+test_exact_range_capture_and_reject_200_or_wrong_range (test_ranges.RangeDownloadTests.test_exact_range_capture_and_reject_200_or_wrong_range) ... ok
+test_finite_retries_preserve_attempts_and_reject_untrusted_redirects (test_ranges.RangeDownloadTests.test_finite_retries_preserve_attempts_and_reject_untrusted_redirects) ... ok
+test_official_hash_and_no_overwrite_publication (test_ranges.RangeDownloadTests.test_official_hash_and_no_overwrite_publication) ... ok
+test_resume_rebuilds_from_attempts_but_missing_range_cannot_publish (test_ranges.RangeDownloadTests.test_resume_rebuilds_from_attempts_but_missing_range_cannot_publish) ... ok
+test_resume_rejects_running_run_and_changed_chunk_hash (test_ranges.RangeDownloadTests.test_resume_rejects_running_run_and_changed_chunk_hash) ... ok
+test_resume_rejects_wrong_spec_wrong_range_and_path_escape (test_ranges.RangeDownloadTests.test_resume_rejects_wrong_spec_wrong_range_and_path_escape) ... ok
+test_tls_eof_has_bounded_retry_but_certificate_failure_does_not (test_ranges.RangeDownloadTests.test_tls_eof_has_bounded_retry_but_certificate_failure_does_not) ... ok
+test_short_206_retries_with_new_partial_and_no_silent_fill (test_ranges.TruncatedResponseTests.test_short_206_retries_with_new_partial_and_no_silent_fill) ... ok
+test_engine_rejection_is_not_silently_retried_on_base (test_adapter_dispatch.AdapterDispatchTests.test_engine_rejection_is_not_silently_retried_on_base) ... ok
+test_every_request_explicitly_carries_the_selected_adapter (test_adapter_dispatch.AdapterDispatchTests.test_every_request_explicitly_carries_the_selected_adapter) ... ok
+test_context_overflow_is_rejected_without_truncation (test_raw_api.RawApiTests.test_context_overflow_is_rejected_without_truncation) ... ok
+test_engine_prompt_mismatch_aborts_without_success (test_raw_api.RawApiTests.test_engine_prompt_mismatch_aborts_without_success) ... ok
+test_malformed_input_never_reaches_engine (test_raw_api.RawApiTests.test_malformed_input_never_reaches_engine) ... ok
+test_raw_tokens_and_seed_survive_http_boundary (test_raw_api.RawApiTests.test_raw_tokens_and_seed_survive_http_boundary) ... ok
+test_request_deadline_aborts_owned_request (test_raw_api.RawApiTests.test_request_deadline_aborts_owned_request) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.250s
+
+OK

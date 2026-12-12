@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "bounded train-only v2 public object clarification; author CPU controls, no model inference",
+  "integration_files_sha256": {
+    "src/agentposttrain/parallel_read_control.py": "6ee5daf0a8ef6b84872ccefa56ca61cc50514401ea6759d88a236804c868934a",
+    "src/agentposttrain/parallel_replay.py": "b7b2cc3da32bed1aeee5be646c1805640ed5a4e8bfc9494df2b3edd9ae5578a4",
+    "src/agentposttrain/unified_clean.py": "7c949413c4863b66f2eb974ef3987669bd7bf7643dafacfe7d41c706730c38df",
+    "tests/test_parallel_prompt_v2.py": "c1528fef9ae8f781d2ba51b1469b88e58975bed09095eb9dda1a1914121ae35c"
+  },
+  "production_baseline_sha256": {
+    "src/agentposttrain/parallel_read_control.py": "5c0ac58ba8c6f5bff5a89fccb84c40e62379d108b2fa9248f8306b6af007d19e",
+    "src/agentposttrain/parallel_replay.py": "d1654f21f33a763573bd0064e22efbaf7cf8ce06b0e5c605a465f628968eaf38",
+    "src/agentposttrain/unified_clean.py": "4616e17b556bdaf6979235bd11d80b29205ac7c3acefcd41830cdff8cc490b55"
+  },
+  "controls_run_sha256": "9efffbb1a5213f29c4243de714b0c24922e1178e1962caec6a4df81eb1e2bbd5",
+  "primary_candidates": 1640,
+  "prior_v1_train_development_attempts": 8,
+  "all_attempts_when_primary_complete": 1648,
+  "original_main_contract_changed": false
+}

@@ -14,6 +14,20 @@
     "total_candidates": 1640,
     "independent_source_tasks": 1624
   },
+  "parallel_prompt_development": {
+    "retained_development_run": "reports/runs/completion-parallel-train-v1/completion-parallel-train-v1-execution",
+    "train_only_development_records": 8,
+    "development_strict_successes": 0,
+    "development_actual_model_outputs": 16,
+    "development_actual_confirmed_read_calls": 24,
+    "observed_failure": "all eight FINAL_FIELDS: facts arrays despite successful three-source reads",
+    "bounded_change": "one public JSON-object structure clarification; no reference values, no validator relaxation",
+    "primary_record_version": "parallel-read-episode-v2",
+    "primary_fixed_train_and_validation": [8, 8],
+    "further_prompt_tuning_allowed": false,
+    "planned_completed_candidate_record_ledger": 1648,
+    "ledger_scope": "1640 primary candidate records plus eight complete development records only; not all infrastructure attempts, raw outputs or distinct source tasks. Interrupted/unclosed teacher raw calls are reported separately."
+  },
   "cleaning": {
     "old_source_replay": "authenticate original Git source A and raw artifact B, then report current-contract deltas without rewriting historical execution",
     "partial_inputs": "explicit contiguous persisted prefixes only; preserve every original failure and unknown-exit interruption receipt",

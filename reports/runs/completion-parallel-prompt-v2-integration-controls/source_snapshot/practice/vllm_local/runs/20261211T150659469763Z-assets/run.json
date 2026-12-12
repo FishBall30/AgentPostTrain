@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-12-11T15:06:59.470089+00:00",
+  "stage": "assets",
+  "source_sha256": "9b3739ce409d390dc2e452c7cb5f1ef84dbe12f930c6c154007e2f58f6a8c6a1",
+  "steps": [],
+  "download_events": [
+    {
+      "asset": "python.3.13.14.nupkg",
+      "action": "verified_range_download",
+      "at": "2026-12-11T15:06:59.920357+00:00",
+      "exit_code": 1,
+      "record": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\runs\\20261211T150659480534Z-range-python.3.13.14.nupkg\\run.json",
+      "range_helper_sha256": "b9d6d21cd9993cb31551f03db11cec9705d3ce30ccec38296966f3233f107051"
+    }
+  ],
+  "status": "failed",
+  "community_build": true,
+  "official_linux_vllm": false,
+  "gpu_used": false,
+  "asset_manifest": [
+    {
+      "name": "python.3.13.14.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.14/python.3.13.14.nupkg",
+      "size": 14345376,
+      "sha256": "9ac15cfa6cab1115c83d48f2af55c554efa4d1bb044bbc4ab1c9d17ad426e16c"
+    },
+    {
+      "name": "get-pip.py",
+      "url": "https://raw.githubusercontent.com/pypa/get-pip/5e84c8360eaf92009551b3eec69d734137f31cec/public/get-pip.py",
+      "size": 2226848,
+      "sha256": "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+    },
+    {
+      "name": "vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/vllm-0.34.0-cp313-cp313-win_amd64.whl",
+      "size": 163637104,
+      "sha256": "d50542112c9a9872664cc07870d73ee7ee1d11d8690c1213ba77d35f1141a555"
+    },
+    {
+      "name": "multi_turboquant-0.1.0-py3-none-any.whl",
+      "url": "https://github.com/aivrar/vllm-windows-build/releases/download/v0.34.0-win-cu130/multi_turboquant-0.1.0-py3-none-any.whl",
+      "size": 136429,
+      "sha256": "5b310e05904b588539d9a8e3374dfa6c160f025f9c2099ba5c7877c79b2fa149"
+    }
+  ],
+  "error": "RuntimeError: Range download failed; original chunk evidence retained: python.3.13.14.nupkg",
+  "completed_at": "2026-12-11T15:06:59.920595+00:00",
+  "source_unchanged": true
+}
