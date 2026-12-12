@@ -1,0 +1,36 @@
+{
+  "baseline_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-grpo-dropout-control\\fixed-v2\\control.py",
+  "baseline_sha256": "2d5e6528706f74b1b638dc006c6d02684b9bd7b5eff1ba8f30d605c52507e18d",
+  "derived_sha256": "22954523aa0ad53a6645d158ab27f935faaeab49b782d3b3cf6bd963f8449a84",
+  "replacements": [
+    [
+      "from pathlib import Path",
+      "from pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parent/'src'))"
+    ],
+    [
+      "from grpo_checkpointing import NonReentrantGRPOTrainer as GRPOTrainer",
+      "from agentposttrain.grpo_checkpointing import NonReentrantGRPOTrainer as GRPOTrainer\n        from agentposttrain.frozen_base_preparation import prepare_frozen_bf16_base"
+    ],
+    [
+      "use_cache=False,attention_dropout=0.)).float()",
+      "use_cache=False,attention_dropout=0.)).to(dtype=torch.bfloat16)"
+    ],
+    [
+      "        model=get_peft_model(base,",
+      "        record['base_preparation']=prepare_frozen_bf16_base(base)\n        model=get_peft_model(base,"
+    ],
+    [
+      "        model.enable_input_require_grads()\n",
+      ""
+    ],
+    [
+      "use_cpu=True,bf16=False,fp16=False",
+      "use_cpu=True,bf16=True,fp16=False"
+    ],
+    [
+      "sha(Path(__file__).parent/'grpo_checkpointing.py')",
+      "sha(Path(__file__).parent/'src/agentposttrain/grpo_checkpointing.py')"
+    ]
+  ],
+  "scope": "Existing real two-step CPU GRPO control with new BF16 base preparation; no CUDA/NF4 or business-quality claim"
+}

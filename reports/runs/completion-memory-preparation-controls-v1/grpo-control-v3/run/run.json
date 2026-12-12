@@ -1,0 +1,536 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T06:31:59.168985+00:00",
+  "source_sha256": "8dab966c752e64efd0abe0de44dcfa6f209b02963363dcdb4e803379edfe0284",
+  "scope": "Tiny CPU GRPO integration control with actual generation and continuation.\n\nThe artificial three-token action alphabet and arithmetic rewards test trainer\nhooks, grouping, mode restoration and updates; this derived control starts with LoRA dropout .05 and verifies GRPO disable_dropout reaches every actual PEFT Dropout module. No business sandbox/model\nquality or 7B memory result is claimed.\n",
+  "groups": [
+    {
+      "step": 0,
+      "samples": [
+        {
+          "context_id": "second",
+          "first_action_ids": [
+            5,
+            4,
+            4,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t5 t4 t4"
+            }
+          ],
+          "reward": 0.17,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        },
+        {
+          "context_id": "second",
+          "first_action_ids": [
+            4,
+            5,
+            4,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t4 t5 t4"
+            }
+          ],
+          "reward": 0.17,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        },
+        {
+          "context_id": "second",
+          "first_action_ids": [
+            4,
+            5,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t4 t5"
+            }
+          ],
+          "reward": 0.13,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        },
+        {
+          "context_id": "second",
+          "first_action_ids": [
+            5,
+            4,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t5 t4"
+            }
+          ],
+          "reward": 0.13,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        }
+      ],
+      "distinct_rewards": 2
+    },
+    {
+      "step": 1,
+      "samples": [
+        {
+          "context_id": "first",
+          "first_action_ids": [
+            5,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t5"
+            }
+          ],
+          "reward": 0.09,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        },
+        {
+          "context_id": "first",
+          "first_action_ids": [
+            5,
+            5,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t5 t5"
+            }
+          ],
+          "reward": 0.14,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        },
+        {
+          "context_id": "first",
+          "first_action_ids": [
+            4,
+            4,
+            5,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t4 t4 t5"
+            }
+          ],
+          "reward": 0.17,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        },
+        {
+          "context_id": "first",
+          "first_action_ids": [
+            5,
+            4,
+            2
+          ],
+          "continuation_ids": [
+            2
+          ],
+          "raw_completion": [
+            {
+              "role": "assistant",
+              "content": "t5 t4"
+            }
+          ],
+          "reward": 0.13,
+          "model_training_before": true,
+          "model_training_after": true,
+          "continuation_autocast_enabled": true,
+          "continuation_autocast_dtype": "torch.bfloat16"
+        }
+      ],
+      "distinct_rewards": 4
+    }
+  ],
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.14.0+cu130",
+    "trl": "0.24.0",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "device": "cpu"
+  },
+  "base_preparation": {
+    "contract": "qwen2-frozen-bf16-matrices-lf-norm-hf-gc-v1",
+    "model_is_loaded_in_4bit": false,
+    "before_storage": {
+      "Parameter:torch.bfloat16": {
+        "parameters": 15,
+        "elements": 2896,
+        "storage_bytes": 5792
+      }
+    },
+    "after_storage": {
+      "Parameter:torch.bfloat16": {
+        "parameters": 12,
+        "elements": 2848,
+        "storage_bytes": 5696
+      },
+      "Parameter:torch.float32": {
+        "parameters": 3,
+        "elements": 48,
+        "storage_bytes": 192
+      }
+    },
+    "storage_scope": "Parameter tensor payload bytes only; excludes NF4 quant_state/scales, activations, gradients, optimizer state and allocator reservations. Not measured VRAM.",
+    "frozen_float_matrices": [
+      {
+        "name": "model.embed_tokens.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.q_proj.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.k_proj.weight",
+        "shape": [
+          8,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 256,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.v_proj.weight",
+        "shape": [
+          8,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 256,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.o_proj.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          32,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1024,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.mlp.up_proj.weight",
+        "shape": [
+          32,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1024,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.mlp.down_proj.weight",
+        "shape": [
+          16,
+          32
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1024,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "lm_head.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      }
+    ],
+    "norm_dtypes": {
+      "model.layers.0.input_layernorm.weight": "torch.float32",
+      "model.layers.0.post_attention_layernorm.weight": "torch.float32",
+      "model.norm.weight": "torch.float32"
+    },
+    "all_base_parameters_frozen": true,
+    "original_hf_gc_method_preserved": true,
+    "actual_use_reentrant": false,
+    "checkpoint_modules": 2,
+    "input_embedding_forward_hooks": 1,
+    "matrix_bytes_avoided_relative_to_fp32": 5632,
+    "precision_scope": "BF16 loaded matrix storage and residual activations can differ numerically from PEFT FP32 preparation; FP32 norms and loss retained, no bitwise equivalence claim"
+  },
+  "base_preparation_source_sha256": "a4434d4476d0804c85d8dfa8da727e7c581513aa668170bd5d8da31ececa41e3",
+  "dropout_before_trainer": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_dropout.default": 0.05,
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_dropout.default": 0.05
+  },
+  "actual_checkpoint_modes": [
+    {
+      "stage": "reward_entry",
+      "step": 0,
+      "modes": {
+        "base_model.model.model": false,
+        "base_model.model.model.layers.0": false
+      }
+    },
+    {
+      "stage": "pre_optimizer",
+      "step": 0,
+      "modes": {
+        "base_model.model.model": false,
+        "base_model.model.model.layers.0": false
+      }
+    },
+    {
+      "stage": "reward_entry",
+      "step": 1,
+      "modes": {
+        "base_model.model.model": false,
+        "base_model.model.model.layers.0": false
+      }
+    },
+    {
+      "stage": "pre_optimizer",
+      "step": 1,
+      "modes": {
+        "base_model.model.model": false,
+        "base_model.model.model.layers.0": false
+      }
+    }
+  ],
+  "checkpoint_restorations": [
+    {
+      "stage": "after_constructor",
+      "global_step": 0,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "input_embedding_hooks_before": 2,
+      "input_embedding_hooks_after": 2
+    },
+    {
+      "stage": "after_generation",
+      "global_step": 0,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "input_embedding_hooks_before": 2,
+      "input_embedding_hooks_after": 2
+    },
+    {
+      "stage": "after_generation",
+      "global_step": 1,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "input_embedding_hooks_before": 2,
+      "input_embedding_hooks_after": 2
+    }
+  ],
+  "gradient_forward_checks": [
+    {
+      "global_step": 0,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 0,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 0,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 0,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 1,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 1,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 1,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 1,
+      "grad_enabled": true,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    }
+  ],
+  "generation_autocast_records": [
+    {
+      "global_step": 0,
+      "device_type": "cpu",
+      "configured_bf16": true,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    },
+    {
+      "global_step": 1,
+      "device_type": "cpu",
+      "configured_bf16": true,
+      "actual_autocast_enabled": true,
+      "autocast_dtype": "torch.bfloat16"
+    }
+  ],
+  "checkpoint_extension_sha256": "5931eecbaa3ed75338038226ce57b67672ae171175f5a781288b9f763671a2bd",
+  "input_embedding_output_requires_grad": true,
+  "dropout_after_trainer": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_dropout.default": 0.0,
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_dropout.default": 0.0
+  },
+  "frozen_base_gradients_absent_and_values_unchanged": true,
+  "dropout_after_training": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_dropout.default": 0.0,
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_dropout.default": 0.0
+  },
+  "gradient_checkpointing_enabled": true,
+  "model_config_use_cache": false,
+  "actual_gradient_checkpointing_kwargs": {
+    "use_reentrant": false
+  },
+  "exit_code": 0,
+  "parameters_before": {
+    "sha256": "d4851eb697ca33f9fc48c1ae67916daca33882852d7b94de39860e739dd66034",
+    "parameters": 112
+  },
+  "parameters_after": {
+    "sha256": "6a2b2586d8aa2852345db55e20f99ec8d71ebb15a6ce6f4907fe3bf426645edb",
+    "parameters": 112
+  },
+  "optimizer_updates": 2,
+  "optimizer_gradient_checks": [
+    {
+      "step": 0,
+      "squared_gradient_norm": 9.401387725205268e-05
+    },
+    {
+      "step": 1,
+      "squared_gradient_norm": 0.0008504128717860943
+    }
+  ],
+  "sampled_first_actions": 8,
+  "actual_continuations": 8,
+  "frozen_reference": "none; beta=0 by explicit control configuration",
+  "tokenizer_scope": "Artificial whitespace chat template; generation restricts alphabet to EOS, t4, t5",
+  "finished_at": "2026-12-12T06:32:04.237627+00:00",
+  "source_unchanged": true,
+  "artifacts_sha256": {
+    "config.json": "e829633455ca225dd26bbb18f8cec9b3be7944d28b5d151ce336f932c1ccb428",
+    "grpo_memory_control.py": "8dab966c752e64efd0abe0de44dcfa6f209b02963363dcdb4e803379edfe0284",
+    "adapter/adapter_config.json": "a6b657e9e7ccba5214f9bb59da41fa6c8a474fc7e5db0ae34170c0887048f123",
+    "adapter/adapter_model.safetensors": "1c47f3c44b0a661456073155f654dc159693c1e51256935857190d6b37777bb7",
+    "adapter/chat_template.jinja": "8732653f2a5e3fcba7a1ba8170071f487d66c2d5458da098bc480ac3d8f56726",
+    "adapter/README.md": "cd88a8570f5808aa7e52b2a00c16c8b58327f08e3dd0fe5abb98ed2e142bce3c",
+    "adapter/special_tokens_map.json": "57399349112652512ad1ba361b52995b1b24705724741d7228c4669a3a4fb3f5",
+    "adapter/tokenizer.json": "fcdb5e0ae63746ce81c271b746eb956c388c8071419f722adc4d3bb0358fbdae",
+    "adapter/tokenizer_config.json": "cc49ad314203c66a333e13dc045fc37af708560e27b70d3562ab687044e7c672",
+    "adapter/training_args.bin": "e33d2594a31ced035cbd17fa4fe94db440ebc56ef697791d6a7f9b21c654ac4d",
+    "checkpoint/trainer_state.json": "24d90a99df25d7361c55c7ecae0ccb4ade1afa2fd181726d1cd0b7713ef1f5e0"
+  }
+}

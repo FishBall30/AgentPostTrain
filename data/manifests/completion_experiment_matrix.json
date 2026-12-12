@@ -143,5 +143,14 @@
     "max_new_tokens": 64,
     "prefix_caching": false
   },
+  "training_memory_revision": {
+    "reason": "Stopped DPO profile v1 retained with measured shared GPU allocation; no observed CUDA OOM and completed microbatch count unknown",
+    "negative_evidence": "reports/runs/completion-dpo-profile-resource-stop-v1",
+    "base_preparation": "Freeze all base parameters; retain original BF16 floating matrices, LF norm-only FP32 preparation, original HF nonreentrant GC and input-gradient hook",
+    "dpo_profile_contract": "lf-dpo-resource-v3",
+    "grpo_precision": "Explicit configured BF16 autocast for group generation, log probabilities and reward continuations; record each actual path separately",
+    "unchanged_budget": "Same selected SFT, same 22 train and 6 validation preference pairs, two beta arms with two epochs each; eight actual GRPO steps",
+    "scope": "Same frozen base and selected adapter weight sources; changed base precision layout can change policy/reference logps and generated tokens. Not bitwise equivalent to old PEFT FP32 preparation. CPU controls do not prove 7B CUDA memory fit."
+  },
   "evidence_rule": "Only actual completed run manifests establish execution. Failed, truncated, interrupted and negative outcomes remain public. No promise of model improvement or human mastery."
 }

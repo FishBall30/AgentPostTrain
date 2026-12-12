@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T06:27:23.369188+00:00",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-memory-work\\tests",
+    "-p",
+    "test_frozen_base_preparation.py",
+    "-v"
+  ],
+  "scope": "actual tiny unquantized CPU BF16 preparation / LF loss controls, no GPU model quality result",
+  "source_sha256": {
+    "src/agentposttrain/frozen_base_preparation.py": "02d140b0bb8ba3bf3d7be2b90ebca0998c66cc2613c9321a5aa970cc5f365085",
+    "scripts/train_completion_lf_dpo.py": "81811acceea091cd393736bced1ef0f6d2ce038695d8526279ddccc2add3c58d",
+    "scripts/train_completion_grpo.py": "15ce4b448bf80e13dc276482c553de6ee3397eada4df9204054e438d5c007d2c",
+    "tests/test_frozen_base_preparation.py": "b50fe31e3f1114aedb166887c289a49ad1f8e253eacd8ae05556a1af27b69d4d",
+    "record_controls.py": "aae40d943de4207dc52822f0d3ffd16b2a3fefd122d3e6524e1f98dcebd94240"
+  },
+  "exit_code": 0,
+  "wall_seconds": 10.401291099988157,
+  "finished_at": "2026-12-12T06:27:33.770635+00:00",
+  "source_unchanged": true,
+  "stdout_sha256": "4a5492f601e3838577ff34e045b6a2af6e5dc6f69f1763f8e717437bc9fbf004",
+  "stderr_sha256": "6b5a97831f56fcbbfff0522dcc9735f94bc2290e4f0f4ddfc3751e89ce14b10c"
+}

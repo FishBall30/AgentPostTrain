@@ -1,0 +1,6 @@
+test_frozen_base_preparation (unittest.loader.ModuleSkipped.test_frozen_base_preparation) ... skipped 'optional pinned training environment required for real CPU preparation controls'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK (skipped=1)

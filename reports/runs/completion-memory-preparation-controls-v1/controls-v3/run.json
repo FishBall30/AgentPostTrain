@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T06:34:13.607931+00:00",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-memory-work\\tests",
+    "-p",
+    "test_frozen_base_preparation.py",
+    "-v"
+  ],
+  "scope": "actual tiny unquantized CPU BF16 preparation / LF loss controls, no GPU model quality result",
+  "source_sha256": {
+    "src/agentposttrain/frozen_base_preparation.py": "a4434d4476d0804c85d8dfa8da727e7c581513aa668170bd5d8da31ececa41e3",
+    "scripts/train_completion_lf_dpo.py": "81811acceea091cd393736bced1ef0f6d2ce038695d8526279ddccc2add3c58d",
+    "scripts/train_completion_grpo.py": "3479f99a92920ec4ea898f57b98b0331a6828b5e4a4951cdc469517c24f9d0d9",
+    "tests/test_frozen_base_preparation.py": "8fecb9965b104fec6675dbd7d0f958bc13109f2f7239c31cda28d583eb1ec8c2",
+    "record_controls.py": "600d2c620ff23c5ef9fb0ee71a62738e69526bb4bfbd051aebf7b7eb9ce2fb78"
+  },
+  "optional_environment_control": {
+    "command": [
+      "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-memory-work\\tests",
+      "-p",
+      "test_frozen_base_preparation.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "scope": "base interpreter has no training libraries: expected module skip, not five passed model tests",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "4f9e848cae1d772d74825b8636a541854d6caddeadc01e1d37b6f9038fbdc7b0"
+  },
+  "exit_code": 0,
+  "wall_seconds": 19.001864399993792,
+  "finished_at": "2026-12-12T06:34:32.609998+00:00",
+  "source_unchanged": true,
+  "stdout_sha256": "51923446aec8d2ec012991f6cb78df3fa1ce1bf5a367d3e3d555607323a23db8",
+  "stderr_sha256": "31ee15ac8d7703c8ca82e1f2f87b70706e2f7df72cd206f290b283e80468d88b"
+}

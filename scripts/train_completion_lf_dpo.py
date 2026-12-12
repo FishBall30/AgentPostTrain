@@ -19,6 +19,7 @@ from agentposttrain.local_model import LocalQuantizedModel
 from agentposttrain.model_assets import sha256
 from agentposttrain.lf_dpo import FrozenPairCollator,SelectedPositionDPOTrainer
 from agentposttrain.resource_profiles import dpo_candidates,validate_profile_coverage
+from agentposttrain.frozen_base_preparation import prepare_frozen_bf16_base
 from sample_preferences import verified_adapter
 
 
@@ -42,7 +43,7 @@ def main():
     record={"status":"running","started_at":now(),**identity,"framework":"LLaMA-Factory DPO",
             "training_performed":False,"beta":args.beta,
             "profile_only":args.profile_only,"selected_supervision_positions":True,
-            "profile_contract":"lf-dpo-resource-v2" if args.profile_only else None,
+            "profile_contract":"lf-dpo-resource-v3" if args.profile_only else None,
             "local_extension":"selected LM-head positions; named frozen SFT reference; exact named best restore; official LF sigmoid loss",
             "scope":"episode-outcome heuristic preferences on first divergent assistant action; not trajectory-token DPO",
             "reference":"frozen exact selected SFT adapter, not the base model"}
@@ -62,12 +63,12 @@ def main():
                     or profile.get('preference_run_sha256')!=sha256(args.preferences/'run.json')
                     or not profile.get('parameters_changed') or profile.get('reference_before')!=profile.get('reference_after')):
                 raise ValueError('successful unchanged-reference profile on exact policy/data required')
-            if (profile.get('profile_contract')!='lf-dpo-resource-v2' or profile.get('framework')!='LLaMA-Factory DPO'
+            if (profile.get('profile_contract')!='lf-dpo-resource-v3' or profile.get('framework')!='LLaMA-Factory DPO'
                     or profile.get('actual_gradient_accumulation_steps')!=4 or profile.get('validation_used_for_optimization') is not False
                     or not profile.get('cases')):raise ValueError('current LF Adam-resident resource profile required')
             for key in ('scripts/train_completion_lf_dpo.py','src/agentposttrain/lf_dpo.py',
                         'src/agentposttrain/named_lora_checkpoint.py','src/agentposttrain/resource_profiles.py',
-                        'src/agentposttrain/local_model.py'):
+                        'src/agentposttrain/local_model.py','src/agentposttrain/frozen_base_preparation.py'):
                 if profile['source_manifest'].get(key)!=identity['source_manifest'].get(key):raise ValueError('profile source differs')
             for key in ('torch','llamafactory','transformers','peft','bitsandbytes','accelerate'):
                 if profile['packages'].get(key)!=identity['packages'].get(key):raise ValueError('profile environment differs')
@@ -86,14 +87,16 @@ def main():
         import torch
         import importlib.metadata
         from datasets import Dataset
-        from peft import PeftModel, prepare_model_for_kbit_training
+        from peft import PeftModel
         from transformers import TrainerCallback
         from transformers import Seq2SeqTrainingArguments
         from llamafactory.hparams import FinetuningArguments
         engine=LocalQuantizedModel(ROOT / 'artifacts/models/qwen7b',ROOT / 'data/manifests/completion_qwen7b.json')
-        base=prepare_model_for_kbit_training(engine.model,use_gradient_checkpointing=True,
-            gradient_checkpointing_kwargs={"use_reentrant":False})
-        base.enable_input_require_grads()
+        base=engine.model
+        record['base_preparation']=prepare_frozen_bf16_base(base)
+        if not record['base_preparation']['model_is_loaded_in_4bit']:
+            raise ValueError('actual NF4 base required for this GPU experiment')
+        write_json(folder/'run.json',record)
         model=PeftModel.from_pretrained(base,str(adapter),adapter_name='policy',is_trainable=True,local_files_only=True)
         model.load_adapter(str(adapter),adapter_name='reference',is_trainable=False,local_files_only=True)
         model.set_adapter('policy'); model.config.use_cache=False
@@ -182,7 +185,7 @@ def main():
                     batch=trainer._prepare_inputs(trainer.data_collator([row]))
                     state_bytes=sum(t.numel()*t.element_size() for state in trainer.optimizer.state.values() for t in state.values() if isinstance(t,torch.Tensor))
                     if split=='train' and not selected_row.get('warmup') and state_bytes<=0:raise ValueError('Adam state warmup missing')
-                    case={'split':split,**selected_row,'status':'running','optimizer_update':split=='train',
+                    case={'split':split,**selected_row,'status':'running','optimizer_update':split=='train','microbatches':[],
                         'phase':'optimizer_state_warmup' if selected_row.get('warmup') else 'measured','optimizer_state_bytes_before':state_bytes,
                         'pair_sha256':hashlib.sha256(json.dumps(row,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
                     record['cases'].append(case);write_json(folder/'run.json',record)
@@ -192,14 +195,25 @@ def main():
                     context=torch.enable_grad if split=='train' else torch.no_grad
                     with context():
                         for microbatch in range(iterations):
+                            progress={'index':microbatch,'status':'forward_started','started_at':now()}
+                            case['microbatches'].append(progress);write_json(folder/'run.json',record)
                             with torch.autocast('cuda',dtype=torch.bfloat16):
                                 loss,metrics=trainer.get_batch_loss_metrics(model,batch,train_eval='train' if split=='train' else 'eval')
                                 loss=loss/iterations
                             if not bool(torch.isfinite(loss)):raise ValueError('nonfinite actual pair profile loss')
                             losses.append(float(loss.detach()))
+                            torch.cuda.synchronize()
+                            progress.update(status='forward_completed',forward_completed_at=now(),
+                                allocated_bytes=torch.cuda.memory_allocated(),reserved_bytes=torch.cuda.memory_reserved())
+                            write_json(folder/'run.json',record)
                             if split=='train':
+                                progress.update(status='backward_started');write_json(folder/'run.json',record)
                                 loss.backward();verify_reference_gradients()
+                                torch.cuda.synchronize()
                                 record['reference_gradient_checks']=record.get('reference_gradient_checks',0)+1
+                            progress.update(status='completed',finished_at=now(),
+                                allocated_bytes=torch.cuda.memory_allocated(),reserved_bytes=torch.cuda.memory_reserved())
+                            write_json(folder/'run.json',record)
                             del loss,metrics
                     grad=None
                     if split=='train':

@@ -9,8 +9,11 @@ class NonReentrantGRPOTrainer(GRPOTrainer):
     """Restore actual non-reentrant checkpoint functions after each generation.
 
     TRL 0.24's unwrap context restores GC with default kwargs. This override
-    restores False before old-policy logps/rewards/training forwards. It changes
-    no generation tokens, rewards, loss, optimizer or frozen library source.
+    restores False before old-policy logps/rewards/training forwards. Configured
+    BF16 autocast is explicit on generation and log-prob forwards because BF16
+    base matrix storage coexists with FP32 norms. Sampling settings, reward and
+    loss formulas are unchanged; different precision paths need not yield
+    identical generated tokens. Frozen library source is never modified.
     """
     def __init__(self,*args,**kwargs):
         model=kwargs.get('model');config=kwargs.get('args')
@@ -22,6 +25,7 @@ class NonReentrantGRPOTrainer(GRPOTrainer):
             raise ValueError('verified Qwen2 PEFT local-generation nonreentrant/dropout-disabled training contract required')
         self.checkpoint_restorations=[]
         self.gradient_forward_checks=[]
+        self.generation_autocast_records=[]
         super().__init__(**kwargs)
         if self.accelerator.num_processes!=1:
             raise ValueError('this GC restoration is verified for one process only')
@@ -49,7 +53,13 @@ class NonReentrantGRPOTrainer(GRPOTrainer):
 
     def _generate_single_turn(self,*args,**kwargs):
         try:
-            return super()._generate_single_turn(*args,**kwargs)
+            device_type=self.accelerator.device.type
+            with torch.autocast(device_type,dtype=torch.bfloat16,enabled=bool(self.args.bf16)):
+                self.generation_autocast_records.append({'global_step':self.state.global_step,
+                    'device_type':device_type,'configured_bf16':bool(self.args.bf16),
+                    'actual_autocast_enabled':torch.is_autocast_enabled(device_type),
+                    'autocast_dtype':str(torch.get_autocast_dtype(device_type))})
+                return super()._generate_single_turn(*args,**kwargs)
         finally:
             # Python preserves any original generation exception as context if
             # restoration itself fails; no retry or masked generation success.
@@ -61,6 +71,9 @@ class NonReentrantGRPOTrainer(GRPOTrainer):
                for module in raw.modules() if hasattr(module,'_gradient_checkpointing_func')]
         if not modes or any(mode is not False for mode in modes):
             raise ValueError('actual log-prob forward lost non-reentrant mode')
-        self.gradient_forward_checks.append({'global_step':self.state.global_step,
-            'grad_enabled':torch.is_grad_enabled(),'actual_use_reentrant':False,'checkpoint_modules':len(modes)})
-        return super()._get_per_token_logps_and_entropies(model,*args,**kwargs)
+        with torch.autocast(self.accelerator.device.type,dtype=torch.bfloat16,enabled=bool(self.args.bf16)):
+            self.gradient_forward_checks.append({'global_step':self.state.global_step,
+                'grad_enabled':torch.is_grad_enabled(),'actual_use_reentrant':False,'checkpoint_modules':len(modes),
+                'actual_autocast_enabled':torch.is_autocast_enabled(self.accelerator.device.type),
+                'autocast_dtype':str(torch.get_autocast_dtype(self.accelerator.device.type))})
+            return super()._get_per_token_logps_and_entropies(model,*args,**kwargs)

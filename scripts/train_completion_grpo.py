@@ -67,15 +67,18 @@ def main():
         import torch
         import trl
         from datasets import Dataset
-        from peft import PeftModel,prepare_model_for_kbit_training
+        from peft import PeftModel
+        from agentposttrain.frozen_base_preparation import prepare_frozen_bf16_base
         from trl import GRPOConfig
         from agentposttrain.grpo_checkpointing import NonReentrantGRPOTrainer
         from transformers import TrainerCallback
         adapter=verified_adapter(args.sft_run)
         engine=LocalQuantizedModel(ROOT / 'artifacts/models/qwen7b',ROOT / 'data/manifests/completion_qwen7b.json')
-        model=prepare_model_for_kbit_training(engine.model,use_gradient_checkpointing=True,
-            gradient_checkpointing_kwargs={"use_reentrant":False})
-        model.enable_input_require_grads()
+        model=engine.model
+        record['base_preparation']=prepare_frozen_bf16_base(model)
+        if not record['base_preparation']['model_is_loaded_in_4bit']:
+            raise ValueError('actual NF4 base required for this GPU experiment')
+        write_json(folder/'run.json',record)
         model=PeftModel.from_pretrained(model,str(adapter),is_trainable=True,local_files_only=True)
         engine.model=model;model.config.use_cache=False
         def phash():
@@ -113,20 +116,25 @@ def main():
                     'output_ids':token_ids,'source':'actual TRL current-policy group generation'})
                 was_training=model.training;model.eval()
                 continuation_step=0
+                continuation_autocast_checks=[]
                 try:
                     while not session.done:
                         rendered=engine.tokenizer.apply_chat_template(session.messages(),tokenize=False,add_generation_prompt=True)
                         if len(engine.tokenizer(rendered,add_special_tokens=False)['input_ids'])+256>engine.max_context:
                             session.abort('CONTEXT_LIMIT',attempted=False);break
-                        output=recorded_batch(engine,[session.messages()],folder/'raw_continuations',
-                            f'reward-{reward_index:05d}-turn-{continuation_step:03d}',temperature=0.,max_new_tokens=256)[0]
+                        with torch.autocast('cuda',dtype=torch.bfloat16):
+                            continuation_autocast_checks.append({'turn':continuation_step,
+                                'actual_autocast_enabled':torch.is_autocast_enabled('cuda'),
+                                'autocast_dtype':str(torch.get_autocast_dtype('cuda'))})
+                            output=recorded_batch(engine,[session.messages()],folder/'raw_continuations',
+                                f'reward-{reward_index:05d}-turn-{continuation_step:03d}',temperature=0.,max_new_tokens=256)[0]
                         continuation_step+=1
                         session.advance(output['text'],model_metadata=output)
                 finally:
                     model.train(was_training)
                 trajectory=session.record();components=reward_components(ctx['task'],trajectory)
                 item={'context_id':cid,'global_step':trainer_state.global_step,'first_action_ids':token_ids,
-                      'reward':components,'trajectory':trajectory}
+                      'reward':components,'trajectory':trajectory,'continuation_autocast_checks':continuation_autocast_checks}
                 rewards.append(item);values.append(components['total'])
                 write_json(folder / 'rewards' / f'{len(rewards)-1:05d}.json',item)
             return values
@@ -158,10 +166,12 @@ def main():
                       reward_continuation_generation_base=model.generation_config.to_dict(),
                       reward_continuation_generation_overrides={'do_sample':False,'max_new_tokens':256,'use_cache':True,
                           'pad_token_id':engine.tokenizer.pad_token_id,'eos_token_id':engine.tokenizer.eos_token_id},
+                      generation_autocast_records=trainer.generation_autocast_records,
+                      reward_continuation_autocast={'device_type':'cuda','dtype':'torch.bfloat16','enabled':True},
                       cache_scope='training model config and both generation paths are separately recorded; model.config.use_cache=False does not imply generation caching is disabled',
                       checkpoint_restorations=trainer.checkpoint_restorations,gradient_forward_checks=trainer.gradient_forward_checks,
                       dropout_modules={name:float(m.p) for name,m in model.named_modules() if isinstance(m,torch.nn.Dropout)},
-                      local_extension='restore actual nonreentrant checkpoint functions after generation; no site-package edits',
+                      local_extension='restore actual nonreentrant checkpoint functions; explicit configured BF16 generation/logprob/continuation autocast for frozen BF16 matrices and FP32 norms; no site-package edits',
                       preference_run_sha256=sha256(args.preferences / 'run.json'))
         write_json(folder / 'run.json',record)
         record['training_attempted']=True;write_json(folder/'run.json',record)

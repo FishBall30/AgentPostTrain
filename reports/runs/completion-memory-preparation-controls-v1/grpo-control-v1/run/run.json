@@ -1,0 +1,181 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-12T06:28:26.810791+00:00",
+  "source_sha256": "22954523aa0ad53a6645d158ab27f935faaeab49b782d3b3cf6bd963f8449a84",
+  "scope": "Tiny CPU GRPO integration control with actual generation and continuation.\n\nThe artificial three-token action alphabet and arithmetic rewards test trainer\nhooks, grouping, mode restoration and updates; this derived control starts with LoRA dropout .05 and verifies GRPO disable_dropout reaches every actual PEFT Dropout module. No business sandbox/model\nquality or 7B memory result is claimed.\n",
+  "groups": [],
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.14.0+cu130",
+    "trl": "0.24.0",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "device": "cpu"
+  },
+  "base_preparation": {
+    "contract": "qwen2-frozen-bf16-matrices-lf-norm-hf-gc-v1",
+    "model_is_loaded_in_4bit": false,
+    "before_storage": {
+      "Parameter:torch.bfloat16": {
+        "parameters": 15,
+        "elements": 2896,
+        "storage_bytes": 5792
+      }
+    },
+    "after_storage": {
+      "Parameter:torch.bfloat16": {
+        "parameters": 12,
+        "elements": 2848,
+        "storage_bytes": 5696
+      },
+      "Parameter:torch.float32": {
+        "parameters": 3,
+        "elements": 48,
+        "storage_bytes": 192
+      }
+    },
+    "storage_scope": "Parameter tensor payload bytes only; excludes NF4 quant_state/scales, activations, gradients, optimizer state and allocator reservations. Not measured VRAM.",
+    "frozen_float_matrices": [
+      {
+        "name": "model.embed_tokens.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.q_proj.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.k_proj.weight",
+        "shape": [
+          8,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 256,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.v_proj.weight",
+        "shape": [
+          8,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 256,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.self_attn.o_proj.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          32,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1024,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.mlp.up_proj.weight",
+        "shape": [
+          32,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1024,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "model.layers.0.mlp.down_proj.weight",
+        "shape": [
+          16,
+          32
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1024,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "lm_head.weight",
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 512,
+        "original_storage_unchanged": true
+      }
+    ],
+    "norm_dtypes": {
+      "model.layers.0.input_layernorm.weight": "torch.float32",
+      "model.layers.0.post_attention_layernorm.weight": "torch.float32",
+      "model.norm.weight": "torch.float32"
+    },
+    "all_base_parameters_frozen": true,
+    "original_hf_gc_method_preserved": true,
+    "actual_use_reentrant": false,
+    "checkpoint_modules": 2,
+    "input_embedding_forward_hooks": 1,
+    "matrix_bytes_avoided_relative_to_fp32": 5632,
+    "precision_scope": "BF16 loaded matrix storage and residual activations can differ numerically from PEFT FP32 preparation; FP32 norms and loss retained, no bitwise equivalence claim"
+  },
+  "dropout_before_trainer": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_dropout.default": 0.05,
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_dropout.default": 0.05
+  },
+  "actual_checkpoint_modes": [],
+  "checkpoint_restorations": [
+    {
+      "stage": "after_constructor",
+      "global_step": 0,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "input_embedding_hooks_before": 2,
+      "input_embedding_hooks_after": 2
+    },
+    {
+      "stage": "after_generation",
+      "global_step": 0,
+      "actual_use_reentrant": false,
+      "checkpoint_modules": 2,
+      "input_embedding_hooks_before": 2,
+      "input_embedding_hooks_after": 2
+    }
+  ],
+  "gradient_forward_checks": [],
+  "checkpoint_extension_sha256": "4df4cc9a4455c9c76a9f24048b5da9773ad534c4793f135676c09e5e3d486b72",
+  "input_embedding_output_requires_grad": true,
+  "dropout_after_trainer": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_dropout.default": 0.0,
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_dropout.default": 0.0
+  },
+  "exit_code": 1,
+  "error": "RuntimeError: mat1 and mat2 must have the same dtype, but got Float and BFloat16",
+  "finished_at": "2026-12-12T06:28:32.177859+00:00",
+  "source_unchanged": true,
+  "artifacts_sha256": {
+    "config.json": "421003285d4bc0a6bcc3a08f8c41e30cbb7bd8389b8fa9a3dcd0e8aa537df66e",
+    "grpo_memory_control.py": "22954523aa0ad53a6645d158ab27f935faaeab49b782d3b3cf6bd963f8449a84"
+  }
+}
