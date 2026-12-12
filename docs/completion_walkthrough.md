@@ -40,6 +40,8 @@ BGE 不直接把长系统提示和工具 schema 混进相似度。首次实际�
 
 并行候选以 `(task_id, variant)` 区分。每个通过回放的两回合 episode 导出两条实际 request + 原始 assistant response；第二回合的历史 plan 可能被执行器规范化，所以该历史部分只作为上下文，不作为本回合监督目标。两次实际生成分别得到监督，不能把规范化后的 JSON 假称模型逐字输出。
 
+当前冻结的真实漏斗为：1640 个 primary 候选 / 1624 个独立源任务 → 642 个 L2 合格候选 → 43 个 BGE 代表 → 34 个 Judge 接受的业务 episode。最终 train 是 19 个业务 episode 编码成 20 行，加 4 行原创通用对话，共 24 行；validation 是 15 个业务 episode 编码成 16 行。并行 episode 有两次实际生成，因此 episode 数与编码行数不能混用。通用数据为 4/24=16.67% 行，但只占 142/2992=4.75% 的监督 token，并不是 16.67% 的训练 token。详见 `completion-unified-clean-v2` 原始日志；一次旧清洗得到 6 行的负结果也完整保留。
+
 **面试追问：为什么清洗后成功率不能作为模型成功率？** 清洗本来就选择成功样本。真正 Pass@1 必须以全部冻结评测任务为分母；训练数据接受率、原始任务成功率和评测成功率分别报告。
 
 ## 4. 12 GB 显存下的 QLoRA SFT
@@ -56,15 +58,21 @@ BGE 不直接把长系统提示和工具 schema 混进相似度。首次实际�
 
 **面试追问：训练和验证 loss 的分母一样吗？** 不能仅看曲线名称推断。训练累积按实际监督 token 数归一化；当前 validation microbatch=1 的汇总是逐序列 assistant-token 平均 CE 的宏平均。验证 checkpoint 选择在四臂使用同一口径；最终再次 evaluate 选定模型不代表又训练了一轮。
 
+四个 SFT 臂已实际跑完相同的 24/16 行、两轮和每轮 3 次更新，共各 6 次更新。按共同验证 CE 选中 rank16 / lr1e-4，CE 为 0.003576504997909069。其余三臂及原始 TensorBoard、完整 checkpoint 身份见 `docs/experiments/completion-sft-results.md`。这么低的 teacher-forcing loss 可能反映短且模板化的监督目标；它不能替代完整环境中的多回合成功率。清洗后的有效训练量很小，是这次实验必须主动披露的限制。
+
 ## 5. 偏好数据与 DPO
 
 `sample_preferences.py` 从选定 SFT 策略对每个固定任务真实采样 N=4，temperature=0.8。完整轨迹的执行结果决定候选好坏，只在相同可见 prefix 和相同真实 observations 之后的首个不同 assistant 动作上建立偏好。同分组、不存在共同上下文或重复数据都保留决策记录，不能凭空制造 rejected。
+
+实际采样为 65 个 train 任务和 26 个 validation 任务，各 N=4，共 364 个终态轨迹、1666 次真实模型输出。22 个 train 偏好对来自 14 个任务，6 个 validation 偏好对来自 4 个任务；73/91 组同质，其中 72 组全成功、1 组全失败。这些组不能强行指定输家。采样轨迹中的成功比例不等于最终 200 test 的 Pass@1。详见 `docs/experiments/completion-preference-results.md`。
 
 这属于把 episode 结果启发式归因给一个动作，不是对该动作的因果识别，也不是整条轨迹 token 的 DPO。环境回包不是 assistant 的答案，不能混进 chosen/rejected 监督。
 
 DPO 优化的核心是相对参考策略的偏好对数概率差：`-log sigmoid(beta * ((log π(y+|x)-log πref(y+|x))-(log π(y-|x)-log πref(y-|x))))`。策略与参考都从同一选定 SFT 适配器开始；参考不参与梯度更新，训练前后核验其哈希。beta=0.1/0.2 是预先声明的两臂，不直接比较不同 beta 缩放下的 loss 大小。
 
 实际 LLaMA-Factory DPO Trainer 保留官方 sigmoid loss，局部扩展负责精确监督位置投影、命名参考适配器和 best checkpoint 恢复。一个真实控制实验曾发现默认逻辑未正确重载命名 policy 的最佳 checkpoint；修复后逐 tensor 核对内存策略、选中的 checkpoint 和导出文件。日志里有 best_model_checkpoint 字符串，并不能自动证明实际导出的参数来自它。
+
+**面试追问：为什么同一块 GPU 上 SFT 能跑，DPO 却进入共享显存？** 先查实际张量，而不是仅背“DPO 双模型”。本实现共享冻结基座，加载 policy/reference 两份 LoRA。最初 PEFT 的 k-bit 准备把未量化的巨大词表矩阵从 BF16 升成 FP32，单参数存储差约 2.03 GiB；修订为冻结基座、保留原 BF16 矩阵、只把 norm 升 FP32，同时保留原非重入梯度检查点和输入梯度 hook。参考权重不变，并不表示不同精度路径的参考 log-prob 逐位不变。随后真实变长训练仍观察到缓存驻留和共享显存，统一使用官方每微批 forward 后、backward 前释放 unused cache 的策略。两次失败/部分训练都保存，不能只展示通过的 profile。资源修订和有界 CPU 数值控制见 `docs/experiments/completion-memory-layout.md`；`empty_cache` 不能释放活跃张量，也不能证明所有慢速都由碎片造成。
 
 **面试追问：如何防止挑选有利模型？** 每个 beta 内按共同偏好 validation loss 选 epoch；两个 beta 之间按完整 100 个 validation 任务的严格成功数选择，平分取 0.1。再统一冻结到最终 test，不从 test 反选。
 

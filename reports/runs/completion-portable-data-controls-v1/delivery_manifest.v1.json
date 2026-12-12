@@ -1,0 +1,66 @@
+{
+  "status": "staged_cpu_validated_not_integrated",
+  "scope": "Only the six listed files are integration candidates; copied source dependencies and generated Arrow stay outside production merge. No GPU/profile/training executed. Author controls are not independent review.",
+  "integration_files": {
+    "src/agentposttrain/portable_sft_data.py": {
+      "sha256": "3917fc54935fb30246280b610a82fd2dca307fc03902a6992349cd7534093b53",
+      "production_baseline_sha256": null
+    },
+    "scripts/materialize_completion_sft.py": {
+      "sha256": "68f295179d401729e0a725b7deddcd10fea8c23aab47323086d00498b51544c9",
+      "production_baseline_sha256": null
+    },
+    "scripts/train_completion_sft.py": {
+      "sha256": "2d4cdc27d8b6f3bfb3c31a82a751b81a389c9d9f45d7e534da937d556fac2d2c",
+      "production_baseline_sha256": "8e519229ac0b543b59f426b761784d4d966dc103274c9665b9b13ef28c198741"
+    },
+    "scripts/profile_completion_sft.py": {
+      "sha256": "5fe2da1f9c0efe8976c527d7a93ad290daacfaf720721e3484b1bc271e629fab",
+      "production_baseline_sha256": "d426589045397979bfc6858de38cb3905bb9fb1819d199d23d1155aa824048bc"
+    },
+    "tests/test_portable_sft_data.py": {
+      "sha256": "26b465c636b4efa5bd3b8c1522357a5e9b71cdc233375b4e6a61300ca8b70c40",
+      "production_baseline_sha256": null
+    },
+    "docs/portable_sft_data.md": {
+      "sha256": "0df605524cd55b4a8c43908abe0c31e5533633fa7bcb18f58c06a16785a47d88",
+      "production_baseline_sha256": null
+    }
+  },
+  "unchanged_training_functions_ast": {
+    "build_config": true,
+    "build_lf_trainer": true,
+    "run_lf_exact": true
+  },
+  "baseline_git_head_at_manifest": "1088b77f707774f64613d09dbb87ef1fa7c95768",
+  "profile_contract": "lf-sft-resource-v3",
+  "clean_run_sha256": "8ee85c453e71ed133dce1d2cc6079409ef9d2ee610c4a840afb837f1ca73cb44",
+  "evidence": {
+    "run_cpu_controls.py": "cc3037f2aeb142e9538ad293659be47f02462f89c2901f28cd1373a504be6084",
+    "controls-v1/run.json": "941af31b44e9b4528b1d301e96ddeeea6553f159c992e0a8841af0203b59fe54",
+    "controls-v1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "controls-v1/stderr.txt": "f0ddfd9fa69b075d960e6f6e9c3ae65fd41c6c3291f64b4ea3ce68b6fe13a238",
+    "controls-v1/actual-reconstruction.stdout.txt": "63af8a2b660173594e3db2c918365b3391ab92cb1e101f73bbcb32783b45672c",
+    "controls-v1/actual-reconstruction.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual-reconstruction-v1/run.json": "609f384d2d7438c85205240840680d718b6bf22d6953d7be2e1c0af851a25f57",
+    "train_completion_sft.diff": "c97db9352ea497604034c820ea0e33c6093d9adb9e1010c47ff60a150da925cb",
+    "profile_completion_sft.diff": "eff1ced1769ad17af2af7ee41bb642e0e385624c7bf80286ec62f0f55b47919a"
+  },
+  "actual_reconstruction": {
+    "row_counts": {
+      "train": 24,
+      "validation": 16
+    },
+    "physical_files": 7,
+    "all_original_sha_equal": true,
+    "packages": {
+      "datasets": "4.0.0",
+      "pyarrow": "26.0.1"
+    }
+  },
+  "limits": [
+    "No new SFT profile executed; fresh v3 profile mandatory before training new source.",
+    "Historical selected SFT results, data run, and production source unchanged by this task.",
+    "Byte equality established for the recorded datasets4.0.0/pyarrow26.0.1 environment, not all versions/platforms."
+  ]
+}

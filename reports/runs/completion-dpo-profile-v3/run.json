@@ -1,0 +1,1809 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T07:07:29.341017+00:00",
+  "code_commit": "1088b77f707774f64613d09dbb87ef1fa7c95768",
+  "working_tree_clean": false,
+  "source_manifest": {
+    ".env.example": "ee4716cae27d36a2b4360db1de6ea48b2c207f88293cfd1045cf25e5054b55a3",
+    ".gitattributes": "ae179a815ced68a71784cd7c9918127dad1bc4e8292e9f93374c5ebac948963a",
+    ".gitignore": "fb6c1d4478d73e24f4eb8f09dd2d8539d91f1480c6039ff2705fd940506c75ce",
+    "LICENSE": "c44c992f064d06f4555ca678040618dfc951b9e7db6a66e9f2820cd4675e63a2",
+    "README.md": "3a67ad37b22f17a7f7d2e7b596eb802d2ac2c11efece448cb029b6c8058c797d",
+    "THIRD_PARTY_NOTICES.md": "9b550c60c9d2207a78c91900452836a10f943a641fc2822e3e108b0b140a7938",
+    "configs/README.md": "76ee496d40edd34e981668b87e0825f9dfc55d2669bf2904672b8361b63ab902",
+    "configs/day4.json": "393939097d742ac64b6e63b1c838a723c7551184d22b01798a3375b0e0fbfbe0",
+    "configs/day5.json": "4bd6bed1e76782800e3ae0f9e70a200f6004100fd94517b497ad57abd5bb9c54",
+    "data/README.md": "b69fbe6facd3874219dad769434d52788d5d1738f7b7d5656053b5a1a50521bc",
+    "data/manifests/completion_experiment_matrix.json": "5ed99e597ef11a5d415471e787b4b751fa3b372fff1b3c7e9960476f75c8ace9",
+    "data/manifests/completion_no_tool_protocol.json": "3831653ccbf96f39a14515d8214c71562993eefd1141c3100df7ac821cb1523b",
+    "data/manifests/completion_protocol.json": "b4cc8c25a5f6db301ce906b77740c3149ef913a6c29dae4e5e2b1aa3c084706e",
+    "data/manifests/completion_qwen7b.json": "523491d7ab61aa8a1a879e2765a6e4f5ace4929d6c6b37f2d6d27de97740d0b3",
+    "data/manifests/dataset.template.json": "671147932392ca00d2f63a9b12285b4f817d01a651155483e9661bd26717f43d",
+    "data/manifests/day4_inputs.json": "7f920770995409d3e41d34fddc0da8c3bab5e2e6c53890e90e43f6eed7dbcf4c",
+    "data/manifests/day5_bge.json": "0eac47f8d819a7e0429203bb35f68efdfd0d58a6340e440a5df502953151241d",
+    "data/manifests/day5_qwen.json": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116",
+    "data/manifests/qwen_tokenizer.json": "1a7361e6dddd4a3d994b9a7f5861fe14e41ca96b26f2f8371d3af5fd099e3efe",
+    "data/manifests/shop_state.v1.json": "165c13f7edc66d5ea7e18bf652ea56e208a026bbab4344e2f1cac8f584a026d2",
+    "data/samples/README.md": "3495105f66240dc5c5ffc7a5155f0e0b759afb3c2b6eb8c5e4a5dacfabae259e",
+    "data/samples/shop_state.json": "ad48400dbd19bee70af354b321765ad7e4d39c49f340d165e3f8663ce17eeeeb",
+    "practice/common_practice/README.md": "7180238baa2d6fc9d880a109fcaf20fd79c0a827425997e7b843290d2aa492b8",
+    "practice/common_practice/__init__.py": "9df312cc102030c96406478ba936cb43c3def2b4f4e8913b6f2fe3c8b9661b53",
+    "practice/common_practice/algorithms.py": "5ff2df53271c74b19f51373cb92bf4b7ccf1faaf798877cd05f6838bc833966e",
+    "practice/common_practice/neural.py": "ec3fd6652f60b417e20ce35b89190b525f4e4cc4688830af0cfcb25c8eba994e",
+    "practice/common_practice/numerical.py": "1a614077df5619c3ca64bbd617b58c5954507e72c960858aa8c663ae15ba50fe",
+    "practice/common_practice/record.py": "795211c2e3a7a8c2b0d4bd497b17cc0d65b37f693384c402b4ce640d7c1bf9ca",
+    "practice/common_practice/tests/__init__.py": "ec6900eafe9d755f8c0d02b29f643b8f67e0be6227877702a93af219d742f2f4",
+    "practice/common_practice/tests/test_common.py": "5ef523bc2873f414e9edd2abbe3fc64d175857cb34a3b2c58f62c1fd4402a115",
+    "practice/common_practice/tests/test_linked_lru.py": "36e39dc3405f09090800ad3b68bacf5541d2afced041a05514df836715f9cdb0",
+    "practice/common_practice/train.py": "830c94c56d1bd4d3795bb68364380e933cef101f0015ee7a5c4ce7e3e4fb1177",
+    "practice/common_practice_expansion/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "practice/common_practice_expansion/README.md": "1cfd4cdbe2f5627cc77e22fa9ccae0bc03bc2aea8a95302dc942136d193fb57a",
+    "practice/common_practice_expansion/delivery_manifest.json": "28cd0b7bd04f47897c385c9ac86f4648d0fdae130320bc37da3da682f207b610",
+    "practice/common_practice_expansion/neural.py": "c9a85a3c502e7a50444bbb98e882d3593d71655c104799be977125c54369df74",
+    "practice/common_practice_expansion/record.py": "5e0cbab586512c131daac5f7611c69fe214a02f3e62d2a37cce362a17444d0a2",
+    "practice/common_practice_expansion/resume_training.py": "533e6007def22317c46a5717befb1a92479691da912132812b1af73ca9d6c0f4",
+    "practice/common_practice_expansion/runs/validation-v1/continuous.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/common_practice_expansion/runs/validation-v1/continuous.stdout.txt": "28670413c88d5d176abfd3f96079b52c9dd545e697d68c6daf25fc59f4a1c45d",
+    "practice/common_practice_expansion/runs/validation-v1/continuous/checkpoint.pt": "5360a3bd833a804134b71cc61e0824e47211e02e4c4c672c24807ed95d149b85",
+    "practice/common_practice_expansion/runs/validation-v1/continuous/summary.json": "50d4f0b9495c393d569e08d96c0be5c8306ad2e54d2d4689b19bf5ebe085d4e1",
+    "practice/common_practice_expansion/runs/validation-v1/interrupted.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/common_practice_expansion/runs/validation-v1/interrupted.stdout.txt": "984c1023e51257430be0327e6ab52605e0c0aff5fb2aad8c5e1c2e5fc5d44141",
+    "practice/common_practice_expansion/runs/validation-v1/interrupted/checkpoint.pt": "0e9356286d1ca19522720fd4c58d418063b777f7e6380f0aa3fd4953f64b1c49",
+    "practice/common_practice_expansion/runs/validation-v1/interrupted/summary.json": "f00b19f6777293f69ad5403a150a72266a80d1e3188b17ba56c7c093c9a4185c",
+    "practice/common_practice_expansion/runs/validation-v1/resumed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/common_practice_expansion/runs/validation-v1/resumed.stdout.txt": "aa0ad636456269d37e649ff175bbc3e8bc3ec50fac787085f77f82dfc727a1d5",
+    "practice/common_practice_expansion/runs/validation-v1/resumed/checkpoint.pt": "2a66b2205d0e6f6b2f0202af9eca07cd2c44b418eb1a5a0d88e17a0947237b68",
+    "practice/common_practice_expansion/runs/validation-v1/resumed/summary.json": "50d4f0b9495c393d569e08d96c0be5c8306ad2e54d2d4689b19bf5ebe085d4e1",
+    "practice/common_practice_expansion/runs/validation-v1/run.json": "2f2520b244db43eb93b8c862b3f2ff320aa092838aa2521795ffe0a87fb359aa",
+    "practice/common_practice_expansion/runs/validation-v1/source_snapshot/neural.py": "c9a85a3c502e7a50444bbb98e882d3593d71655c104799be977125c54369df74",
+    "practice/common_practice_expansion/runs/validation-v1/source_snapshot/record.py": "5e0cbab586512c131daac5f7611c69fe214a02f3e62d2a37cce362a17444d0a2",
+    "practice/common_practice_expansion/runs/validation-v1/source_snapshot/resume_training.py": "533e6007def22317c46a5717befb1a92479691da912132812b1af73ca9d6c0f4",
+    "practice/common_practice_expansion/runs/validation-v1/source_snapshot/tests/test_expansion.py": "6832ee2f7e994417919f11d5d7fadf9c134a59cd25811d5f5f7a93ba4febe149",
+    "practice/common_practice_expansion/runs/validation-v1/tests.stderr.txt": "535aceb46fd695815779fec37b9b54726866fd02879dd1b0ea5bc9ac7f5dac88",
+    "practice/common_practice_expansion/runs/validation-v1/tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/common_practice_expansion/tests/test_expansion.py": "6832ee2f7e994417919f11d5d7fadf9c134a59cd25811d5f5f7a93ba4febe149",
+    "practice/dpo_numerical/dpo_reference_contract.py": "830f52ad44b256a0102d9dad81556c1d2c6a19c0ee8a36b8c8c67d8b201e1a45",
+    "practice/dpo_numerical/dpo_tail_equivalence.py": "16e8b6d15dac116b93e409659b9005e9df2da1a3c9769c2d9412686827e0c60d",
+    "practice/dpo_numerical/named_lora_checkpoint.py": "a13f7673a54e7ec29b2eef587eb540e0cc693281314b4332bf29c05213628566",
+    "practice/dpo_numerical/record_dpo_reference_contract.py": "beee3f27207c76a89424bb070237ff2807635f2412da9957b0b2fa442b5e24ea",
+    "practice/dpo_numerical/record_dpo_tail_equivalence.py": "d0a7db8fc773ed1fba5e2a49599f9fdd68427065b45f13e12ec7638416fe528e",
+    "practice/vllm_local/README.md": "0096e5a2f60dcccbf093afef2dcf2ee0e5b83355d31db188ac8b9ea3ae3f5347",
+    "practice/vllm_local/bnb-dry-run.json": "4e4744f2ba7dc627218c38805af0d89690f693c88feea570475cfdd0fc876638",
+    "practice/vllm_local/export_public.py": "d8b416941f6108222ad7e903bdaa65e96d8c936b6754e2b8b664ef3733e82495",
+    "practice/vllm_local/install_bnb.py": "e8148f6a629d92d6c25b91c06bfd648b16a34fbd5f53192466f1fec98d217b84",
+    "practice/vllm_local/prepare.py": "7a8e9e7373ca9f51c5c15d0309471a4586dc8235dd032d7861ebc4f65e73134c",
+    "practice/vllm_local/public_export.json": "03c9cdc93e5e01a8f81d5745b358304187de9345ebc3ac1f7a6f0b5d958a08dd",
+    "practice/vllm_local/public_export_v1.json": "25282f3889d5921a11b261d5edd0dfe713022df81eed0aee8429fca3255588bc",
+    "practice/vllm_local/public_export_v2.json": "32c716ef4442946ab06cbbf7669b3a7a938784411fdcb5623195720320730671",
+    "practice/vllm_local/public_export_v3.json": "2dc27b1cae45977401d2be244aa635f03768ecc7bfa10ff4247f63262233bc40",
+    "practice/vllm_local/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "practice/vllm_local/record_probe.py": "b080581fb27ffae4e37f546189ba06d703b4a7cdda9ca8599a9a0452aa039105",
+    "practice/vllm_local/record_raw_probe.py": "a07ecf2e5f701d516b77dfe54acf38bcf36083044acc108ab8b2fd4d1c141074",
+    "practice/vllm_local/record_tests.py": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8",
+    "practice/vllm_local/runs/20261211T145754594058Z-assets/prepare.py": "ea8ed6c294cf92eba5346c498e1cdf3d71987f779f98d38284aeca582b05dd50",
+    "practice/vllm_local/runs/20261211T145754594058Z-assets/run.json": "20f353fc2ef7360e18263e491f135a55465f5eff86cf8a7fa1603a162d5f9fdf",
+    "practice/vllm_local/runs/20261211T150648125643Z-assets/prepare.py": "9b3739ce409d390dc2e452c7cb5f1ef84dbe12f930c6c154007e2f58f6a8c6a1",
+    "practice/vllm_local/runs/20261211T150648125643Z-assets/range_fetch.py": "5cb9117c48cdcfe595845ae368a5b9873bed5764391a21f4feaf9e6bbd9a9063",
+    "practice/vllm_local/runs/20261211T150648125643Z-assets/run.json": "bf1eafe0eea6c3c53ab3bfba247392feb6c1311d94f283fac86e339d6f5933d0",
+    "practice/vllm_local/runs/20261211T150659469763Z-assets/prepare.py": "9b3739ce409d390dc2e452c7cb5f1ef84dbe12f930c6c154007e2f58f6a8c6a1",
+    "practice/vllm_local/runs/20261211T150659469763Z-assets/range_fetch.py": "b9d6d21cd9993cb31551f03db11cec9705d3ce30ccec38296966f3233f107051",
+    "practice/vllm_local/runs/20261211T150659469763Z-assets/run.json": "597eec85089054329865770856147cd74d017c72574c3df524d25d21b43f76d9",
+    "practice/vllm_local/runs/20261211T150659480534Z-range-python.3.13.14.nupkg/run.json": "6dcda52f6547679d4363715336f1886ab7cf7a4157bcc4f9209b48238f0f851f",
+    "practice/vllm_local/runs/20261211T150735460165Z-assets/prepare.py": "9b3739ce409d390dc2e452c7cb5f1ef84dbe12f930c6c154007e2f58f6a8c6a1",
+    "practice/vllm_local/runs/20261211T150735460165Z-assets/python-identity.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T150735460165Z-assets/python-identity.stdout.txt": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+    "practice/vllm_local/runs/20261211T150735460165Z-assets/range_fetch.py": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904",
+    "practice/vllm_local/runs/20261211T150735460165Z-assets/run.json": "835ca7a3d07488b5c33a9e35bb7eb029348a2ed63d80c3ad640429f234616c26",
+    "practice/vllm_local/runs/20261211T150735474518Z-range-python.3.13.14.nupkg/run.json": "a42aee5aa9bcdbfa6fb468f0d9f19f404679a4a010615c38d2969486ff235adc",
+    "practice/vllm_local/runs/20261211T150744548244Z-range-vllm-0.34.0-cp313-cp313-win_amd64.whl/run.json": "0138cf983f54105e46c2f4fa303762fd0bb632e68245f8340b0d100675a5308a",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/prepare.py": "9b3739ce409d390dc2e452c7cb5f1ef84dbe12f930c6c154007e2f58f6a8c6a1",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/python-identity.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/python-identity.stdout.txt": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/range_fetch.py": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/run.json": "2c5fc22c1e6c7554bb5a6e23acb1ba658d7af7be439b63198f17896a74faaeb2",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/torch-install.json": "e69e5c06dac681e986c2bca1f04d202da3a044937cecb68773c308c029b6de86",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/torch-install.stderr.txt": "2554b39c9aab597e5490d2bf98255893fa0f8264fbdce61a8179a4bb00528d2f",
+    "practice/vllm_local/runs/20261211T150948028076Z-install/torch-install.stdout.txt": "52fe7232e19eb889b83a3736967bc19bde6b5635e0c163c3f4936252d280e233",
+    "practice/vllm_local/runs/20261211T151424566008Z-install/prepare.py": "37bb52c09c9d7c2b82ef0da33ee77c1c0366a1b00c927caa75cbb27a4c1c7023",
+    "practice/vllm_local/runs/20261211T151424566008Z-install/python-identity.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T151424566008Z-install/python-identity.stdout.txt": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+    "practice/vllm_local/runs/20261211T151424566008Z-install/range_fetch.py": "10710fc8af85a4eaf2f8b03ee444ff2a3fa787cd471228a2f2e762f5e404e904",
+    "practice/vllm_local/runs/20261211T151424566008Z-install/run.json": "da79a1f20ef2b788c745e4be02a768836b2a15f890b89f60549409f0be017824",
+    "practice/vllm_local/runs/20261211T151424566008Z-install/torch_official_manifest.json": "2b023a713c245f33242298c2800b335827120e8cf94a2276b1d7826f501b91ca",
+    "practice/vllm_local/runs/20261211T151424714136Z-range-torch-2.14.0+cu130-cp313-cp313-win_amd64.whl/run.json": "8e37993d48111b3ae595d8384e2cbaacfd6e919bfb4a4e2ad951b238173c2943",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/freeze.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/freeze.stdout.txt": "0ff4782c3ecb5b24c71bcaa76efc04fa08e02bbc993373ecd2228c886ca04a02",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/pip-check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/pip-check.stdout.txt": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/prepare.py": "7a8e9e7373ca9f51c5c15d0309471a4586dc8235dd032d7861ebc4f65e73134c",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/python-identity.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/python-identity.stdout.txt": "aa766d729622db9621b64cf07ba9efc036e517eafd4b9b6a1b57c55948e2e10c",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/run.json": "c49dfb06c99b583e9305d843996015b00ecdf011217195335e81e8d00ed35da8",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/torch-install.json": "745913e86158a033d990b42d68624c7228541b86a62d85a0cdf06364d8777d7a",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/torch-install.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/torch-install.stdout.txt": "e8c4e1835acbc452ca25e0b95299668710d8f29d3dfb8486aaea62191582bdef",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/torch_official_manifest.json": "2b023a713c245f33242298c2800b335827120e8cf94a2276b1d7826f501b91ca",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/vllm-install.json": "4fdfa155b0af65a55ed3d5a4f6742cf083d03da29c44ae28d1d729ceb1a6c09b",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/vllm-install.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T151758613057Z-install/vllm-install.stdout.txt": "f696437276e07d891a1b235858b2ebade4eb1f1b692b26edcd40234c527681bd",
+    "practice/vllm_local/runs/20261211T151758856575Z-range-torch-2.14.0+cu130-cp313-cp313-win_amd64.whl/run.json": "1a1a4978a4ed413f0f50c11b8e600dd8d047a1038d527cc568d51cef3ce24bff",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/freeze.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/freeze.stdout.txt": "e7043c8167d0b779d604627bad79edd79474b39966f44c733bac82c93425d567",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/install.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/install.stdout.txt": "e0ae007a2a134ffd2c15087498e75bf321d9c00497e25cf437f66291316f75a1",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/install_bnb.py": "e8148f6a629d92d6c25b91c06bfd648b16a34fbd5f53192466f1fec98d217b84",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/pip-check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/pip-check.stdout.txt": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/pip-install.json": "037cc9ccddcade17f80bb674a4706c8af1a2e2206b363fa978e2a1c5ac4d6806",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/prepare.executed.py": "7a8e9e7373ca9f51c5c15d0309471a4586dc8235dd032d7861ebc4f65e73134c",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/prior-dry-run.json": "4e4744f2ba7dc627218c38805af0d89690f693c88feea570475cfdd0fc876638",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/requirements.txt": "856cdf2f3c655f6919083a6a5f43f27460cd8310fe472b633c8f75b7fb8a736b",
+    "practice/vllm_local/runs/20261211T153801041395Z-bnb-install/run.json": "90cb720d14ee70092d580bcabb4545bbbd7792cc62450d3badd8219270b9488a",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/record_tests.py": "41db5d2f4caa90d80810aabdd8a8080818a527169300552341032b635fa2b3d9",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/run.json": "2647932f5d6253751cecfb8cffcdc1e61f01abc4885d1a3ddc6526e6afa09f62",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/stderr.txt": "bdd323244314888e1ad0889766af5cef8516b87474ac0769bd83a7ceb399e8cc",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "practice/vllm_local/runs/20261211T154114636940Z-contracts/test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/raw_api.py": "b0bc3b7f0ce134d73a7fba35fedeb0acb94d9ad1a73190aaba9b5ced4c36941b",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/record_tests.py": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/run.json": "69a890e1967e9ae64be9cdd96c57766adddd7964c6eb23cd2c6145f5f2cbf38f",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/stderr.txt": "d23bde3b7f9627abedbd0fd649d6bf77bdaa4f2b49d10e1f633be7c754d0f2c7",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "practice/vllm_local/runs/20261211T154756205654Z-contracts/test_raw_api.py": "d840c5fd5e2bdee697ebe970b03034b1e76bc3ce2b8cb221024808bc492235f5",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/record_tests.py": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/run.json": "75220e9e59a28e4b6e9f773a274254fa3b7534485cb899effe01d3e56dbe7513",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/stderr.txt": "5cd5215e153939670b66cb6f3b70512f35dff9230313b69a2ba30ee855c13eab",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "practice/vllm_local/runs/20261211T155302731555Z-contracts/test_raw_api.py": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/record_tests.py": "7c82e9abd8a4fba34ead4e2529e9da5a41737d1703606a5a3d23c1257a10b5a8",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/run.json": "5115d67072395521d8b3c16b8fa289beefdcf8589e5896131343139698f32e25",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/serve_raw.py": "c4966d94cae3995ab9a9c593c00f44d351b8505a472e5b8380649a17336bfbf3",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/stderr.txt": "95e395e776a881dcb7807ac2a1f636048690aff17d56fab550b37433bad11acd",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "practice/vllm_local/runs/20261211T163402873518Z-contracts/test_raw_api.py": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/run.json": "61f7b0c0a04a8e142fd0b89c8e35635c28511c155fb7e651737a3b220775c18e",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/server.stderr.txt": "001bb82db5691e560899f883370000d087e7e5a72feed6b5c655e693bb58c79a",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/server.stdout.txt": "e7d12ab8434a7e686920b0832f542057c150b9ab7821883253acc52e21a066fe",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/source_snapshot/record_probe.py": "42b108475fa4df67c94a85331dfeea84d3792d62d9e5f497efcdd163515f09c8",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/source_snapshot/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/runs/api-probe-7b-nf4-v1/source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "practice/vllm_local/runs/api-probe-v1/run.json": "fd913445193267944b7c78e6fbe4f20a3c9325e98bf969118676b4b4e3221857",
+    "practice/vllm_local/runs/api-probe-v1/server.stderr.txt": "5aedd3164813713c56e00b228b97938617e491a36fd76b18f0025044f3b13701",
+    "practice/vllm_local/runs/api-probe-v1/server.stdout.txt": "01498c847dab0291884a1caa6c366e31dde98fe8154923dc453960a54a0bc143",
+    "practice/vllm_local/runs/api-probe-v1/source_snapshot/record_probe.py": "0f52932af9fb502e957f3651d728cdcefc3503dfea61215a08579cefae7235f7",
+    "practice/vllm_local/runs/api-probe-v1/source_snapshot/serve_probe.py": "9c5a1030d463c85d21cb42d0a45b330a1672d5078156d3c354cf6db057ac277d",
+    "practice/vllm_local/runs/api-probe-v1/source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/runs/api-probe-v1/source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "practice/vllm_local/runs/api-probe-v2/run.json": "cbfd024b05aedeab4a5f7688dab0e887913b93478c228e5ced15378fe6f1db1e",
+    "practice/vllm_local/runs/api-probe-v2/server.stderr.txt": "8d612f7dfa7ed8631dcfb73902fe2e3c70712cbc5bedcc8910acc97b698d9ebb",
+    "practice/vllm_local/runs/api-probe-v2/server.stdout.txt": "456c544a52ceae706ffe0567303c0379fe9855917b1784887742611d8b9b5670",
+    "practice/vllm_local/runs/api-probe-v2/source_snapshot/record_probe.py": "4674e7c006167e91ed2b1dc9c06ce4ecf7cf98c04acfa3043d307b49f7de66a9",
+    "practice/vllm_local/runs/api-probe-v2/source_snapshot/serve_probe.py": "676c39f474c1806b9df7290da0e1063d94931166880d8a1e221493d3c8c1a3ae",
+    "practice/vllm_local/runs/api-probe-v2/source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/runs/api-probe-v2/source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "practice/vllm_local/runs/range-tests-20261211T151857502660Z/range_fetch.py": "fce7a533aaa9177cfae34b82b4778d67515a722271d017f8a95c370829fb5e76",
+    "practice/vllm_local/runs/range-tests-20261211T151857502660Z/run.json": "6e45c60b6b0adf6039fbcc81a94ac0a14bd02e278caf4dfdcc2af74773612e43",
+    "practice/vllm_local/runs/range-tests-20261211T151857502660Z/stderr.txt": "01ac6b98fadac108509b1a780c723206b5345b197bcd8ba8ab7aded3c813f911",
+    "practice/vllm_local/runs/range-tests-20261211T151857502660Z/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "practice/vllm_local/runs/range-tests-20261211T151857502660Z/test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "practice/vllm_local/runs/raw-api-probe-v1/run.json": "fbe591904a7cba9056fe6d28b408971759ac11118601b94757685985e52c208c",
+    "practice/vllm_local/runs/raw-api-probe-v1/server.stderr.txt": "6e432c9075737c02cf10f65d9e39932baae29936103d13dcdb0504ee727caa68",
+    "practice/vllm_local/runs/raw-api-probe-v1/server.stdout.txt": "76955190f3911a97c6f087f152876e53aedbd01a844d5101d1067e42701c60fc",
+    "practice/vllm_local/runs/raw-api-probe-v1/server_identity.json": "7a3c3a89abc2c94eb0b02c9b362154beb79572b9bb543e19139c8683bdca39f9",
+    "practice/vllm_local/runs/raw-api-probe-v1/source_snapshot/raw_api.py": "b0bc3b7f0ce134d73a7fba35fedeb0acb94d9ad1a73190aaba9b5ced4c36941b",
+    "practice/vllm_local/runs/raw-api-probe-v1/source_snapshot/record_raw_probe.py": "91557be9d4f44051500556ee2765825ac24658480a6dcaf51ccd29b1219b884a",
+    "practice/vllm_local/runs/raw-api-probe-v1/source_snapshot/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/raw-api-probe-v1/source_snapshot/serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "practice/vllm_local/runs/raw-api-probe-v1/source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/runs/raw-api-probe-v1/source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "practice/vllm_local/runs/raw-api-probe-v2/http-failure-0.json": "4ef5f1cdc5a426fad5112cfe32d34df5ddc65de106b503c34362dc1bca7395be",
+    "practice/vllm_local/runs/raw-api-probe-v2/http-failure-1.json": "fa4dc01687ad30f0e1c898c292e07e66cddb8805d5a14f1df50b0a4715e08d1c",
+    "practice/vllm_local/runs/raw-api-probe-v2/http-failure-2.json": "10476c3bd08e32bbb7da1e481f23fdb955f9a97a1a0f258cb27daec3183dfb97",
+    "practice/vllm_local/runs/raw-api-probe-v2/http-failure-3.json": "514555cd453fee4891ac24c78031969c217ba4c28cb76e4fdf07169bc5825487",
+    "practice/vllm_local/runs/raw-api-probe-v2/run.json": "e8aa386357ddfd12c95d56ad9c4183fff3fc50e8612d49d1749b77dc1c46f1fb",
+    "practice/vllm_local/runs/raw-api-probe-v2/server.stderr.txt": "7a8fcd56591084540ab090d7e8a006d5bfb77b1e555817bdc997b28962c3e83a",
+    "practice/vllm_local/runs/raw-api-probe-v2/server.stdout.txt": "d229bf139577847d3344faebf09ba0e4cd8fe5b227c995366057d22cf8b34954",
+    "practice/vllm_local/runs/raw-api-probe-v2/server_identity.json": "dade975b1e3d85828d67754a107788004d01230a8ac8410e084ddb5cde227e8c",
+    "practice/vllm_local/runs/raw-api-probe-v2/source_snapshot/raw_api.py": "87ae6f7144e7056ac43747f2d82aca9827dc81e7db7b9a5071cac9f262b86548",
+    "practice/vllm_local/runs/raw-api-probe-v2/source_snapshot/record_raw_probe.py": "47385f7cd1c42da976eb79f96c970c3ba18bced2112d9b52e74e5a647ebd2b1b",
+    "practice/vllm_local/runs/raw-api-probe-v2/source_snapshot/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/raw-api-probe-v2/source_snapshot/serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "practice/vllm_local/runs/raw-api-probe-v2/source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/runs/raw-api-probe-v2/source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "practice/vllm_local/runs/raw-api-probe-v3/run.json": "d3158cc9a0b3a16f1eda006cc1cc886005c2a9fc985e9fc754752e0b0a18023a",
+    "practice/vllm_local/runs/raw-api-probe-v3/server.stderr.txt": "5e69910f19924944460382761da54fb10798c78944fb8dcf71912adcd5a33de4",
+    "practice/vllm_local/runs/raw-api-probe-v3/server.stdout.txt": "9ea557e415abb47f9e2542e25517f9ee2e45e2405d97230fd60a87c63370b1d3",
+    "practice/vllm_local/runs/raw-api-probe-v3/server_identity.json": "bf16802f39259ba57b98eaf8c5314ae52bcca105e0d13130db3f78865c6bfc0c",
+    "practice/vllm_local/runs/raw-api-probe-v3/source_snapshot/raw_api.py": "8bb5d47ba50f80263b18b8bdd5917f76f5d4ee68b0dc5a89fd37596defcec30b",
+    "practice/vllm_local/runs/raw-api-probe-v3/source_snapshot/record_raw_probe.py": "a07ecf2e5f701d516b77dfe54acf38bcf36083044acc108ab8b2fd4d1c141074",
+    "practice/vllm_local/runs/raw-api-probe-v3/source_snapshot/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/runs/raw-api-probe-v3/source_snapshot/serve_raw.py": "f36d9b8f16983462edeb2335bf973605e121a9575c34beebe53e2b3055e50528",
+    "practice/vllm_local/runs/raw-api-probe-v3/source_snapshot/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/runs/raw-api-probe-v3/source_snapshot/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "practice/vllm_local/serve_probe.py": "88c89b6aac8b8e6aedf7bbfd45bb893673b53ba5b30f172391a22f47faebeee4",
+    "practice/vllm_local/serve_raw.py": "c4966d94cae3995ab9a9c593c00f44d351b8505a472e5b8380649a17336bfbf3",
+    "practice/vllm_local/termination-20261211T1506Z.json": "58c0a99881e9bcd8a95ccb747ee4b830789218cb5c766f66be8e1f5bc4084fcb",
+    "practice/vllm_local/test_adapter_dispatch.py": "2af2ca68f564e4ade26b98e8b82900712d76decdcc374ae37a2a3c2ada33d97c",
+    "practice/vllm_local/test_ranges.py": "c7e5e4c88e37d0674b333365a25fb582fdd6a663470f736c2b4b8a446089c127",
+    "practice/vllm_local/test_raw_api.py": "05b78f5a4b6e74132343cc5f4f57f631bec149f798637527e0c12ca0a87b9fe1",
+    "practice/vllm_local/torch_official_manifest.json": "2b023a713c245f33242298c2800b335827120e8cf94a2276b1d7826f501b91ca",
+    "practice/vllm_local/vendor/LICENSE": "ec534dee156098098594cdd32f8c7715b49cfd91ab06d814c505869d54d767b7",
+    "practice/vllm_local/vendor/engine_dispatcher.py": "e3f7cb015df4c56889eb5aaafcfc2761ad0293a0eb7f91eccf284e903c956b5e",
+    "practice/vllm_local/vendor/manifest.json": "9df1b1270a5901bed12c9d18ab85ff16375da580f079f19dbb98a8a390215883",
+    "practice/vllm_local/vendor/vllm_launcher.py": "b7f618931d73b048c184ea63f0cd6b89f627629cb550b107f8ebdf2022867afa",
+    "requirements/README.md": "8dcda522c71bbd4e85f98690d5247cd39471057e51dfe645040a3d54355c3fd2",
+    "requirements/completion-py313.lock.txt": "4347aa942e159a612f48613764cf173981d77b8b8cbddfdce72301fdea4589de",
+    "requirements/completion-tensorboard.lock.txt": "086db1f6ade6fa817ce32b8527b03d0906a1a26c9123028e8babb582d3e8bfc6",
+    "requirements/completion.lock.txt": "78e3d91a1647d9c5d0231bb4578b3cbf75edd2eb4bfe0ef0bf5dd2ed336f34fd",
+    "requirements/day4.lock.txt": "f96cb2064b1b767da8f7eefec4f726a0aa4f4d0cbb2513742fbc6500b0c5de04",
+    "requirements/day5.lock.txt": "ffe9329ced64a3b5c9b8fbbc30391b8573ad12c81d2a04e555f3a2be6745d07f",
+    "scripts/README.md": "5925baa96011580a000e78782c8efa48884deddf4b3d9bc9a51801e08d051641",
+    "scripts/audit_day5_evidence.py": "47b81d48b383a64d87d1a5d5d975b4a275e0c9aa5e73f30caf1d78f0e15d6756",
+    "scripts/check_scaffold.py": "ca33fea0e68da166ce19f8362dd605f6e732914664300b84452f89847ca28c9f",
+    "scripts/clean_completion.py": "0c331867521e05c05b6f3ac533ca47aa04942ab535f2b95751c0b9ae6fea2102",
+    "scripts/demo_sandbox.py": "a35fd48184440730bd8b30f5da3f360e43c783d6ff7f8f87febbed6a1ef9fcc3",
+    "scripts/download_day5_ranges.py": "1034412b5392dfbc0e1785e928b0a85025d6084853d2624c992fedb3d05c1622",
+    "scripts/eval_agent.py": "91302e27b40cdae86135f94459559616b90ce09ee6748cb44143a26452e00ba4",
+    "scripts/evaluate_completion_anchors.py": "6c624c60e78153147e425febc68f6fb455bebf2ac687f9e07e630ba73916eef8",
+    "scripts/fetch_day5_models.py": "143e5838864702bedc494ecce1465c369e7cda6c04509efa2d6ed669440b6854",
+    "scripts/fetch_tokenizer.py": "851feb106ff2b8eace6178bb81501d822143f3f52c6e8a6a15524761aaf821be",
+    "scripts/probe_qlora.py": "e0a597d0dba1f44744d90b0322cd41e89aa3fc42339d4576d20f983e55a89a11",
+    "scripts/profile_completion_sft.py": "d426589045397979bfc6858de38cb3905bb9fb1819d199d23d1155aa824048bc",
+    "scripts/record_completion.py": "83fb66107868b0ccf0e3e8fe2ef355bff8af577fdb1735f95268c0bf68124742",
+    "scripts/record_completion_job.py": "6be22c533067165a4476da2272ae8446c72c8fb12fb1b7a8928ce022f36959b9",
+    "scripts/record_completion_vllm.py": "90e16fc248ae9543ec80aa43e0b21bdcd7acd9e9c27655a1ca9ed6322974d095",
+    "scripts/record_day3.py": "48779fb0785d4c532cf8d9312cf1ef0d19e70632871b82db11217fcbc2fd6b77",
+    "scripts/record_day4.py": "59334f28da81dd123ff1eca2acd65ae098210b7e419dd50586330653d670c23c",
+    "scripts/record_day5.py": "56f9bca389ce706e39f06b97cd73adc9765786d17be8b0bc8316e44b754d7192",
+    "scripts/record_run.py": "86546bc73993b3a4a660ddc8a316cb63d92807c493ecf2d7a2a82844bca844b2",
+    "scripts/run_completion_framework.py": "48a684fafb996a4b2aa54935de236826499c07390d67bcd1422f3e74719a4248",
+    "scripts/run_completion_parallel.py": "18ab49be20bc19fa9279e62ccdce6745f8a5453b4f22119a27a27ad9a9661fa0",
+    "scripts/run_completion_planner.py": "10a64cdfbc7076cc5d0c51c4a7ad472aec38fba69869e5ccd30ee57d246901f0",
+    "scripts/run_day3.py": "f7d151475886b46f2567eb2b296707f70744ca7fccbfae6d744dfbeaa309a887",
+    "scripts/run_day4.py": "4a2360c60aff229f97c489533c297a7f3f4a820d4ad065e6701b19ea5c8b5fec",
+    "scripts/run_day5.py": "062a821a29a994ee0dd6f51e93092ec8657aa644b685a1059af0e7da04bcc52a",
+    "scripts/sample_completion.py": "e27bcd1fd307a94faae4d5a4e5133446705ca09c5dd7a138f3828944d7648acd",
+    "scripts/sample_no_tool.py": "5ed6c626e6b70cec53c43668d7200b33a4b97101057190bab770342bdc4577c4",
+    "scripts/sample_preferences.py": "1149a588710d3954fc61db31a60544bb14c79d7e50ab2a1ee4fca274e0e1404e",
+    "scripts/select_completion_model.py": "0fdf5dedfc441f731cf16d93ac0adac9108a5c0777cb0d572886fd5955a4a745",
+    "scripts/serve_day5.py": "ab5f450d132ac136ccb1e9bc2fcf181f5095f76ec816f93dc765a79ffc2b482e",
+    "scripts/setup_completion.py": "4c98a560dec706d24037c9fbe662086b81cbb635131363785cf4ad7c612d530b",
+    "scripts/setup_completion_py313.py": "88d7503cddb1c69b2cd60035140adff57539d90611991d6f91e0ae14d3e44568",
+    "scripts/setup_day4.py": "faf9041dfdcd7c781d2ca21c4b4fa59d5a2402e46881371dab5a8bddac898733",
+    "scripts/setup_day5.py": "5fa6af113e074728259422bcd6e254d7ef6569949b7ba5a98f92a68ae164969d",
+    "scripts/show_tools.py": "bbdf8d4a9e58a17e922acf4ea90084dd983012b1b9dd4c87697eaf3d419479b6",
+    "scripts/train_completion_dpo.py": "f24b6ccfed07a25727c95032b3cfd18e386b900b3d1c557d2f5a45b59a720524",
+    "scripts/train_completion_grpo.py": "3479f99a92920ec4ea898f57b98b0331a6828b5e4a4951cdc469517c24f9d0d9",
+    "scripts/train_completion_lf_dpo.py": "4f92914966c89623632cc0eb19b572481231823d8f5e41347e877f7c4bdde1d2",
+    "scripts/train_completion_sft.py": "8e519229ac0b543b59f426b761784d4d966dc103274c9665b9b13ef28c198741",
+    "scripts/verify_day4_clone.py": "de822b2deb0d37a0b411253a1a5be6afe39e658357ed543e9be85222a86f6c49",
+    "scripts/verify_day5_clone.py": "83dc74ea903029e68c6e84eada190a9444439a3c305911fd2fea47c1deb8c321",
+    "src/agentposttrain/__init__.py": "18b8f366f9a111b347d7fe180e811a35798a77bdaef1ef14518869438437d3c1",
+    "src/agentposttrain/_contracts/__init__.py": "f322f203558fd26783f8ae6530ef5d4e3cb3f08ba5fabcb04835a3e1af01c637",
+    "src/agentposttrain/_contracts/v1/__init__.py": "18b8f366f9a111b347d7fe180e811a35798a77bdaef1ef14518869438437d3c1",
+    "src/agentposttrain/_contracts/v1/commerce.py": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4",
+    "src/agentposttrain/_contracts/v1/completion_tasks.py": "9e978ce4a4eb0a2c030d4738a29923f219f69b1db2e3e7a9e70ed9f08e2d2e70",
+    "src/agentposttrain/_contracts/v1/dialogue.py": "427a5e31e4798a5898c8b8ad1dc86326107646909bcb09ee64fdf4ffd70a7f02",
+    "src/agentposttrain/_contracts/v1/errors.py": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d",
+    "src/agentposttrain/_contracts/v1/sandbox.py": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5",
+    "src/agentposttrain/_contracts/v1/schema.py": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5",
+    "src/agentposttrain/commerce.py": "cffaf7ca06bbfc0c4f29eb2597991d44f171df8dcd60376dec4ef9d067f3cda4",
+    "src/agentposttrain/completion_clean.py": "ae539650d9342152181d0fc9069e1ec77dd5a7180dca30c7004d7c0454a3f050",
+    "src/agentposttrain/completion_clean_semantics.py": "1e7832aefdd8830f4cf12392630ad5247bf72e7eb4cc40950fa309e820777189",
+    "src/agentposttrain/completion_evidence.py": "6c0c9c3dbe1092f0a945c6f56e2e4edb4dbcd6fd6fce93416dc96538f90b7aaf",
+    "src/agentposttrain/completion_planner.py": "5eea9f686338d849ff4bcb525f43a44090005a99dd117e790ef44306cf5089dd",
+    "src/agentposttrain/completion_preferences.py": "c05f63bf6ea186bf450b1dcbc63765dcfabfb45cb210b77ddbdb0da2cb6481be",
+    "src/agentposttrain/completion_runtime_backend.py": "9b663ce101ca9acea63592de665c20ab153084ac79a2a2ce1a6487616b00dc20",
+    "src/agentposttrain/completion_tasks.py": "9e978ce4a4eb0a2c030d4738a29923f219f69b1db2e3e7a9e70ed9f08e2d2e70",
+    "src/agentposttrain/dialogue.py": "f725a82efd996b912fb16f72c9c770e9eff5e3004f18e46b5fc7183d8f7c1b71",
+    "src/agentposttrain/dpo_allocator.py": "2fc77c0af074c404d9c6504733b15d3778d04a224f7a0abf0fb8f624c5ffa889",
+    "src/agentposttrain/errors.py": "2628bff75e7e51c0c47b554bf251882c66d2cd970da0eeec463716e27af0f13d",
+    "src/agentposttrain/frozen_base_preparation.py": "a4434d4476d0804c85d8dfa8da727e7c581513aa668170bd5d8da31ececa41e3",
+    "src/agentposttrain/general_anchors.py": "8fbe6313c874ddb5bb7776db4bfd55d093b9983533514aa7cbd628a7c76ef4b9",
+    "src/agentposttrain/grpo_checkpointing.py": "5931eecbaa3ed75338038226ce57b67672ae171175f5a781288b9f763671a2bd",
+    "src/agentposttrain/historical_replay.py": "747bc301d4ec2e607be5507e83fb700a9a6947ef7582eddab37ed032774ed2a9",
+    "src/agentposttrain/inference.py": "2a7c7600bfaf6c30706b494d33c6cc642b14c3d5095a989be3e5b70bed198f70",
+    "src/agentposttrain/interview_algorithms.py": "54cd49b80f454354294f66e78db38b2bad50f085898403d14521b6702d29fdb2",
+    "src/agentposttrain/lf_dpo.py": "5cb77534d8c0c9360f510d4830a8ea125eb686b481755da1abcfcf46780f73df",
+    "src/agentposttrain/local_model.py": "8a84126fcbd06a9337e9ea03db2408e50f7795cc69b03d549b2e6220c629198f",
+    "src/agentposttrain/local_vllm.py": "8bfb5dd58e8878383b04560b5bfedd8e343dc4b018a0d1f7072286f8cb74ae16",
+    "src/agentposttrain/loss_selection.py": "a3c6db51859bbd8d778fc7a36855697c134c5fd6737f80d04f34c0be1ae77089",
+    "src/agentposttrain/memory.py": "887cf6aa433ef30ecbcccf9024da86e8ada1781b0df2cbd2dc73526ade9f21e9",
+    "src/agentposttrain/model_assets.py": "c3324d2ad117dddef3c76c7e13a26f120725e458f6bceb578a9f71756161556d",
+    "src/agentposttrain/model_selection.py": "fc49621abaebf63e24c2bd5350fa964f5cdc5b6e6f1a39e0156b67b43315f8c5",
+    "src/agentposttrain/named_lora_checkpoint.py": "a13f7673a54e7ec29b2eef587eb540e0cc693281314b4332bf29c05213628566",
+    "src/agentposttrain/no_tool.py": "dd2bada04e5c0b23a6af38b248e57572d8070e5796dd7ab4314682ca411869b2",
+    "src/agentposttrain/no_tool_selection.py": "5543ca407383017f0b50dbdd75ef873ea88dd434656459a0d29ce1cd51f6e054",
+    "src/agentposttrain/parallel_read_control.py": "6ee5daf0a8ef6b84872ccefa56ca61cc50514401ea6759d88a236804c868934a",
+    "src/agentposttrain/parallel_replay.py": "b7b2cc3da32bed1aeee5be646c1805640ed5a4e8bfc9494df2b3edd9ae5578a4",
+    "src/agentposttrain/pipeline.py": "b77cb38737bf91dabdd19b3fbec6b219e3099429b2db1938c77dad078a53f8c4",
+    "src/agentposttrain/recorded_generation.py": "4e23c0b67fb4260bbf61228e2a170c5ca034ca4511e41451bc03d4105da53826",
+    "src/agentposttrain/replay.py": "31f9859e3bd5e45c9ff8606546bdba1f57b2daba8436d68fda3d6cae40940659",
+    "src/agentposttrain/resource_profiles.py": "216e68080a2f8527a3ca26170a8a3345e77396112978d504056b467ec4199644",
+    "src/agentposttrain/retrieval.py": "252a525556a96e5dfb236f0951b6d5e4988067fd0f6ab44cb5ec26ee9be8d178",
+    "src/agentposttrain/runtime.py": "463840dff364a5f52c0010cce4f37aaae85a31c37665dbe80af3f0a52c0effea",
+    "src/agentposttrain/sandbox.py": "b218efe2123f9eb36e2c4684a0eda934cdd36ffdf9d5be2919c78740ddf2e3a5",
+    "src/agentposttrain/schema.py": "56889e63c47722e493185f07f3b8fa90a4508c6e7e253e5ee098e99a8b98a2c5",
+    "src/agentposttrain/scripted.py": "2cfe30fd9a19ef265dbd055708c4ed385c03f78fbbc3c3dc8ca9c680efa98161",
+    "src/agentposttrain/sft_encoding.py": "1357acddf4c7853242c5c1d4c2701884aca43e258341f4a93d533d76e6166810",
+    "src/agentposttrain/sft_messages.py": "f7b81a3570733c82100502156bf53fc26238b3dd40f3405d21f578dce476c1f5",
+    "src/agentposttrain/tasks.py": "92f990aa00f0fd98d62d9f6ea5884c8ef553ee36c4e879b9605ad9d2a2da60fb",
+    "src/agentposttrain/tokenizer_assets.py": "fd2288e43409689652deb4d9b8eb9d5d3a9f20b7f77cfa40cb3a91dc16b03d95",
+    "src/agentposttrain/training_events.py": "6fb0cd7e8be7a3b1eaabaf41b7e87bccd4f4cc3566ab55f8247b8ebda322123a",
+    "src/agentposttrain/tree_graph_practice.py": "a51087e8e52325105147cd0c1674764057762ad8d1828805008ffc000ed1af7f",
+    "src/agentposttrain/unified_clean.py": "3a75742ca502642cfce3dcb505f9e90d73792a144ec70110b0c07dba10c130a3",
+    "tests/README.md": "b832bfe0cbe5c2d0027028540f92a79eaffaa47f893277712a9228c42cfb321e",
+    "tests/fixtures/parallel_scripted_control/train.json": "2d22070afc7e6bc3d210e92ff48c8052f5cd08b21e2e4c440ebb67cfba9291b6",
+    "tests/fixtures/parallel_scripted_control/validation.json": "e2b598abae45131e1b50ee2d762ed0f1ce21a0c03c2b21196672ce4713a741b7",
+    "tests/py314/test_parallel_read_control.py": "ebac70844daed69bce3f17918ee4f71c74d72f75cc62aeda2cc86e3ad03c164e",
+    "tests/test_commerce.py": "6e3158af900bfe5318688baf3b6a24ac229a6e2e49aece9af80d57695e0bf7bc",
+    "tests/test_completion_clean.py": "d26204ab0128231a273f2776e2ac73414db512492d0bd00a577ba760964af4ca",
+    "tests/test_completion_clean_semantics.py": "fc078f7112a4aa56ebca6c5942bdf79be4af981086e3b2ff6b01bf5add265e8c",
+    "tests/test_completion_dialogue.py": "eb37c83b8865e4a7db674c4115c4093b2f02dbe95ac75d026f31923199d37e38",
+    "tests/test_completion_job.py": "fe80521dd3c1dafcf9ad491526ad4beec807ae6a8d7315db1a4cfb95ae757f48",
+    "tests/test_completion_metrics.py": "1ceeaab8d1292d05ae52d4e4563ce500e16423f9a7ae73758913e983ee891e8a",
+    "tests/test_completion_planner.py": "28e16d42154ea99831b2755084819fcf8cedca36bc3ab7d8557aa3a0de41ea71",
+    "tests/test_completion_preferences.py": "137ec9303a90dfa61eb0decf7b874b2f6d1731c67bade5ac09ab7b45f8897266",
+    "tests/test_completion_runtime_backend.py": "f5f5a4ce98c2cd6ca1e9b4d741e212c0c070aa51930a50e0ee19f74ebec17071",
+    "tests/test_completion_sampling.py": "f340d7824141fcca3276db82a97d9f4ea4e597cab2cbc17314e447603fac42ca",
+    "tests/test_completion_vllm_record.py": "dd8cfe3c4082216a6e031a2abca85d5f804eaed3076f92a99250e543e8a00c68",
+    "tests/test_day3.py": "e42ef95f82793d5356ce736b6469604384f6f666b65b131565fc90695f1cb763",
+    "tests/test_day3_cli.py": "f0b631ee83419cabea233808a7482d3ec4b7a84fef617108e829ce809deb22e0",
+    "tests/test_day4_cli.py": "4cdb18c646f06f031e7a758554e674cb7bf086101ea53d46b9ed204207f19c5a",
+    "tests/test_day5_clone.py": "8585d80da737dcba3a1f2a8077fb882ee5549500f06157d78aee1cec5e60213a",
+    "tests/test_demo.py": "e1447ee00ac58a0debc6159f6132a529430c2eadbc19b0897abe3ff782f0e021",
+    "tests/test_dialogue_v2.py": "a6947015b5373facbfdc5b07cc4a3cdc9d54ec1191b155ffe6143ff5c99c8675",
+    "tests/test_download_day5_ranges.py": "c97e57469627d1f93670e16f16ddca1d9293528bb27cc6141f8408fd1e063c11",
+    "tests/test_dpo_allocator.py": "0ee900284b4c9b87775f3c483374042b2fbb8cc333ec8b2a6180c9fb8f4c2e85",
+    "tests/test_frozen_base_preparation.py": "8fecb9965b104fec6675dbd7d0f958bc13109f2f7239c31cda28d583eb1ec8c2",
+    "tests/test_general_anchors.py": "b374c3b36200b06b2aedcb9df7e63739d0cddbf3e2bf3a792536878c763e781a",
+    "tests/test_inference.py": "cfe5b6462dd50b847c399c7cfc22d0cefb20eede7355272e1939023e5142bdf7",
+    "tests/test_interruption.py": "cf98edc55f06b42da03d1524afbfdc6064945b81577e00c1831c5fd6668ec8cf",
+    "tests/test_interview_algorithms.py": "8d26da73b857a1e555c84289c4b813c7888162baddbd0ab35a385a764d6024c5",
+    "tests/test_local_vllm.py": "c51ee28ff3a3d84cd5a4d8dda62782c29494f0d25e97a6e68520071d3a7fb746",
+    "tests/test_loss_selection.py": "49b80f203648a21809f4f6617efb033444e706a5c05451148470f6b14300d156",
+    "tests/test_memory.py": "f136dac23528ff29e3da7cf9149fe7db7aa80505b6eacff111c6bd1fd5bcb910",
+    "tests/test_model_assets.py": "132fef76c906f33bda8ce6ebd978feaef4fca9320cde3b190462c806ef6a2047",
+    "tests/test_model_selection.py": "a441369bc98df2845895cac3b6455614bf0d30d84f145640085a19341a5ad9ac",
+    "tests/test_named_lora_checkpoint.py": "8beb3188e3de24ea37f5836d98d77ec937ed678eab3b4be1894df36dc6ecdc58",
+    "tests/test_no_tool.py": "a35bbfd37b340acbf57abf427185cb3e26dbaa9d4760fd17864606007a42e08c",
+    "tests/test_parallel_prompt_v2.py": "c1528fef9ae8f781d2ba51b1469b88e58975bed09095eb9dda1a1914121ae35c",
+    "tests/test_parallel_replay.py": "e7e3d27212a5629b1080b0ba6b2e82185bc45ebc9e943d938082d89a048584a4",
+    "tests/test_preference_progress.py": "6a53aa2b9ab98bf36e98b17da8fea56ae8546d1ac3e400a903d426240fcb9a15",
+    "tests/test_recorded_generation.py": "f56a72c49210ba1be40a136c6080f837a02ca9276512951af72a04507d361fb3",
+    "tests/test_resource_profiles.py": "7630ff6e6432c52310529de073d233898bfc45716145e35778f1d5968c2b9817",
+    "tests/test_retrieval.py": "9e3a50f03e49da8eea6af83232a10a1da7a17cd38597a0fdcc8ca848a2909092",
+    "tests/test_runtime.py": "2be33fa27c69b288a43b77f94912c9a0ce8de3896564558a71d9137182b9789e",
+    "tests/test_runtime_http.py": "acc7cccb3513ec0042568986f38566a0a4e917e464c2e35e5695fc3a2c57d5ed",
+    "tests/test_sandbox.py": "274c188153d49e52400512cc2683f96f047fdc87e944b450b1df0e982bd67688",
+    "tests/test_sft_encoding.py": "32bfc15e4bfe0e9caab7d2a0dea56874467836607f5490b454133366cd9ef257",
+    "tests/test_sft_messages.py": "ea152ed68cbc309e5788b9df44514b020a4a8370b401ff1ef05e2a19f0f9ff03",
+    "tests/test_training_events.py": "432817c66c8134c02268b035e31d7d72497bf8ba96b25fc63e4a928a15b206f2",
+    "tests/test_tree_graph_practice.py": "db26cc07df563cb9c25ba452abe4ff59b04cc3e511ed6f0d326f1af752659f33",
+    "tests/test_unified_clean.py": "2ef725507f25c5188decb3918fbd633e168ced7b4549b408141bca6e217018fd"
+  },
+  "packages": {
+    "Jinja2": "3.1.6",
+    "Markdown": "3.11.4",
+    "MarkupSafe": "3.0.4",
+    "PyYAML": "6.0.4",
+    "Pygments": "2.21.0",
+    "Werkzeug": "3.1.9",
+    "absl-py": "2.5.1",
+    "accelerate": "1.11.0",
+    "aiofiles": "24.1.0",
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "attrs": "26.1.0",
+    "audioop-lts": "0.2.2",
+    "av": "16.0.0",
+    "bitsandbytes": "0.50.2",
+    "brotli": "1.2.1",
+    "certifi": "2026.11.20",
+    "cffi": "2.1.1",
+    "charset-normalizer": "3.5.3",
+    "click": "8.5.1",
+    "colorama": "0.4.6",
+    "contourpy": "1.4.0",
+    "cryptography": "51.0.1",
+    "cycler": "0.12.1",
+    "datasets": "4.0.0",
+    "dill": "0.3.8",
+    "docstring_parser": "0.18.0",
+    "einops": "0.8.2",
+    "fastapi": "0.163.2",
+    "ffmpy": "1.0.0",
+    "filelock": "4.5.0",
+    "fire": "0.7.1",
+    "fonttools": "4.69.1",
+    "frozenlist": "1.8.0",
+    "fsspec": "2025.3.0",
+    "gradio": "5.50.0",
+    "gradio_client": "1.14.0",
+    "groovy": "0.1.2",
+    "grpcio": "1.86.0",
+    "h11": "0.16.0",
+    "hf_transfer": "0.1.9",
+    "httpcore": "1.0.9",
+    "httpx": "0.29.0",
+    "huggingface_hub": "0.36.2",
+    "idna": "3.22",
+    "kiwisolver": "1.5.1",
+    "llamafactory": "0.9.5",
+    "markdown-it-py": "4.3.0",
+    "matplotlib": "3.11.2",
+    "mdurl": "0.1.2",
+    "modelscope": "1.40.3",
+    "modelscope-hub": "0.7.3",
+    "mpmath": "1.3.0",
+    "multidict": "7.2.1",
+    "multiprocess": "0.70.16",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "omegaconf": "2.4.0",
+    "opentelemetry-api": "1.46.1",
+    "orjson": "3.13.0",
+    "packaging": "26.4",
+    "pandas": "2.3.3",
+    "peft": "0.18.1",
+    "pillow": "11.3.0",
+    "pip": "26.1.2",
+    "propcache": "0.5.4",
+    "protobuf": "7.37.0",
+    "psutil": "7.2.2",
+    "pyarrow": "26.0.1",
+    "pycparser": "3.12",
+    "pydantic": "2.12.3",
+    "pydantic_core": "2.41.4",
+    "pydub": "0.25.1",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "python-multipart": "0.0.34",
+    "pytz": "2026.6",
+    "regex": "2026.12.10",
+    "requests": "2.34.2",
+    "rich": "15.0.0",
+    "ruff": "0.17.7",
+    "safehttpx": "0.1.7",
+    "safetensors": "0.8.0",
+    "scipy": "1.18.1",
+    "semantic-version": "2.10.0",
+    "sentencepiece": "0.2.3",
+    "setuptools": "84.2.1",
+    "shellingham": "1.5.4",
+    "shtab": "1.14.2",
+    "sse-starlette": "3.7.1",
+    "starlette": "0.52.1",
+    "sympy": "1.14.0",
+    "tensorboard": "2.20.0",
+    "tensorboard-data-server": "0.7.2",
+    "termcolor": "3.4.0",
+    "tiktoken": "0.14.0",
+    "tokenizers": "0.22.2",
+    "tomlkit": "0.13.3",
+    "torch": "2.14.0+cu130",
+    "torchaudio": "2.11.1",
+    "torchdata": "0.11.0",
+    "torchvision": "0.29.2",
+    "tqdm": "4.70.1",
+    "transformers": "4.57.6",
+    "trl": "0.24.0",
+    "typer": "0.29.3",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "tyro": "0.8.14",
+    "tzdata": "2026.6",
+    "urllib3": "2.8.0",
+    "uvicorn": "0.56.0",
+    "websockets": "15.0.1",
+    "xxhash": "4.1.0",
+    "yarl": "1.25.1"
+  },
+  "framework": "LLaMA-Factory DPO",
+  "training_performed": true,
+  "beta": 0.1,
+  "profile_only": true,
+  "selected_supervision_positions": true,
+  "profile_contract": "lf-dpo-resource-v4",
+  "local_extension": "selected LM-head positions; named frozen SFT reference; exact named best restore; official LF sigmoid loss",
+  "scope": "episode-outcome heuristic preferences on first divergent assistant action; not trajectory-token DPO",
+  "reference": "frozen exact selected SFT adapter, not the base model",
+  "base_preparation": {
+    "contract": "qwen2-frozen-bf16-matrices-lf-norm-hf-gc-v1",
+    "model_is_loaded_in_4bit": true,
+    "before_storage": {
+      "Parameter:torch.bfloat16": {
+        "parameters": 143,
+        "elements": 1090328064,
+        "storage_bytes": 2180656128
+      },
+      "Params4bit:torch.uint8": {
+        "parameters": 196,
+        "elements": 3262644224,
+        "storage_bytes": 3262644224
+      }
+    },
+    "after_storage": {
+      "Parameter:torch.bfloat16": {
+        "parameters": 86,
+        "elements": 1090123776,
+        "storage_bytes": 2180247552
+      },
+      "Parameter:torch.float32": {
+        "parameters": 57,
+        "elements": 204288,
+        "storage_bytes": 817152
+      },
+      "Params4bit:torch.uint8": {
+        "parameters": 196,
+        "elements": 3262644224,
+        "storage_bytes": 3262644224
+      }
+    },
+    "storage_scope": "Parameter tensor payload bytes only; excludes NF4 quant_state/scales, activations, gradients, optimizer state and allocator reservations. Not measured VRAM.",
+    "frozen_float_matrices": [
+      {
+        "name": "model.embed_tokens.weight",
+        "shape": [
+          152064,
+          3584
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1089994752,
+        "original_storage_unchanged": true
+      },
+      {
+        "name": "lm_head.weight",
+        "shape": [
+          152064,
+          3584
+        ],
+        "dtype": "torch.bfloat16",
+        "storage_bytes": 1089994752,
+        "original_storage_unchanged": true
+      }
+    ],
+    "norm_dtypes": {
+      "model.layers.0.input_layernorm.weight": "torch.float32",
+      "model.layers.0.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.1.input_layernorm.weight": "torch.float32",
+      "model.layers.1.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.2.input_layernorm.weight": "torch.float32",
+      "model.layers.2.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.3.input_layernorm.weight": "torch.float32",
+      "model.layers.3.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.4.input_layernorm.weight": "torch.float32",
+      "model.layers.4.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.5.input_layernorm.weight": "torch.float32",
+      "model.layers.5.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.6.input_layernorm.weight": "torch.float32",
+      "model.layers.6.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.7.input_layernorm.weight": "torch.float32",
+      "model.layers.7.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.8.input_layernorm.weight": "torch.float32",
+      "model.layers.8.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.9.input_layernorm.weight": "torch.float32",
+      "model.layers.9.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.10.input_layernorm.weight": "torch.float32",
+      "model.layers.10.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.11.input_layernorm.weight": "torch.float32",
+      "model.layers.11.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.12.input_layernorm.weight": "torch.float32",
+      "model.layers.12.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.13.input_layernorm.weight": "torch.float32",
+      "model.layers.13.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.14.input_layernorm.weight": "torch.float32",
+      "model.layers.14.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.15.input_layernorm.weight": "torch.float32",
+      "model.layers.15.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.16.input_layernorm.weight": "torch.float32",
+      "model.layers.16.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.17.input_layernorm.weight": "torch.float32",
+      "model.layers.17.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.18.input_layernorm.weight": "torch.float32",
+      "model.layers.18.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.19.input_layernorm.weight": "torch.float32",
+      "model.layers.19.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.20.input_layernorm.weight": "torch.float32",
+      "model.layers.20.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.21.input_layernorm.weight": "torch.float32",
+      "model.layers.21.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.22.input_layernorm.weight": "torch.float32",
+      "model.layers.22.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.23.input_layernorm.weight": "torch.float32",
+      "model.layers.23.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.24.input_layernorm.weight": "torch.float32",
+      "model.layers.24.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.25.input_layernorm.weight": "torch.float32",
+      "model.layers.25.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.26.input_layernorm.weight": "torch.float32",
+      "model.layers.26.post_attention_layernorm.weight": "torch.float32",
+      "model.layers.27.input_layernorm.weight": "torch.float32",
+      "model.layers.27.post_attention_layernorm.weight": "torch.float32",
+      "model.norm.weight": "torch.float32"
+    },
+    "all_base_parameters_frozen": true,
+    "original_hf_gc_method_preserved": true,
+    "actual_use_reentrant": false,
+    "checkpoint_modules": 29,
+    "input_embedding_forward_hooks": 1,
+    "matrix_bytes_avoided_relative_to_fp32": 2179989504,
+    "precision_scope": "BF16 loaded matrix storage and residual activations can differ numerically from PEFT FP32 preparation; FP32 norms and loss retained, no bitwise equivalence claim"
+  },
+  "policy_before": {
+    "sha256": "600b2d848048bfc2a163da0603344ddbaca9306968e1805f50dc60d3f95911cb",
+    "parameters": 40370176
+  },
+  "reference_before": {
+    "sha256": "600b2d848048bfc2a163da0603344ddbaca9306968e1805f50dc60d3f95911cb",
+    "parameters": 40370176
+  },
+  "training_config": {
+    "output_dir": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-profile-v3",
+    "overwrite_output_dir": false,
+    "do_train": false,
+    "do_eval": true,
+    "do_predict": false,
+    "eval_strategy": "epoch",
+    "prediction_loss_only": false,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "per_gpu_train_batch_size": null,
+    "per_gpu_eval_batch_size": null,
+    "gradient_accumulation_steps": 4,
+    "eval_accumulation_steps": null,
+    "eval_delay": 0,
+    "torch_empty_cache_steps": 1,
+    "learning_rate": 5e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "num_train_epochs": 2,
+    "max_steps": -1,
+    "lr_scheduler_type": "cosine",
+    "lr_scheduler_kwargs": null,
+    "warmup_ratio": 0.1,
+    "warmup_steps": 0,
+    "log_level": "passive",
+    "log_level_replica": "warning",
+    "log_on_each_node": true,
+    "logging_dir": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-dpo-profile-v3\\tensorboard",
+    "logging_strategy": "steps",
+    "logging_first_step": false,
+    "logging_steps": 1,
+    "logging_nan_inf_filter": true,
+    "save_strategy": "epoch",
+    "save_steps": 500,
+    "save_total_limit": null,
+    "save_safetensors": true,
+    "save_on_each_node": false,
+    "save_only_model": false,
+    "restore_callback_states_from_checkpoint": false,
+    "no_cuda": false,
+    "use_cpu": false,
+    "use_mps_device": false,
+    "seed": 20261211,
+    "data_seed": 20261211,
+    "jit_mode_eval": false,
+    "bf16": true,
+    "fp16": false,
+    "fp16_opt_level": "O1",
+    "half_precision_backend": "auto",
+    "bf16_full_eval": false,
+    "fp16_full_eval": false,
+    "tf32": null,
+    "local_rank": 0,
+    "ddp_backend": null,
+    "tpu_num_cores": null,
+    "tpu_metrics_debug": false,
+    "debug": [],
+    "dataloader_drop_last": false,
+    "eval_steps": null,
+    "dataloader_num_workers": 0,
+    "dataloader_prefetch_factor": null,
+    "past_index": -1,
+    "run_name": null,
+    "disable_tqdm": true,
+    "remove_unused_columns": false,
+    "label_names": null,
+    "load_best_model_at_end": true,
+    "metric_for_best_model": "eval_loss",
+    "greater_is_better": false,
+    "ignore_data_skip": false,
+    "fsdp": [],
+    "fsdp_min_num_params": 0,
+    "fsdp_config": {
+      "min_num_params": 0,
+      "xla": false,
+      "xla_fsdp_v2": false,
+      "xla_fsdp_grad_ckpt": false
+    },
+    "fsdp_transformer_layer_cls_to_wrap": null,
+    "accelerator_config": {
+      "split_batches": false,
+      "dispatch_batches": null,
+      "even_batches": true,
+      "use_seedable_sampler": true,
+      "non_blocking": false,
+      "gradient_accumulation_kwargs": null
+    },
+    "parallelism_config": null,
+    "deepspeed": null,
+    "label_smoothing_factor": 0.0,
+    "optim": "adamw_torch",
+    "optim_args": null,
+    "adafactor": false,
+    "group_by_length": false,
+    "length_column_name": "length",
+    "report_to": [
+      "tensorboard"
+    ],
+    "project": "huggingface",
+    "trackio_space_id": "trackio",
+    "ddp_find_unused_parameters": null,
+    "ddp_bucket_cap_mb": null,
+    "ddp_broadcast_buffers": null,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "skip_memory_metrics": true,
+    "use_legacy_prediction_loop": false,
+    "push_to_hub": false,
+    "resume_from_checkpoint": null,
+    "hub_model_id": null,
+    "hub_strategy": "every_save",
+    "hub_token": "<HUB_TOKEN>",
+    "hub_private_repo": null,
+    "hub_always_push": false,
+    "hub_revision": null,
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "include_inputs_for_metrics": false,
+    "include_for_metrics": [],
+    "eval_do_concat_batches": true,
+    "fp16_backend": "auto",
+    "push_to_hub_model_id": null,
+    "push_to_hub_organization": null,
+    "push_to_hub_token": "<PUSH_TO_HUB_TOKEN>",
+    "mp_parameters": "",
+    "auto_find_batch_size": false,
+    "full_determinism": false,
+    "torchdynamo": null,
+    "ray_scope": "last",
+    "ddp_timeout": 1800,
+    "torch_compile": false,
+    "torch_compile_backend": null,
+    "torch_compile_mode": null,
+    "include_tokens_per_second": false,
+    "include_num_input_tokens_seen": "no",
+    "neftune_noise_alpha": null,
+    "optim_target_modules": null,
+    "batch_eval_metrics": false,
+    "eval_on_start": false,
+    "use_liger_kernel": false,
+    "liger_kernel_config": null,
+    "eval_use_gather_object": false,
+    "average_tokens_across_devices": true,
+    "sortish_sampler": false,
+    "predict_with_generate": false,
+    "generation_max_length": null,
+    "generation_num_beams": null,
+    "generation_config": null
+  },
+  "finetuning_config": {
+    "freeze_trainable_layers": 2,
+    "freeze_trainable_modules": [
+      "all"
+    ],
+    "freeze_extra_modules": null,
+    "additional_target": null,
+    "module_dropout": 0.0,
+    "oft_rank": 0,
+    "oft_block_size": 32,
+    "oft_target": [
+      "all"
+    ],
+    "create_new_adapter": false,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_rank": 16,
+    "lora_target": [
+      "all"
+    ],
+    "loraplus_lr_ratio": null,
+    "loraplus_lr_embedding": 1e-06,
+    "use_rslora": false,
+    "use_dora": false,
+    "pissa_init": false,
+    "pissa_iter": 16,
+    "pissa_convert": false,
+    "pref_beta": 0.1,
+    "pref_ftx": 0.0,
+    "pref_bco_weight": 0.0,
+    "pref_loss": "sigmoid",
+    "dpo_label_smoothing": 0.0,
+    "kto_chosen_weight": 1.0,
+    "kto_rejected_weight": 1.0,
+    "simpo_gamma": 0.5,
+    "ppo_buffer_size": 1,
+    "ppo_epochs": 4,
+    "ppo_score_norm": false,
+    "ppo_target": 6.0,
+    "ppo_whiten_rewards": false,
+    "ref_model": null,
+    "ref_model_adapters": null,
+    "ref_model_quantization_bit": null,
+    "reward_model": null,
+    "reward_model_adapters": null,
+    "reward_model_quantization_bit": null,
+    "reward_model_type": "lora",
+    "ld_alpha": null,
+    "use_galore": false,
+    "galore_target": [
+      "all"
+    ],
+    "galore_rank": 16,
+    "galore_update_interval": 200,
+    "galore_scale": 2.0,
+    "galore_proj_type": "std",
+    "galore_layerwise": false,
+    "use_apollo": false,
+    "apollo_target": [
+      "all"
+    ],
+    "apollo_rank": 16,
+    "apollo_update_interval": 200,
+    "apollo_scale": 32.0,
+    "apollo_proj": "random",
+    "apollo_proj_type": "std",
+    "apollo_scale_type": "channel",
+    "apollo_layerwise": false,
+    "apollo_scale_front": false,
+    "use_badam": false,
+    "badam_mode": "layer",
+    "badam_start_block": null,
+    "badam_switch_mode": "ascending",
+    "badam_switch_interval": 50,
+    "badam_update_ratio": 0.05,
+    "badam_mask_mode": "adjacent",
+    "badam_verbose": 0,
+    "use_swanlab": false,
+    "swanlab_project": "llamafactory",
+    "swanlab_workspace": null,
+    "swanlab_run_name": null,
+    "swanlab_mode": "cloud",
+    "swanlab_api_key": null,
+    "swanlab_logdir": null,
+    "swanlab_lark_webhook_url": null,
+    "swanlab_lark_secret": null,
+    "pure_bf16": false,
+    "stage": "dpo",
+    "finetuning_type": "lora",
+    "use_llama_pro": false,
+    "use_adam_mini": false,
+    "use_mca": false,
+    "use_hyper_parallel": false,
+    "hyper_parallel_args": null,
+    "use_muon": false,
+    "use_dft_loss": false,
+    "use_asft_loss": false,
+    "asft_alpha": 0.1,
+    "use_eaft_loss": false,
+    "eaft_alpha": 1.0,
+    "freeze_vision_tower": true,
+    "freeze_multi_modal_projector": true,
+    "freeze_language_model": false,
+    "compute_accuracy": false,
+    "disable_shuffling": false,
+    "early_stopping_steps": null,
+    "plot_loss": false,
+    "include_effective_tokens_per_second": false,
+    "use_ref_model": true
+  },
+  "allocator_policy": {
+    "torch_empty_cache_steps": 1,
+    "position": "after train forward, before backward, every accumulation microbatch",
+    "validation_empty_cache": false,
+    "scope": "releases unused allocator blocks, not live tensors; no universal fit guarantee"
+  },
+  "seeded_train_order": {
+    "epoch": 0,
+    "data_seed": 20261211,
+    "loader_class": "DataLoaderShard",
+    "sampler_class": "SeedableRandomSampler",
+    "entries": [
+      {
+        "position": 0,
+        "collated_sha256": "98a3eafe7f33db04ae1a87901aba2241a05d474d86d76aac388ea4cadb2eb567",
+        "pair_sha256": "0ba51dae057f5e03c32ad171576870f89d20ac859c5a4296f924c6a61934f109",
+        "matching_source_indices": [
+          16
+        ]
+      },
+      {
+        "position": 1,
+        "collated_sha256": "8fd222a856a5fc69e3f54cf748a4c31c09e98034935dc3bd01d466e5ba847084",
+        "pair_sha256": "1dfaecf9ec875a531dfba854638477faf5050cab7d2e8e08c6b893fd297c9427",
+        "matching_source_indices": [
+          4
+        ]
+      },
+      {
+        "position": 2,
+        "collated_sha256": "74831061a41dee82e895e6fe3bab7b7cac3df76193a33bbed1cefbe1133a3078",
+        "pair_sha256": "32e7ef8dd5250b4f6c498ec16eef2c1458769bd76943379d259ef8a71f0bc4b3",
+        "matching_source_indices": [
+          3
+        ]
+      },
+      {
+        "position": 3,
+        "collated_sha256": "ae4108935c7153258d871809efd9c7617e7624f04a36fcba7028510892b21127",
+        "pair_sha256": "ef5abec3cf90cbae52af91ed1c0b609dd4a7c83416f3189959028f517571577d",
+        "matching_source_indices": [
+          0
+        ]
+      },
+      {
+        "position": 4,
+        "collated_sha256": "c11ae162490ef8e63184fff1b81877a6d6b47de7b31a569b9965654ff4221067",
+        "pair_sha256": "a8e25f226a34bb92b5cd264ab83d4ec7c7e8fe5a8c6c2bb121a48f3270bfa175",
+        "matching_source_indices": [
+          14
+        ]
+      },
+      {
+        "position": 5,
+        "collated_sha256": "7cb18abe399f0495ea927c328285876e3c61c2307f2ce2124e966a2969155f69",
+        "pair_sha256": "0c9768d9427f7b04baafab28b9d72550ddf9d986e62acff0d072ca4c6d227ac4",
+        "matching_source_indices": [
+          15
+        ]
+      },
+      {
+        "position": 6,
+        "collated_sha256": "0a2ee0dd10cb38883418079f61fcd72ebc924a75ad7369fdb12c72b050105169",
+        "pair_sha256": "8f9036dc3537672d9f7ec723f4aa3f1064fb659c241541dcd939b4cf2fee1231",
+        "matching_source_indices": [
+          20
+        ]
+      },
+      {
+        "position": 7,
+        "collated_sha256": "bbd7609c902768b677bba2a80abebda65552ae2489b534343cf3adfd6e00b139",
+        "pair_sha256": "a652535b188dc5d49270e2e0f5712178f26fa147528876b89a84745c728bde33",
+        "matching_source_indices": [
+          5
+        ]
+      },
+      {
+        "position": 8,
+        "collated_sha256": "6ca45095b5dfef27670ccb711863a4729aa19767e2108a87e21c463f26d8c352",
+        "pair_sha256": "8a970d7593fc1bf6fd8a57c6b4c27f634a6f2918de76cc61ef5dd3e3b083afc8",
+        "matching_source_indices": [
+          8
+        ]
+      },
+      {
+        "position": 9,
+        "collated_sha256": "75cde5696fed50d2ffee60ab11375fe24f1c09bc692becb8736ae5a8f7332694",
+        "pair_sha256": "8e3e510eac5c08bb687d851bbbc931e633f3b7e23bc6a080a7bc28698a43032b",
+        "matching_source_indices": [
+          17
+        ]
+      },
+      {
+        "position": 10,
+        "collated_sha256": "eb710f083d296d26d7435338b05c25b37395ca9c9429563c7c5570663ceaca7b",
+        "pair_sha256": "7d69fa126f57a409f3b3b0631660505028de58b36d52d8ff1fceb0ad078af44a",
+        "matching_source_indices": [
+          18
+        ]
+      },
+      {
+        "position": 11,
+        "collated_sha256": "e74cc67d95feb96ba270c5bbcd074e6d75422048b41c9e5f61879785cff7479d",
+        "pair_sha256": "6a5e5566abd05cfdff8f74f3665e5f5947367b187ffabeba18ca1b065c229d02",
+        "matching_source_indices": [
+          2
+        ]
+      },
+      {
+        "position": 12,
+        "collated_sha256": "b99a7faeb8e3015d83406d4a250663225cc1e4e89c9dddabe56870bd7d8de1e6",
+        "pair_sha256": "270894314a92b77d6215ba1b3e27bb98f4bde0d0ae95adbf03aaef2c285712a3",
+        "matching_source_indices": [
+          19
+        ]
+      },
+      {
+        "position": 13,
+        "collated_sha256": "3aa4fd51a9a9ce39531acf2da7883d630145ee998a5ca21015214358dd6a86f7",
+        "pair_sha256": "1a99b398b62b85fea5ddbb84c59433efae10eda4329f06df7088af9cbe9c69a0",
+        "matching_source_indices": [
+          21
+        ]
+      },
+      {
+        "position": 14,
+        "collated_sha256": "8f24696659915367a3d426334d8dae470b316b38ef43e0694e5fb2e4cae0c0b1",
+        "pair_sha256": "432886452b00faafe20cd057caa5cf97e46d5b0b8d69215ca1216cba53858f34",
+        "matching_source_indices": [
+          9
+        ]
+      },
+      {
+        "position": 15,
+        "collated_sha256": "be3feaa9b53c46c2b650cef93eed999a3d65e5e155391749ce7814d887fe9b8e",
+        "pair_sha256": "224d7eb9731d1f51b79647fc1119003626ba3c0318dc29c0ffb4b39a38a861fd",
+        "matching_source_indices": [
+          10
+        ]
+      },
+      {
+        "position": 16,
+        "collated_sha256": "22dbe69abe5a10ee479c343f9483366c7b7477a4599b424809bb36a86d051561",
+        "pair_sha256": "11461a6396d26fc722e63c77c988a9d41d94768bd956cf90253e0d8b0ee21b9a",
+        "matching_source_indices": [
+          13
+        ]
+      },
+      {
+        "position": 17,
+        "collated_sha256": "bd6756c92fe9eae663b90344cf5017611c124e65065852a0b08bf87ed2e99369",
+        "pair_sha256": "8e0e145711816e351c85c7fa285eb7e68fc10a2675c2e898b979ed9757913f89",
+        "matching_source_indices": [
+          11
+        ]
+      },
+      {
+        "position": 18,
+        "collated_sha256": "218b2d506a0aba403cb3149dff261f8e0d255e039c33be4b3bca48228c9fb901",
+        "pair_sha256": "729e55d2787976e7c8c3946d1e45a04808b68b7da602328ea52e5c479ab35eba",
+        "matching_source_indices": [
+          12
+        ]
+      },
+      {
+        "position": 19,
+        "collated_sha256": "2da3bb00dfd067f517e985399bbf9d3cebfcdeedc77cbac70fb7c0f1d3229a45",
+        "pair_sha256": "9202c85a202db3042a142b593ac14d3b2b6db12ff502b2bbb4f8b2739c51eb29",
+        "matching_source_indices": [
+          1
+        ]
+      },
+      {
+        "position": 20,
+        "collated_sha256": "19300591c23ce8e00281833bfdb848e78aaf203b4e2a08579e282cb29e7683de",
+        "pair_sha256": "d9d78976661f2b5ac6e795235dd4f8eb6b11830464beb9d8a46303842c413127",
+        "matching_source_indices": [
+          7
+        ]
+      },
+      {
+        "position": 21,
+        "collated_sha256": "9ede7e28a3c99628514fcc773a31f5dc948e55b71816a9ab1d3199377dbbc943",
+        "pair_sha256": "04aeaef29c82d38e0730ca2f6aca7895d203e5735ac1533043662714edd83910",
+        "matching_source_indices": [
+          6
+        ]
+      }
+    ],
+    "rows_exhausted": 22,
+    "all_rng_states_restored": true,
+    "active_dataloader_restored": true,
+    "scope": "actual disposable Trainer.get_train_dataloader prepared order; formal first eight verified again"
+  },
+  "formal_microbatches": [],
+  "model": {
+    "assets": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "license": "apache-2.0",
+      "files_sha256": {
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "README.md": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+        "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+        "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+        "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+        "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+        "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "manifest_sha256": "523491d7ab61aa8a1a879e2765a6e4f5ace4929d6c6b37f2d6d27de97740d0b3"
+    },
+    "backend": "Transformers + bitsandbytes (not vLLM)",
+    "quantization": "NF4 double quantization",
+    "compute_dtype": "bfloat16",
+    "attention": "sdpa",
+    "device": "cuda:0",
+    "seed": 20261211,
+    "adapter_path": null,
+    "max_context": 4096,
+    "adapter_files_sha256": null,
+    "torch": "2.14.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "peak_allocated_bytes": 6046598656,
+    "peak_reserved_bytes": 6476005376
+  },
+  "framework_version": "0.9.5",
+  "trl_dependency_version": "0.24.0",
+  "sft_run_sha256": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+  "preference_run_sha256": "a89c9fbed548809db4d5e149502791123ff51f838f012e385ff97c7de96c6a49",
+  "input_counts": {
+    "train": 22,
+    "validation": 6
+  },
+  "shape_plans": {
+    "train": {
+      "rows": 22,
+      "frontier": [
+        {
+          "index": 19,
+          "prompt_tokens": 2834,
+          "chosen_tokens": 76,
+          "rejected_tokens": 94,
+          "padded_tokens": 2928,
+          "projected_positions": 94
+        }
+      ],
+      "selected": [
+        {
+          "index": 19,
+          "prompt_tokens": 2834,
+          "chosen_tokens": 76,
+          "rejected_tokens": 94,
+          "padded_tokens": 2928,
+          "projected_positions": 94
+        }
+      ],
+      "entire_shape_frontier_probed": true,
+      "scope": "finite shape risk probe; no guarantee of all-data OOM freedom"
+    },
+    "validation": {
+      "rows": 6,
+      "frontier": [
+        {
+          "index": 2,
+          "prompt_tokens": 2318,
+          "chosen_tokens": 47,
+          "rejected_tokens": 32,
+          "padded_tokens": 2365,
+          "projected_positions": 47
+        },
+        {
+          "index": 5,
+          "prompt_tokens": 1722,
+          "chosen_tokens": 47,
+          "rejected_tokens": 65,
+          "padded_tokens": 1787,
+          "projected_positions": 65
+        }
+      ],
+      "selected": [
+        {
+          "index": 2,
+          "prompt_tokens": 2318,
+          "chosen_tokens": 47,
+          "rejected_tokens": 32,
+          "padded_tokens": 2365,
+          "projected_positions": 47
+        },
+        {
+          "index": 5,
+          "prompt_tokens": 1722,
+          "chosen_tokens": 47,
+          "rejected_tokens": 65,
+          "padded_tokens": 1787,
+          "projected_positions": 65
+        }
+      ],
+      "entire_shape_frontier_probed": true,
+      "scope": "finite shape risk probe; no guarantee of all-data OOM freedom"
+    }
+  },
+  "cases": [
+    {
+      "split": "train",
+      "index": 19,
+      "prompt_tokens": 2834,
+      "chosen_tokens": 76,
+      "rejected_tokens": 94,
+      "padded_tokens": 2928,
+      "projected_positions": 94,
+      "warmup": true,
+      "status": "completed",
+      "optimizer_update": true,
+      "microbatches": [
+        {
+          "index": 0,
+          "status": "completed",
+          "started_at": "2026-12-12T07:08:16.388408+00:00",
+          "forward_completed_at": "2026-12-12T07:08:23.132269+00:00",
+          "allocated_bytes": 6201511424,
+          "reserved_bytes": 12383682560,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8444813312,
+              "reserved_bytes": 11215568896
+            },
+            "after": {
+              "allocated_bytes": 8444813312,
+              "reserved_bytes": 9181331456
+            }
+          },
+          "finished_at": "2026-12-12T07:08:30.298630+00:00"
+        },
+        {
+          "index": 1,
+          "status": "completed",
+          "started_at": "2026-12-12T07:08:30.301473+00:00",
+          "forward_completed_at": "2026-12-12T07:08:40.922950+00:00",
+          "allocated_bytes": 6201511424,
+          "reserved_bytes": 12645826560,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8643230720,
+              "reserved_bytes": 12553551872
+            },
+            "after": {
+              "allocated_bytes": 8643230720,
+              "reserved_bytes": 9273606144
+            }
+          },
+          "finished_at": "2026-12-12T07:08:47.751704+00:00"
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "started_at": "2026-12-12T07:08:47.755063+00:00",
+          "forward_completed_at": "2026-12-12T07:08:57.406305+00:00",
+          "allocated_bytes": 6201511424,
+          "reserved_bytes": 12654215168,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8643230720,
+              "reserved_bytes": 12813598720
+            },
+            "after": {
+              "allocated_bytes": 8643230720,
+              "reserved_bytes": 9533652992
+            }
+          },
+          "finished_at": "2026-12-12T07:09:04.194519+00:00"
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "started_at": "2026-12-12T07:09:04.198330+00:00",
+          "forward_completed_at": "2026-12-12T07:09:14.144913+00:00",
+          "allocated_bytes": 6201511424,
+          "reserved_bytes": 12777947136,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8643230720,
+              "reserved_bytes": 12821987328
+            },
+            "after": {
+              "allocated_bytes": 8643230720,
+              "reserved_bytes": 9542041600
+            }
+          },
+          "finished_at": "2026-12-12T07:09:21.862998+00:00"
+        }
+      ],
+      "phase": "optimizer_state_warmup",
+      "optimizer_state_bytes_before": 0,
+      "pair_sha256": "270894314a92b77d6215ba1b3e27bb98f4bde0d0ae95adbf03aaef2c285712a3",
+      "microbatch_count": 4,
+      "diagnostic_loss_not_for_selection": 0.6931471824645996,
+      "gradient_norm_before_clip": 5.5908427238464355,
+      "seconds": 65.78294959999039,
+      "peak_allocated_bytes": 11696449024,
+      "peak_reserved_bytes": 12949913600
+    },
+    {
+      "split": "train",
+      "index": 19,
+      "prompt_tokens": 2834,
+      "chosen_tokens": 76,
+      "rejected_tokens": 94,
+      "padded_tokens": 2928,
+      "projected_positions": 94,
+      "status": "completed",
+      "optimizer_update": true,
+      "microbatches": [
+        {
+          "index": 0,
+          "status": "completed",
+          "started_at": "2026-12-12T07:09:22.177434+00:00",
+          "forward_completed_at": "2026-12-12T07:09:31.367680+00:00",
+          "allocated_bytes": 6525849088,
+          "reserved_bytes": 13021216768,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8803303936,
+              "reserved_bytes": 13002342400
+            },
+            "after": {
+              "allocated_bytes": 8803303936,
+              "reserved_bytes": 9743368192
+            }
+          },
+          "finished_at": "2026-12-12T07:09:40.469767+00:00"
+        },
+        {
+          "index": 1,
+          "status": "completed",
+          "started_at": "2026-12-12T07:09:40.473596+00:00",
+          "forward_completed_at": "2026-12-12T07:09:51.242227+00:00",
+          "allocated_bytes": 6525849088,
+          "reserved_bytes": 13052674048,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8967568384,
+              "reserved_bytes": 13188988928
+            },
+            "after": {
+              "allocated_bytes": 8967568384,
+              "reserved_bytes": 9793699840
+            }
+          },
+          "finished_at": "2026-12-12T07:10:05.230592+00:00"
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "started_at": "2026-12-12T07:10:05.235119+00:00",
+          "forward_completed_at": "2026-12-12T07:10:14.856824+00:00",
+          "allocated_bytes": 6525849088,
+          "reserved_bytes": 13159628800,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8967568384,
+              "reserved_bytes": 13218349056
+            },
+            "after": {
+              "allocated_bytes": 8967568384,
+              "reserved_bytes": 10267656192
+            }
+          },
+          "finished_at": "2026-12-12T07:10:28.955491+00:00"
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "started_at": "2026-12-12T07:10:28.957796+00:00",
+          "forward_completed_at": "2026-12-12T07:10:38.533148+00:00",
+          "allocated_bytes": 6525849088,
+          "reserved_bytes": 13044285440,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8967568384,
+              "reserved_bytes": 13325303808
+            },
+            "after": {
+              "allocated_bytes": 8967568384,
+              "reserved_bytes": 10374610944
+            }
+          },
+          "finished_at": "2026-12-12T07:10:50.788499+00:00"
+        }
+      ],
+      "phase": "measured",
+      "optimizer_state_bytes_before": 322962976,
+      "pair_sha256": "270894314a92b77d6215ba1b3e27bb98f4bde0d0ae95adbf03aaef2c285712a3",
+      "microbatch_count": 4,
+      "diagnostic_loss_not_for_selection": 0.6321758031845093,
+      "gradient_norm_before_clip": 5.25197696685791,
+      "seconds": 88.80181830000947,
+      "peak_allocated_bytes": 12021256192,
+      "peak_reserved_bytes": 13325303808
+    },
+    {
+      "split": "validation",
+      "index": 2,
+      "prompt_tokens": 2318,
+      "chosen_tokens": 47,
+      "rejected_tokens": 32,
+      "padded_tokens": 2365,
+      "projected_positions": 47,
+      "status": "completed",
+      "optimizer_update": false,
+      "microbatches": [
+        {
+          "index": 0,
+          "status": "completed",
+          "started_at": "2026-12-12T07:29:21.789767+00:00",
+          "forward_completed_at": "2026-12-12T07:32:45.158134+00:00",
+          "allocated_bytes": 6277277184,
+          "reserved_bytes": 12870221824,
+          "finished_at": "2026-12-12T07:32:45.160928+00:00"
+        }
+      ],
+      "phase": "measured",
+      "optimizer_state_bytes_before": 322962976,
+      "pair_sha256": "d1091c761ab7d6d9b9188a7c0e71d1fdb333a98c42351547c831c5b011344c66",
+      "microbatch_count": 1,
+      "diagnostic_loss_not_for_selection": 0.67130446434021,
+      "gradient_norm_before_clip": null,
+      "seconds": 203.37375619998784,
+      "peak_allocated_bytes": 7999436800,
+      "peak_reserved_bytes": 12870221824
+    },
+    {
+      "split": "validation",
+      "index": 5,
+      "prompt_tokens": 1722,
+      "chosen_tokens": 47,
+      "rejected_tokens": 65,
+      "padded_tokens": 1787,
+      "projected_positions": 65,
+      "status": "completed",
+      "optimizer_update": false,
+      "microbatches": [
+        {
+          "index": 0,
+          "status": "completed",
+          "started_at": "2026-12-12T07:32:45.180468+00:00",
+          "forward_completed_at": "2026-12-12T07:37:32.148090+00:00",
+          "allocated_bytes": 6277249536,
+          "reserved_bytes": 12870221824,
+          "finished_at": "2026-12-12T07:37:32.149374+00:00"
+        }
+      ],
+      "phase": "measured",
+      "optimizer_state_bytes_before": 322962976,
+      "pair_sha256": "9159a138c067f134e6c001f72f87ad54ab607fbb619c324cd8f7d37943096ba3",
+      "microbatch_count": 1,
+      "diagnostic_loss_not_for_selection": 0.6648600101470947,
+      "gradient_norm_before_clip": null,
+      "seconds": 286.9702515999961,
+      "peak_allocated_bytes": 7652517376,
+      "peak_reserved_bytes": 12870221824
+    }
+  ],
+  "selection_limit": 16,
+  "validation_used_for_optimization": false,
+  "profile_scope": "finite Pareto shape risk probes; not an all-data no-OOM guarantee",
+  "actual_gradient_accumulation_steps": 4,
+  "prepared_forward": true,
+  "prepared_optimizer": true,
+  "prepared_path": "Accelerator.prepare(model,optimizer), native BF16 forward/FP32 outputs and official LF loss; repeated-pair manual accumulation",
+  "accelerator_gradient_accumulation_steps": 1,
+  "shape_optimizer_updates": 2,
+  "allocator_optimizer_updates": 2,
+  "allocator_sequence_windows": [
+    {
+      "split": "train",
+      "allocator_window": 0,
+      "status": "completed",
+      "optimizer_update": true,
+      "microbatches": [
+        {
+          "index": 0,
+          "status": "completed",
+          "started_at": "2026-12-12T07:10:50.991619+00:00",
+          "row_identity": {
+            "position": 0,
+            "collated_sha256": "98a3eafe7f33db04ae1a87901aba2241a05d474d86d76aac388ea4cadb2eb567",
+            "pair_sha256": "0ba51dae057f5e03c32ad171576870f89d20ac859c5a4296f924c6a61934f109",
+            "matching_source_indices": [
+              16
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:10:54.389629+00:00",
+          "allocated_bytes": 6494433280,
+          "reserved_bytes": 10391388160,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 7812748800,
+              "reserved_bytes": 13134462976
+            },
+            "after": {
+              "allocated_bytes": 7812748800,
+              "reserved_bytes": 8992587776
+            }
+          },
+          "finished_at": "2026-12-12T07:10:58.245861+00:00"
+        },
+        {
+          "index": 1,
+          "status": "completed",
+          "started_at": "2026-12-12T07:10:58.250293+00:00",
+          "row_identity": {
+            "position": 1,
+            "collated_sha256": "8fd222a856a5fc69e3f54cf748a4c31c09e98034935dc3bd01d466e5ba847084",
+            "pair_sha256": "1dfaecf9ec875a531dfba854638477faf5050cab7d2e8e08c6b893fd297c9427",
+            "matching_source_indices": [
+              4
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:11:01.423256+00:00",
+          "allocated_bytes": 6492454912,
+          "reserved_bytes": 10351542272,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 7891726336,
+              "reserved_bytes": 10548674560
+            },
+            "after": {
+              "allocated_bytes": 7891726336,
+              "reserved_bytes": 9309257728
+            }
+          },
+          "finished_at": "2026-12-12T07:11:05.050594+00:00"
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "started_at": "2026-12-12T07:11:05.053448+00:00",
+          "row_identity": {
+            "position": 2,
+            "collated_sha256": "74831061a41dee82e895e6fe3bab7b7cac3df76193a33bbed1cefbe1133a3078",
+            "pair_sha256": "32e7ef8dd5250b4f6c498ec16eef2c1458769bd76943379d259ef8a71f0bc4b3",
+            "matching_source_indices": [
+              3
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:11:09.517361+00:00",
+          "allocated_bytes": 6509772800,
+          "reserved_bytes": 11765022720,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8397763584,
+              "reserved_bytes": 11217666048
+            },
+            "after": {
+              "allocated_bytes": 8397763584,
+              "reserved_bytes": 10355736576
+            }
+          },
+          "finished_at": "2026-12-12T07:11:14.600174+00:00"
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "started_at": "2026-12-12T07:11:14.602965+00:00",
+          "row_identity": {
+            "position": 3,
+            "collated_sha256": "ae4108935c7153258d871809efd9c7617e7624f04a36fcba7028510892b21127",
+            "pair_sha256": "ef5abec3cf90cbae52af91ed1c0b609dd4a7c83416f3189959028f517571577d",
+            "matching_source_indices": [
+              0
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:11:18.103707+00:00",
+          "allocated_bytes": 6497071104,
+          "reserved_bytes": 10703863808,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8047639040,
+              "reserved_bytes": 11918114816
+            },
+            "after": {
+              "allocated_bytes": 8047639040,
+              "reserved_bytes": 9560915968
+            }
+          },
+          "finished_at": "2026-12-12T07:11:22.096018+00:00"
+        }
+      ],
+      "phase": "seeded_variable_length_allocator_window",
+      "optimizer_state_bytes_before": 322962976,
+      "pair_sha256": "0ba51dae057f5e03c32ad171576870f89d20ac859c5a4296f924c6a61934f109",
+      "index": 0,
+      "microbatch_count": 4,
+      "diagnostic_loss_not_for_selection": 0.6835397630929947,
+      "gradient_norm_before_clip": 5.1952080726623535,
+      "seconds": 31.128919100010535,
+      "peak_allocated_bytes": 10838501888,
+      "peak_reserved_bytes": 13134462976
+    },
+    {
+      "split": "train",
+      "allocator_window": 1,
+      "status": "completed",
+      "optimizer_update": true,
+      "microbatches": [
+        {
+          "index": 0,
+          "status": "completed",
+          "started_at": "2026-12-12T07:11:22.132064+00:00",
+          "row_identity": {
+            "position": 4,
+            "collated_sha256": "c11ae162490ef8e63184fff1b81877a6d6b47de7b31a569b9965654ff4221067",
+            "pair_sha256": "a8e25f226a34bb92b5cd264ab83d4ec7c7e8fe5a8c6c2bb121a48f3270bfa175",
+            "matching_source_indices": [
+              14
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:11:27.811655+00:00",
+          "allocated_bytes": 6527585792,
+          "reserved_bytes": 13342081024,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8768610816,
+              "reserved_bytes": 12127830016
+            },
+            "after": {
+              "allocated_bytes": 8768610816,
+              "reserved_bytes": 10653532160
+            }
+          },
+          "finished_at": "2026-12-12T07:15:45.532816+00:00"
+        },
+        {
+          "index": 1,
+          "status": "completed",
+          "started_at": "2026-12-12T07:15:45.537797+00:00",
+          "row_identity": {
+            "position": 5,
+            "collated_sha256": "7cb18abe399f0495ea927c328285876e3c61c2307f2ce2124e966a2969155f69",
+            "pair_sha256": "0c9768d9427f7b04baafab28b9d72550ddf9d986e62acff0d072ca4c6d227ac4",
+            "matching_source_indices": [
+              15
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:17:02.729048+00:00",
+          "allocated_bytes": 6504619520,
+          "reserved_bytes": 12777947136,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8213630976,
+              "reserved_bytes": 13501464576
+            },
+            "after": {
+              "allocated_bytes": 8213630976,
+              "reserved_bytes": 12777947136
+            }
+          },
+          "finished_at": "2026-12-12T07:19:32.463657+00:00"
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "started_at": "2026-12-12T07:19:32.468832+00:00",
+          "row_identity": {
+            "position": 6,
+            "collated_sha256": "0a2ee0dd10cb38883418079f61fcd72ebc924a75ad7369fdb12c72b050105169",
+            "pair_sha256": "8f9036dc3537672d9f7ec723f4aa3f1064fb659c241541dcd939b4cf2fee1231",
+            "matching_source_indices": [
+              20
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:21:17.373949+00:00",
+          "allocated_bytes": 6528474624,
+          "reserved_bytes": 15441330176,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 8970193920,
+              "reserved_bytes": 14275313664
+            },
+            "after": {
+              "allocated_bytes": 8970193920,
+              "reserved_bytes": 12771655680
+            }
+          },
+          "finished_at": "2026-12-12T07:23:26.903106+00:00"
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "started_at": "2026-12-12T07:23:26.909093+00:00",
+          "row_identity": {
+            "position": 7,
+            "collated_sha256": "bbd7609c902768b677bba2a80abebda65552ae2489b534343cf3adfd6e00b139",
+            "pair_sha256": "a652535b188dc5d49270e2e0f5712178f26fa147528876b89a84745c728bde33",
+            "matching_source_indices": [
+              5
+            ]
+          },
+          "forward_completed_at": "2026-12-12T07:25:51.599609+00:00",
+          "allocated_bytes": 6495301120,
+          "reserved_bytes": 12773752832,
+          "empty_cache": {
+            "position": "after train forward, before backward, every accumulation microbatch",
+            "before": {
+              "allocated_bytes": 7969469440,
+              "reserved_bytes": 15598616576
+            },
+            "after": {
+              "allocated_bytes": 7969469440,
+              "reserved_bytes": 12771655680
+            }
+          },
+          "finished_at": "2026-12-12T07:29:21.710419+00:00"
+        }
+      ],
+      "phase": "seeded_variable_length_allocator_window",
+      "optimizer_state_bytes_before": 322962976,
+      "pair_sha256": "a8e25f226a34bb92b5cd264ab83d4ec7c7e8fe5a8c6c2bb121a48f3270bfa175",
+      "index": 1,
+      "microbatch_count": 4,
+      "diagnostic_loss_not_for_selection": 0.6349121630191803,
+      "gradient_norm_before_clip": 6.0471577644348145,
+      "seconds": 1079.6398430000118,
+      "peak_allocated_bytes": 12023412224,
+      "peak_reserved_bytes": 15598616576
+    }
+  ],
+  "reference_gradient_checks": 16,
+  "optimizer_updates": 4,
+  "coverage_verification": {
+    "verified_cases": 4,
+    "train_optimizer_updates": 4,
+    "shape_train_optimizer_updates": 2,
+    "allocator_train_optimizer_updates": 2,
+    "validation_forward_cases": 2
+  },
+  "allocator_coverage_verification": {
+    "allocator_windows": 2,
+    "allocator_train_microbatches": 8,
+    "allocator_optimizer_updates": 2
+  },
+  "policy_after": {
+    "sha256": "043b92606eba3d47be3f46534830dbdbdb25c979e0cc10f059a2e35a96bda181",
+    "parameters": 40370176
+  },
+  "reference_after": {
+    "sha256": "600b2d848048bfc2a163da0603344ddbaca9306968e1805f50dc60d3f95911cb",
+    "parameters": 40370176
+  },
+  "exit_code": 0,
+  "parameters_changed": true,
+  "profile_adapter_excluded_from_all_experiments": true,
+  "peak_allocated_bytes": 12023412224,
+  "peak_reserved_bytes": 15598616576,
+  "source_unchanged": true,
+  "finished_at": "2026-12-12T07:37:33.409519+00:00"
+}

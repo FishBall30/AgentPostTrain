@@ -1,0 +1,98 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T07:24:17.503705+00:00",
+  "contract": "public-sft-arrow-reconstruction-v1",
+  "data_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-unified-clean-v2\\completion-unified-clean-v2-execution",
+  "implementation_sha256": {
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\src\\agentposttrain\\portable_sft_data.py": "3917fc54935fb30246280b610a82fd2dca307fc03902a6992349cd7534093b53",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\src\\agentposttrain\\model_assets.py": "c3324d2ad117dddef3c76c7e13a26f120725e458f6bceb578a9f71756161556d"
+  },
+  "scope": "CPU serialization of public encoded rows; no tokenizer, model, GPU or original Arrow input",
+  "packages": {
+    "datasets": "4.0.0",
+    "pyarrow": "26.0.1"
+  },
+  "input_sha256": {
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-unified-clean-v2\\completion-unified-clean-v2-execution\\run.json": "8ee85c453e71ed133dce1d2cc6079409ef9d2ee610c4a840afb837f1ca73cb44",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-unified-clean-v2\\completion-unified-clean-v2-execution\\train.encoded.jsonl.gz": "b2be36d81a1313aa0db5189fbfaaae0915a0ccb95d88a90ebb8ebbd243d75f87",
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-unified-clean-v2\\completion-unified-clean-v2-execution\\validation.encoded.jsonl.gz": "4febbccdc068834ee22e62eee507abcc6097f9c04d9fd507cfad6e7fb17e4128"
+  },
+  "row_counts": {
+    "train": 24,
+    "validation": 16
+  },
+  "logical_rows_sha256": {
+    "train": "b448319b4fc323c17648b4accaf6e7694bf78596b2a16704c8a05abc07b0d6ea",
+    "validation": "6a447119ea3ce765c5ed38e1dc556dc42ab1112c1d0ca3ac5c0db8e938d5fe5b"
+  },
+  "ordered_row_sha256": {
+    "train": [
+      "ce68e8332a02119e1b60cfe3b34097f271ad4f2c3a95646e3c45a95b98bf0b7f",
+      "388a9e99f748b596e73822f78f5db6d1987c8334ccec5210d529491e37387e31",
+      "b7af50bbf42d9ddfb354956891075931edaa60d23162bb74bba314ff602d337e",
+      "7e8fe1362d6b96837ff6d06f50a98610bc0056fa7ea7407ae196ff701681d6fd",
+      "c15477300894dde115b45908eee5f6d87a53f0029ea828cef7d02157a37aa3b9",
+      "af5ef8da3825ddc5ebcdacc5edffc796e25e2d86031501b8a75d1a03c2235b4f",
+      "61de8108303ca6e2af49ddd47b2f62a8e6dd14159962b2a03d00e289b0c5299e",
+      "ce75e45373aae77019c1ef7494217517260aa0636cb3c000e1926ccfd58e6f9a",
+      "0749b476a907237e1a0a77cc82062c427c486501e1cbbcddcdcf41cb51395693",
+      "4610bb81179feec5c0d3a9c2efc481443c63bf995dd33b83f5f3dd0cd81112c6",
+      "eca11af4aa3d6f0c5c0718237171e66ded22899fc363104189bed3071b8f7912",
+      "03b69da64ed827c2aaf1fb81d0752b275fb08402e767c859566b1b1400b4dc75",
+      "dda5f91f78d4756752d4c11a85c13050d06ff06bb9b41b7fa104fdb415713313",
+      "6dfdc3317da7bc699f51c12a37ca1dd177f6d10aa4ca20f71ac307d37c9ca169",
+      "7db8327a2c25e2958d3c34fd7ff4fcbb23e300e63a754bdaeee3e013a897852f",
+      "e0b48f8b64c76baaf2d073b1dad867c4eddf1223927b6ef5e415c024986ce2d1",
+      "b5ecbbb1bad05a3a6059604dc3a58bfd3bfe0bda9436d89ed395c63b8c8d799c",
+      "3d067ef66f2730ca54450ac4d9d9a5bb12a417a1b84e8e78702d4a2a92518e65",
+      "14031f37bb3db1e9280eb35e82537b9519e3a16d7e5063f05877dbe7f9a6e67d",
+      "570c39d2e2f7045a70b6811e8b8b4c8f0958ccca6cd1a86dc0b2f74f9de7f134",
+      "31b86c4503b31d629f7934098d56278d029b5b2b965c149f7afd01cc932683b1",
+      "7782ee7b153acced4404a571f9660037adf0ddf2b6f6e5acd7c87cb217234987",
+      "ff03273d7c64c1537d56c6b4372a210cddad6f8f2e96d16488c3dc085f2e9b6e",
+      "b4a069a5f4c8e38a4903d8319e01cf6dcd3301e8373e7ccb8039edf9bc1cff39"
+    ],
+    "validation": [
+      "74fbc4de75a45378d79c9ecf3206a576ca42236bed5ae45e329686c5c01a495a",
+      "243b86973b28a758597eab19ed2874e0806001d7c7dd9b368aed68708467b0ff",
+      "c7a8cb29c942033d2dd1db8f7b1ffd2e51d3b5c86624ea8464566d9ef289256c",
+      "f4b441d8aeaa957cccea1a827eec089dc313bacbc7ab4f2bd1f4fa2724e78438",
+      "d71b124913ecb95743fe141fc286d6c17ed84b5f9527e3902ab0b6b989a7dac8",
+      "b9983413088d3ac9ee4cba305d7de74f2858795e94ae1da890b4c3281b7b16e5",
+      "c07e8a3b07afc61a0f1dcaa85d2cecdff5552594efaa188c09773e26199d6d70",
+      "daaa4d13c81ca060aa5b7740b82babed6a1c42288923b16d0068b9ae85071dcd",
+      "d41574788fc0287e8706bbd5182045957d1bc4ad5ee7d8166fabe3dfb924ba85",
+      "1fc384c6ef2be35d87ceb0fbcb51600f0ec145ca2955f1ce5a30d9bed162aa5a",
+      "cfc4ae62e2ed9a835ed1586ee3c123e58bb7f6bce6586e91ac7dcdae05540637",
+      "bab35e7ffd8fa2241c4d4b517f107e26ac793f2c1c29e56965f014d291ae12f5",
+      "ba78ecbc11a4a4d53eb59af92e51f357c71029b13962712e2788eb79a008215f",
+      "c1047745a02108411350168da28ca914557a0750271851142402f149f434146c",
+      "03a6a89dd5ccf18b09414bbe20fb378b9081facc0feff0a82f29c0187ca993bb",
+      "2ba94bf9a59ecbe488db3abb54d7ab6234c5f043d381040eb89e71bc6ece5f6e"
+    ]
+  },
+  "column_order": [
+    "input_ids",
+    "attention_mask",
+    "labels"
+  ],
+  "exit_code": 0,
+  "source_unchanged": true,
+  "implementation_unchanged": true,
+  "logical_rows_and_order_equal": true,
+  "tokenized_binding": {
+    "contract": "public-sft-arrow-reconstruction-v1",
+    "directory": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\actual-reconstruction-v1\\tokenized",
+    "files_sha256": {
+      "dataset_dict.json": "88b5b05fc757e76e7edc779db90e96cb6d76538b93165d6ce962a818801babf4",
+      "train/data-00000-of-00001.arrow": "b3d894002333388552d4bc5349a4b00b88b24cdd30a17ab6fc3f38cededbf497",
+      "train/dataset_info.json": "e1677fe70a3bc900ccd6e255e9e31043aa141f298788fa7b8cca5ecacd00f165",
+      "train/state.json": "03aa66a7e0ae2d7ffa3db9fb2c358cabab737a8d7463a1efa89a6b2b7d469f6a",
+      "validation/data-00000-of-00001.arrow": "df1d43f66de4ae4b355a3ae5f8c501ad8ec793fa4d84f8021201781d699a173d",
+      "validation/dataset_info.json": "e1677fe70a3bc900ccd6e255e9e31043aa141f298788fa7b8cca5ecacd00f165",
+      "validation/state.json": "90046d47489e1cd265099623e98939d485c7da6097291b51610292768fd26f96"
+    },
+    "physical_bytes_equal_to_clean_run": true
+  },
+  "finished_at": "2026-12-12T07:24:18.170465+00:00"
+}

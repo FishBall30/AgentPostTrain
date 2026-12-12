@@ -1,0 +1,20 @@
+usage: train_completion_sft.py [-h] --data-run DATA_RUN
+                               [--tokenized-directory TOKENIZED_DIRECTORY]
+                               --profile-run PROFILE_RUN --output OUTPUT
+                               --rank {16,32} --learning-rate {0.0001,2e-05}
+                               [--epochs EPOCHS] [--allow-dirty]
+
+Train a genuine LLaMA-Factory Qwen7B QLoRA arm from audited token arrays.
+
+options:
+  -h, --help            show this help message and exit
+  --data-run DATA_RUN
+  --tokenized-directory TOKENIZED_DIRECTORY
+                        Optional relocated DatasetDict; every original
+                        tokenized file SHA must match
+  --profile-run PROFILE_RUN
+  --output OUTPUT
+  --rank {16,32}
+  --learning-rate {0.0001,2e-05}
+  --epochs EPOCHS
+  --allow-dirty

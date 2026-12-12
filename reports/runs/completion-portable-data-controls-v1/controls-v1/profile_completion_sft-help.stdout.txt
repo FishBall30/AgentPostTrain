@@ -1,0 +1,16 @@
+usage: profile_completion_sft.py [-h] --data-run DATA_RUN
+                                 [--tokenized-directory TOKENIZED_DIRECTORY]
+                                 --output OUTPUT [--allow-dirty]
+                                 [--max-candidates MAX_CANDIDATES]
+
+Finite rank32 LF resource probe on actual non-dominated frozen row shapes.
+
+options:
+  -h, --help            show this help message and exit
+  --data-run DATA_RUN
+  --tokenized-directory TOKENIZED_DIRECTORY
+                        Optional relocated DatasetDict; original tokenized SHA
+                        manifest remains mandatory
+  --output OUTPUT
+  --allow-dirty
+  --max-candidates MAX_CANDIDATES

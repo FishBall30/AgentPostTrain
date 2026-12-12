@@ -1,0 +1,7 @@
+{
+  "scope": "Git LF normalization of test source before new GPU source identity; exact text unchanged apart from CRLF to LF, no mathematical/control change",
+  "old_raw_sha256": "5b6ef693af36dd95eb3d24bd8bad1cec37a884d07303674199d6b3ce6ae0d647",
+  "production_lf_sha256": "0ee900284b4c9b87775f3c483374042b2fbb8cc333ec8b2a6180c9fb8f4c2e85",
+  "original_raw_copy": "sources/tests/test_dpo_allocator.py",
+  "source_A": "1088b77f707774f64613d09dbb87ef1fa7c95768"
+}

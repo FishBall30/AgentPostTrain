@@ -1,0 +1,2 @@
+[INFO|2026-12-12 15:08:12] llamafactory.model.model_utils.checkpointing:144 >> Upcasting layernorm weights in float32.
+{'status': 'completed', 'path': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-profile-v3\\run.json', 'profile_only': True}

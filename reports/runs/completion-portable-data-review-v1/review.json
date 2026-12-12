@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "finished_at": "2026-12-12T07:31:17.875486+00:00",
+  "scope": "Owner read-only independent byte/AST and three negative-binding checks of another agent-authored portable component; no model, no GPU, no repetition of seven author tests",
+  "stage_manifest_sha256": "80cfb336b85228a59cf4d28579713cc42e97312e06939acd4f95d3a22a66d668",
+  "source_files_sha256": {
+    "src/agentposttrain/portable_sft_data.py": "3917fc54935fb30246280b610a82fd2dca307fc03902a6992349cd7534093b53",
+    "scripts/materialize_completion_sft.py": "68f295179d401729e0a725b7deddcd10fea8c23aab47323086d00498b51544c9",
+    "scripts/train_completion_sft.py": "2d4cdc27d8b6f3bfb3c31a82a751b81a389c9d9f45d7e534da937d556fac2d2c",
+    "scripts/profile_completion_sft.py": "5fe2da1f9c0efe8976c527d7a93ad290daacfaf720721e3484b1bc271e629fab",
+    "tests/test_portable_sft_data.py": "26b465c636b4efa5bd3b8c1522357a5e9b71cdc233375b4e6a61300ca8b70c40",
+    "docs/portable_sft_data.md": "f1dc9257022fdc8610ce197684c1046837ad924e47860e119cf582969cd3b6a3"
+  },
+  "checks": {
+    "six_frozen_source_files_and_unchanged_production_baselines": true,
+    "author_evidence_byte_bindings": true,
+    "three_training_functions_ast_unchanged": true,
+    "original_clean_GitB_and_two_public_gzip_bytes": true,
+    "actual_seven_reconstructed_physical_files_equal_GitB_original_manifest": true,
+    "old_profile_rejected": true,
+    "relocated_path_mismatch_rejected": true,
+    "physical_manifest_changed_rejected": true,
+    "no_torch_or_GPU_execution": true
+  },
+  "actual_reconstructed_files_sha256": {
+    "dataset_dict.json": "88b5b05fc757e76e7edc779db90e96cb6d76538b93165d6ce962a818801babf4",
+    "train/data-00000-of-00001.arrow": "b3d894002333388552d4bc5349a4b00b88b24cdd30a17ab6fc3f38cededbf497",
+    "train/dataset_info.json": "e1677fe70a3bc900ccd6e255e9e31043aa141f298788fa7b8cca5ecacd00f165",
+    "train/state.json": "03aa66a7e0ae2d7ffa3db9fb2c358cabab737a8d7463a1efa89a6b2b7d469f6a",
+    "validation/data-00000-of-00001.arrow": "df1d43f66de4ae4b355a3ae5f8c501ad8ec793fa4d84f8021201781d699a173d",
+    "validation/dataset_info.json": "e1677fe70a3bc900ccd6e255e9e31043aa141f298788fa7b8cca5ecacd00f165",
+    "validation/state.json": "90046d47489e1cd265099623e98939d485c7da6097291b51610292768fd26f96"
+  },
+  "original_clean_evidence_commit": "8810d35f69f61008c06214ca3203741a6701c7e3",
+  "production_unchanged": true,
+  "stage_unchanged": true
+}

@@ -1,0 +1,12 @@
+test_changed_supervision_remains_changed_and_fails_old_physical_sha (test_portable_sft_data.PortableSFTTests.test_changed_supervision_remains_changed_and_fails_old_physical_sha) ... ok
+test_corrupt_gzip_is_rejected_before_serialization (test_portable_sft_data.PortableSFTTests.test_corrupt_gzip_is_rejected_before_serialization) ... ok
+test_exact_physical_roundtrip_and_explicit_relocation (test_portable_sft_data.PortableSFTTests.test_exact_physical_roundtrip_and_explicit_relocation) ... ok
+test_extra_or_changed_arrow_file_is_rejected (test_portable_sft_data.PortableSFTTests.test_extra_or_changed_arrow_file_is_rejected) ... ok
+test_new_profile_keeps_exact_config_path_and_manifest_binding (test_portable_sft_data.PortableSFTTests.test_new_profile_keeps_exact_config_path_and_manifest_binding) ... ok
+test_reordered_rows_are_not_repaired_or_relabelled_as_same_bytes (test_portable_sft_data.PortableSFTTests.test_reordered_rows_are_not_repaired_or_relabelled_as_same_bytes) ... ok
+test_versions_paths_and_existing_outputs_fail_closed (test_portable_sft_data.PortableSFTTests.test_versions_paths_and_existing_outputs_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.673s
+
+OK

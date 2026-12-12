@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "scope": "Author CPU serialization and path/config contract controls; no GPU/resource probe or training.",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 2.8750339999969583,
+  "cuda_visible_devices": "-1",
+  "cuda_initialized_after_tests": false,
+  "source_manifest": {
+    "src/agentposttrain/portable_sft_data.py": "3917fc54935fb30246280b610a82fd2dca307fc03902a6992349cd7534093b53",
+    "scripts/materialize_completion_sft.py": "68f295179d401729e0a725b7deddcd10fea8c23aab47323086d00498b51544c9",
+    "scripts/train_completion_sft.py": "2d4cdc27d8b6f3bfb3c31a82a751b81a389c9d9f45d7e534da937d556fac2d2c",
+    "scripts/profile_completion_sft.py": "5fe2da1f9c0efe8976c527d7a93ad290daacfaf720721e3484b1bc271e629fab",
+    "tests/test_portable_sft_data.py": "26b465c636b4efa5bd3b8c1522357a5e9b71cdc233375b4e6a61300ca8b70c40",
+    "run_cpu_controls.py": "cc3037f2aeb142e9538ad293659be47f02462f89c2901f28cd1373a504be6084"
+  },
+  "source_unchanged": true,
+  "commands": [
+    {
+      "label": "actual-reconstruction",
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-B",
+        "artifacts/completion-portable-data-work/scripts/materialize_completion_sft.py",
+        "--data-run",
+        "reports/runs/completion-unified-clean-v2/completion-unified-clean-v2-execution",
+        "--output",
+        "artifacts/completion-portable-data-work/actual-reconstruction-v1"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "exit_code": 0
+    },
+    {
+      "label": "train_completion_sft-help",
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-B",
+        "artifacts/completion-portable-data-work/scripts/train_completion_sft.py",
+        "--help"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "exit_code": 0
+    },
+    {
+      "label": "profile_completion_sft-help",
+      "argv": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+        "-B",
+        "artifacts/completion-portable-data-work/scripts/profile_completion_sft.py",
+        "--help"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+      "exit_code": 0
+    }
+  ]
+}

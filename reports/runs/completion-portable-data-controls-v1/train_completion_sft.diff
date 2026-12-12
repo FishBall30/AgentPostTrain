@@ -1,0 +1,51 @@
+diff --git "a/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_sft.py" "b/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\scripts\\train_completion_sft.py"
+index e49238d..1c99acd 100644
+--- "a/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_sft.py"
++++ "b/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\scripts\\train_completion_sft.py"
+@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "src"))
+ from agentposttrain.completion_evidence import now, source_identity, verify_source, write_json
+ from agentposttrain.model_assets import sha256, verify_model
++from agentposttrain.portable_sft_data import SFT_PROFILE_CONTRACT, resolve_tokenized_directory, verify_profile_dataset_binding
+ 
+ 
+ def build_config(data, output, *, rank, learning_rate, epochs=2, seed=20261211):
+@@ -95,6 +96,7 @@ def run_lf_exact(config, callbacks=None):
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--data-run",type=Path,required=True)
++    parser.add_argument("--tokenized-directory",type=Path,help="Optional relocated DatasetDict; every original tokenized file SHA must match")
+     parser.add_argument("--profile-run",type=Path,required=True)
+     parser.add_argument("--output",type=Path,required=True)
+     parser.add_argument("--rank",type=int,choices=[16,32],required=True)
+@@ -124,22 +126,21 @@ def main():
+                 or not profile.get('parameters_changed') or profile.get('rank')!=32
+                 or profile.get('data_run_sha256')!=sha256(args.data_run/'run.json')):
+             raise ValueError('actual successful rank32 resource profile on this exact data required before full training')
+-        if (profile.get('profile_contract')!='lf-sft-resource-v2' or profile.get('actual_gradient_accumulation_steps')!=8
++        if (profile.get('profile_contract')!=SFT_PROFILE_CONTRACT or profile.get('actual_gradient_accumulation_steps')!=8
+                 or profile.get('validation_used_for_optimization') is not False or not profile.get('cases')):
+             raise ValueError('versioned Adam-resident accumulated resource profile required; old single-step probe is insufficient')
+         for key in ('scripts/profile_completion_sft.py','scripts/train_completion_sft.py',
+-                    'src/agentposttrain/loss_selection.py','src/agentposttrain/resource_profiles.py'):
++                    'src/agentposttrain/loss_selection.py','src/agentposttrain/resource_profiles.py',
++                    'src/agentposttrain/portable_sft_data.py','src/agentposttrain/model_assets.py'):
+             if profile['source_manifest'].get(key)!=identity['source_manifest'].get(key):
+                 raise ValueError('profile implementation differs from actual training source')
+-        for key in ('torch','llamafactory','transformers','peft','bitsandbytes','accelerate'):
++        for key in ('torch','llamafactory','transformers','peft','bitsandbytes','accelerate','datasets','pyarrow'):
+             if profile['packages'].get(key)!=identity['packages'].get(key):raise ValueError('profile environment differs')
+-        expected=build_config(Path(source['tokenized_path']),Path(profile['config']['output_dir']),rank=32,learning_rate=1e-4,epochs=1)
+-        if profile['config']!=expected:raise ValueError('profile did not use the actual frozen LF memory configuration')
++        tokenized, tokenized_binding = resolve_tokenized_directory(source, args.tokenized_directory)
++        expected=build_config(tokenized,Path(profile['config']['output_dir']),rank=32,learning_rate=1e-4,epochs=1)
++        verify_profile_dataset_binding(profile, expected, tokenized_binding)
+         record['resource_profile_sha256']=sha256(args.profile_run)
+-        tokenized = Path(source["tokenized_path"])
+-        for name,value in source["tokenized_sha256"].items():
+-            if sha256(tokenized / name) != value:
+-                raise ValueError("tokenized training data hash changed")
++        record['tokenized_binding'] = tokenized_binding
+         from datasets import load_from_disk
+         dataset = load_from_disk(str(tokenized))
+         if set(dataset) != {"train","validation"} or not len(dataset["train"]) or not len(dataset["validation"]):

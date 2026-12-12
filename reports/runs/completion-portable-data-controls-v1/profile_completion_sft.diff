@@ -1,0 +1,37 @@
+diff --git "a/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\profile_completion_sft.py" "b/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\scripts\\profile_completion_sft.py"
+index a290831..8783046 100644
+--- "a/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\profile_completion_sft.py"
++++ "b/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-portable-data-work\\scripts\\profile_completion_sft.py"
+@@ -14,11 +14,13 @@ from agentposttrain.completion_evidence import now,source_identity,verify_source
+ from agentposttrain.model_assets import sha256,verify_model
+ from train_completion_sft import build_config,build_lf_trainer
+ from agentposttrain.resource_profiles import sft_candidates,validate_profile_coverage
++from agentposttrain.portable_sft_data import SFT_PROFILE_CONTRACT, resolve_tokenized_directory
+ 
+ 
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--data-run',type=Path,required=True)
++    parser.add_argument('--tokenized-directory',type=Path,help='Optional relocated DatasetDict; original tokenized SHA manifest remains mandatory')
+     parser.add_argument('--output',type=Path,required=True)
+     parser.add_argument('--allow-dirty',action='store_true')
+     parser.add_argument('--max-candidates',type=int,default=16)
+@@ -26,15 +28,14 @@ def main():
+     if not 2<=args.max_candidates<=128:parser.error('finite frontier probe limit must be 2..128')
+     if not identity['working_tree_clean'] and not args.allow_dirty:parser.error('commit source first')
+     folder=args.output.resolve();folder.mkdir(parents=True,exist_ok=False)
+-    record={'status':'running','started_at':now(),**identity,'scope':__doc__,'profile_contract':'lf-sft-resource-v2',
++    record={'status':'running','started_at':now(),**identity,'scope':__doc__,'profile_contract':SFT_PROFILE_CONTRACT,
+             'training_performed':False,'profile_adapter_excluded_from_all_experiments':True}
+     write_json(folder/'run.json',record)
+     try:
+         source=json.loads((args.data_run/'run.json').read_text(encoding='utf-8'))
+         if source.get('status')!='completed' or not source.get('source_unchanged'):raise ValueError('completed immutable data run required')
+-        data=Path(source['tokenized_path'])
+-        for name,value in source['tokenized_sha256'].items():
+-            if sha256(data/name)!=value:raise ValueError('data changed')
++        data, tokenized_binding = resolve_tokenized_directory(source, args.tokenized_directory)
++        record['tokenized_binding'] = tokenized_binding
+         record['model']=verify_model(ROOT/'artifacts/models/qwen7b',ROOT/'data/manifests/completion_qwen7b.json')
+         os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',WANDB_DISABLED='true')
+         import torch
