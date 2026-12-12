@@ -1,0 +1,340 @@
+{
+  "scope": "actual local TensorBoard event export; actual event-file scalar values; the parent run and producer identity establish whether these came from model training or a test fixture",
+  "events_sha256": {
+    "events.out.tfevents.1797051966.FishBall.30804.0": "9faf5b82c705887a7510df3c49fc85e537928b977a5afabeee862d783c276d03",
+    "events.out.tfevents.1797052130.FishBall.30804.1": "4c3ecb4bc9a9892ea27bd1f1489aa40a23e0e6ac7261be041962a65e6b89dd39"
+  },
+  "tags": [
+    "eval/loss",
+    "eval/runtime",
+    "eval/samples_per_second",
+    "eval/steps_per_second",
+    "train/epoch",
+    "train/grad_norm",
+    "train/learning_rate",
+    "train/loss",
+    "train/total_flos",
+    "train/train_loss",
+    "train/train_runtime",
+    "train/train_samples_per_second",
+    "train/train_steps_per_second"
+  ],
+  "scalar_count": 45,
+  "scalars": [
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/loss",
+      "step": 3,
+      "wall_time": 1797052040.426103,
+      "value": 0.0037429500371217728
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/loss",
+      "step": 6,
+      "wall_time": 1797052114.2189727,
+      "value": 0.003576504997909069
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/runtime",
+      "step": 3,
+      "wall_time": 1797052040.4261868,
+      "value": 13.627900123596191
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/runtime",
+      "step": 6,
+      "wall_time": 1797052114.219004,
+      "value": 13.656200408935547
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/samples_per_second",
+      "step": 3,
+      "wall_time": 1797052040.4262133,
+      "value": 1.1740000247955322
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/samples_per_second",
+      "step": 6,
+      "wall_time": 1797052114.2190106,
+      "value": 1.1720000505447388
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/steps_per_second",
+      "step": 3,
+      "wall_time": 1797052040.4262338,
+      "value": 1.1740000247955322
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "eval/steps_per_second",
+      "step": 6,
+      "wall_time": 1797052114.219015,
+      "value": 1.1720000505447388
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 1,
+      "wall_time": 1797051984.716609,
+      "value": 0.3333333432674408
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 2,
+      "wall_time": 1797052005.7075713,
+      "value": 0.6666666865348816
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 3,
+      "wall_time": 1797052026.7964363,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 3,
+      "wall_time": 1797052040.4262533,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 4,
+      "wall_time": 1797052059.6967103,
+      "value": 1.3333333730697632
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 5,
+      "wall_time": 1797052077.1673875,
+      "value": 1.6666666269302368
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 6,
+      "wall_time": 1797052100.561105,
+      "value": 2.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 6,
+      "wall_time": 1797052114.2190187,
+      "value": 2.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/epoch",
+      "step": 6,
+      "wall_time": 1797052115.060279,
+      "value": 2.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/grad_norm",
+      "step": 1,
+      "wall_time": 1797051984.7165956,
+      "value": 0.3570050299167633
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/grad_norm",
+      "step": 2,
+      "wall_time": 1797052005.7075484,
+      "value": 0.3370441198348999
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/grad_norm",
+      "step": 3,
+      "wall_time": 1797052026.7964232,
+      "value": 0.20980021357536316
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/grad_norm",
+      "step": 4,
+      "wall_time": 1797052059.6966999,
+      "value": 0.09968534111976624
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/grad_norm",
+      "step": 5,
+      "wall_time": 1797052077.167377,
+      "value": 0.15998832881450653
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/grad_norm",
+      "step": 6,
+      "wall_time": 1797052100.5610926,
+      "value": 0.0756550207734108
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/learning_rate",
+      "step": 1,
+      "wall_time": 1797051984.7166038,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/learning_rate",
+      "step": 2,
+      "wall_time": 1797052005.707562,
+      "value": 9.999999747378752e-05
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/learning_rate",
+      "step": 3,
+      "wall_time": 1797052026.79643,
+      "value": 9.045084880199283e-05
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/learning_rate",
+      "step": 4,
+      "wall_time": 1797052059.6967063,
+      "value": 6.545084761455655e-05
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/learning_rate",
+      "step": 5,
+      "wall_time": 1797052077.167383,
+      "value": 3.4549149859230965e-05
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/learning_rate",
+      "step": 6,
+      "wall_time": 1797052100.5611,
+      "value": 9.549150490784086e-06
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/loss",
+      "step": 1,
+      "wall_time": 1797051984.71656,
+      "value": 0.045899998396635056
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/loss",
+      "step": 2,
+      "wall_time": 1797052005.7075021,
+      "value": 0.026900000870227814
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/loss",
+      "step": 3,
+      "wall_time": 1797052026.796386,
+      "value": 0.01810000091791153
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/loss",
+      "step": 4,
+      "wall_time": 1797052059.6966712,
+      "value": 0.012199999764561653
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/loss",
+      "step": 5,
+      "wall_time": 1797052077.1673477,
+      "value": 0.016200000420212746
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/loss",
+      "step": 6,
+      "wall_time": 1797052100.561062,
+      "value": 0.006800000090152025
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/total_flos",
+      "step": 6,
+      "wall_time": 1797052115.0602694,
+      "value": 3028940054593536.0
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/train_loss",
+      "step": 6,
+      "wall_time": 1797052115.0602741,
+      "value": 0.021012965589761734
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/train_runtime",
+      "step": 6,
+      "wall_time": 1797052115.0602205,
+      "value": 148.78689575195312
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/train_samples_per_second",
+      "step": 6,
+      "wall_time": 1797052115.0602567,
+      "value": 0.3230000138282776
+    },
+    {
+      "file": "events.out.tfevents.1797051966.FishBall.30804.0",
+      "tag": "train/train_steps_per_second",
+      "step": 6,
+      "wall_time": 1797052115.060264,
+      "value": 0.03999999910593033
+    },
+    {
+      "file": "events.out.tfevents.1797052130.FishBall.30804.1",
+      "tag": "eval/loss",
+      "step": 6,
+      "wall_time": 1797052130.1018713,
+      "value": 0.003576504997909069
+    },
+    {
+      "file": "events.out.tfevents.1797052130.FishBall.30804.1",
+      "tag": "eval/runtime",
+      "step": 6,
+      "wall_time": 1797052130.1021547,
+      "value": 14.283599853515625
+    },
+    {
+      "file": "events.out.tfevents.1797052130.FishBall.30804.1",
+      "tag": "eval/samples_per_second",
+      "step": 6,
+      "wall_time": 1797052130.1021814,
+      "value": 1.1200000047683716
+    },
+    {
+      "file": "events.out.tfevents.1797052130.FishBall.30804.1",
+      "tag": "eval/steps_per_second",
+      "step": 6,
+      "wall_time": 1797052130.10219,
+      "value": 1.1200000047683716
+    },
+    {
+      "file": "events.out.tfevents.1797052130.FishBall.30804.1",
+      "tag": "train/epoch",
+      "step": 6,
+      "wall_time": 1797052130.1021945,
+      "value": 2.0
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "recorded_at": "2026-12-12T05:22:43.321400+00:00",
+  "selection_run_sha256": "e2f029ea115497d508bbba2e575c6039653f7e878f9353a32ad5546afe1e543a",
+  "curves": [
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r16-lr1e4-v1-training_loss.png",
+      "sha256": "ce5eb2c72284e6bd0bbad061ccba5952c30f888eb9229f498a58076012e8ec3f",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r16-lr1e4-v1\\training_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json",
+      "training_run_sha256": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": true
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r16-lr1e4-v1-training_eval_loss.png",
+      "sha256": "fa705b002464183f83ce11de3b10ac7fb47c9a9cc4f521572d4f0b0b59d1a0e1",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r16-lr1e4-v1\\training_eval_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json",
+      "training_run_sha256": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": true
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r32-lr1e4-v1-training_loss.png",
+      "sha256": "76bb674d1d4b8bf63888ff9c78f93b73aa64947c8fc94685e39a20ad82d58a23",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r32-lr1e4-v1\\training_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r32-lr1e4-v1\\run.json",
+      "training_run_sha256": "1dc1e35364c018150aaf9d5d111458eab9be2b5aa53fa64a0ba0812a2094cafc",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": false
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r32-lr1e4-v1-training_eval_loss.png",
+      "sha256": "035c04b549da4283b1a634928c593ba12b00de1b9c942829d967a51abe82ef62",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r32-lr1e4-v1\\training_eval_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r32-lr1e4-v1\\run.json",
+      "training_run_sha256": "1dc1e35364c018150aaf9d5d111458eab9be2b5aa53fa64a0ba0812a2094cafc",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": false
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r16-lr2e5-v1-training_loss.png",
+      "sha256": "37e58e21d55f1f677448200c6404d9d8434726becae99f72646850025c90827c",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r16-lr2e5-v1\\training_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr2e5-v1\\run.json",
+      "training_run_sha256": "cf87b8b3468afa2bdc3872ede325909428baaca5b073aee3295142106aad566e",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": false
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r16-lr2e5-v1-training_eval_loss.png",
+      "sha256": "126b984b3a9448ee1f4904ea99e8d616614c1c9101def969cf8246f7e98f7025",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r16-lr2e5-v1\\training_eval_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr2e5-v1\\run.json",
+      "training_run_sha256": "cf87b8b3468afa2bdc3872ede325909428baaca5b073aee3295142106aad566e",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": false
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r32-lr2e5-v1-training_loss.png",
+      "sha256": "3da10d1af977f347594c95c10e0109d34904ed7ee152fdedb83b5ad165f2ad94",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r32-lr2e5-v1\\training_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r32-lr2e5-v1\\run.json",
+      "training_run_sha256": "bf75652c4962c546b3c89cd9762114010d287506fd0a7b84449c0e813dc7f1e1",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": false
+    },
+    {
+      "file": "reports/figures/completion-sft-grid-v1/completion-sft-r32-lr2e5-v1-training_eval_loss.png",
+      "sha256": "cef6dc4f31850f4b1ff45b0c4797e520c789565ce76de2edc92f70ecf1a478eb",
+      "original_path": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r32-lr2e5-v1\\training_eval_loss.png",
+      "training_run": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r32-lr2e5-v1\\run.json",
+      "training_run_sha256": "bf75652c4962c546b3c89cd9762114010d287506fd0a7b84449c0e813dc7f1e1",
+      "plot_origin": "original actual LLaMA-Factory plot_loss output, copied without image edits",
+      "selected_model": false
+    }
+  ],
+  "normalization_note": "train loss uses supervised-token normalization; validation CE is macro mean across sequences. Curves are not evidence of unseen-task accuracy.",
+  "data_scope": "24 encoded train rows, 16 validation rows; two epochs / six optimizer updates per arm"
+}

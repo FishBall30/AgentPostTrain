@@ -1,0 +1,101 @@
+{
+  "best_global_step": 3,
+  "best_metric": 0.004377416335046291,
+  "best_model_checkpoint": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\checkpoints\\completion\\completion-sft-r32-lr1e4-v1\\checkpoint-3",
+  "epoch": 2.0,
+  "eval_steps": 500,
+  "global_step": 6,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.3333333333333333,
+      "grad_norm": 0.49475520849227905,
+      "learning_rate": 0.0,
+      "loss": 0.0459,
+      "step": 1
+    },
+    {
+      "epoch": 0.6666666666666666,
+      "grad_norm": 0.47236472368240356,
+      "learning_rate": 0.0001,
+      "loss": 0.0269,
+      "step": 2
+    },
+    {
+      "epoch": 1.0,
+      "grad_norm": 0.3992854356765747,
+      "learning_rate": 9.045084971874738e-05,
+      "loss": 0.0203,
+      "step": 3
+    },
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.004377416335046291,
+      "eval_runtime": 18.696,
+      "eval_samples_per_second": 0.856,
+      "eval_steps_per_second": 0.856,
+      "step": 3
+    },
+    {
+      "epoch": 1.3333333333333333,
+      "grad_norm": 0.09924887120723724,
+      "learning_rate": 6.545084971874738e-05,
+      "loss": 0.008,
+      "step": 4
+    },
+    {
+      "epoch": 1.6666666666666665,
+      "grad_norm": 0.3489788770675659,
+      "learning_rate": 3.4549150281252636e-05,
+      "loss": 0.0153,
+      "step": 5
+    },
+    {
+      "epoch": 2.0,
+      "grad_norm": 0.14902929961681366,
+      "learning_rate": 9.549150281252633e-06,
+      "loss": 0.0059,
+      "step": 6
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.004959271755069494,
+      "eval_runtime": 18.6994,
+      "eval_samples_per_second": 0.856,
+      "eval_steps_per_second": 0.856,
+      "step": 6
+    },
+    {
+      "epoch": 2.0,
+      "step": 6,
+      "total_flos": 3046135876632576.0,
+      "train_loss": 0.02038637176156044,
+      "train_runtime": 198.1554,
+      "train_samples_per_second": 0.242,
+      "train_steps_per_second": 0.03
+    }
+  ],
+  "logging_steps": 1,
+  "max_steps": 6,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 2,
+  "save_steps": 500,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 3046135876632576.0,
+  "train_batch_size": 1,
+  "trial_name": null,
+  "trial_params": null
+}

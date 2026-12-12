@@ -1,0 +1,460 @@
+[INFO|hub.py:421] 2026-12-12 13:14:06,991 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1950] 2026-12-12 13:14:06,996 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file vocab.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file merges.txt
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file tokenizer.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file added_tokens.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file special_tokens_map.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file tokenizer_config.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:06,996 >> loading file chat_template.jinja
+[INFO|tokenization_utils_base.py:2380] 2026-12-12 13:14:07,263 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+[INFO|hub.py:421] 2026-12-12 13:14:07,264 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:14:07,264 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:14:07,264 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:14:07,264 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:14:07,264 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:14:07,264 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:14:07,264 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:14:07,265 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|hub.py:421] 2026-12-12 13:14:07,265 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1950] 2026-12-12 13:14:07,265 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file vocab.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file merges.txt
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file tokenizer.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file added_tokens.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file special_tokens_map.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file tokenizer_config.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:14:07,266 >> loading file chat_template.jinja
+[INFO|tokenization_utils_base.py:2380] 2026-12-12 13:14:07,511 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+[INFO|hub.py:421] 2026-12-12 13:14:07,540 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:14:07,540 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:14:07,540 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[WARNING|logging.py:328] 2026-12-12 13:14:07,697 >> `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO|modeling_utils.py:4837] 2026-12-12 13:14:07,697 >> Offline mode: forcing local_files_only=True
+W1212 13:14:07.877000 33588 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[INFO|modeling_utils.py:1169] 2026-12-12 13:14:08,442 >> loading weights file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\model.safetensors.index.json
+[INFO|modeling_utils.py:1243] 2026-12-12 13:14:08,442 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|modeling_utils.py:2341] 2026-12-12 13:14:08,442 >> Instantiating Qwen2ForCausalLM model under default dtype torch.bfloat16.
+[INFO|configuration_utils.py:986] 2026-12-12 13:14:08,443 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "use_cache": false
+}
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:06<00:19,  6.57s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:14<00:14,  7.19s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:21<00:07,  7.41s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  6.92s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  7.01s/it]
+[INFO|configuration_utils.py:939] 2026-12-12 13:14:36,603 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\generation_config.json
+[INFO|configuration_utils.py:986] 2026-12-12 13:14:36,603 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+[INFO|dynamic_module_utils.py:423] 2026-12-12 13:14:36,603 >> Could not locate the custom_generate/generate.py inside D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b.
+[INFO|trainer.py:749] 2026-12-12 13:14:37,687 >> Using auto half precision backend
+[WARNING|trainer.py:982] 2026-12-12 13:14:37,689 >> The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[INFO|trainer.py:2519] 2026-12-12 13:14:38,011 >> ***** Running training *****
+[INFO|trainer.py:2520] 2026-12-12 13:14:38,011 >>   Num examples = 24
+[INFO|trainer.py:2521] 2026-12-12 13:14:38,011 >>   Num Epochs = 2
+[INFO|trainer.py:2522] 2026-12-12 13:14:38,011 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:2525] 2026-12-12 13:14:38,011 >>   Total train batch size (w. parallel, distributed & accumulation) = 8
+[INFO|trainer.py:2526] 2026-12-12 13:14:38,011 >>   Gradient Accumulation steps = 8
+[INFO|trainer.py:2527] 2026-12-12 13:14:38,011 >>   Total optimization steps = 6
+[INFO|trainer.py:2528] 2026-12-12 13:14:38,014 >>   Number of trainable parameters = 40,370,176
+[INFO|trainer.py:4643] 2026-12-12 13:15:38,583 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:4645] 2026-12-12 13:15:38,583 >>   Num examples = 16
+[INFO|trainer.py:4648] 2026-12-12 13:15:38,583 >>   Batch size = 1
+[INFO|trainer.py:4309] 2026-12-12 13:15:53,294 >> Saving model checkpoint to D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-3
+[INFO|hub.py:421] 2026-12-12 13:15:53,334 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:15:53,334 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:15:53,334 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|tokenization_utils_base.py:2561] 2026-12-12 13:15:53,491 >> chat template saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-3\chat_template.jinja
+[INFO|tokenization_utils_base.py:2730] 2026-12-12 13:15:53,492 >> tokenizer config file saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-3\tokenizer_config.json
+[INFO|tokenization_utils_base.py:2739] 2026-12-12 13:15:53,492 >> Special tokens file saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-3\special_tokens_map.json
+[INFO|trainer.py:4643] 2026-12-12 13:16:53,290 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:4645] 2026-12-12 13:16:53,290 >>   Num examples = 16
+[INFO|trainer.py:4648] 2026-12-12 13:16:53,290 >>   Batch size = 1
+[INFO|trainer.py:4309] 2026-12-12 13:17:06,966 >> Saving model checkpoint to D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-6
+[INFO|hub.py:421] 2026-12-12 13:17:07,007 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:17:07,008 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:17:07,008 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|tokenization_utils_base.py:2561] 2026-12-12 13:17:07,124 >> chat template saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-6\chat_template.jinja
+[INFO|tokenization_utils_base.py:2730] 2026-12-12 13:17:07,124 >> tokenizer config file saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-6\tokenizer_config.json
+[INFO|tokenization_utils_base.py:2739] 2026-12-12 13:17:07,126 >> Special tokens file saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-6\special_tokens_map.json
+[INFO|trainer.py:2810] 2026-12-12 13:17:07,607 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+[INFO|trainer.py:3033] 2026-12-12 13:17:07,607 >> Loading best model from D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\checkpoint-6 (score: 0.004297470208257437).
+[INFO|hub.py:421] 2026-12-12 13:17:08,026 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:17:08,027 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:17:08,027 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|trainer.py:4309] 2026-12-12 13:17:08,135 >> Saving model checkpoint to D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1
+[INFO|hub.py:421] 2026-12-12 13:17:08,174 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:17:08,174 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:17:08,174 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|tokenization_utils_base.py:2561] 2026-12-12 13:17:08,304 >> chat template saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\chat_template.jinja
+[INFO|tokenization_utils_base.py:2730] 2026-12-12 13:17:08,304 >> tokenizer config file saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\tokenizer_config.json
+[INFO|tokenization_utils_base.py:2739] 2026-12-12 13:17:08,304 >> Special tokens file saved in D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\special_tokens_map.json
+[INFO|trainer.py:4643] 2026-12-12 13:17:08,551 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:4645] 2026-12-12 13:17:08,551 >>   Num examples = 16
+[INFO|trainer.py:4648] 2026-12-12 13:17:08,551 >>   Batch size = 1

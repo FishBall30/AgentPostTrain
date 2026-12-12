@@ -1,0 +1,177 @@
+[INFO|hub.py:421] 2026-12-12 13:03:06,049 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1950] 2026-12-12 13:03:06,054 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,054 >> loading file vocab.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,055 >> loading file merges.txt
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,055 >> loading file tokenizer.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,055 >> loading file added_tokens.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,055 >> loading file special_tokens_map.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,055 >> loading file tokenizer_config.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,055 >> loading file chat_template.jinja
+[INFO|tokenization_utils_base.py:2380] 2026-12-12 13:03:06,396 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+[INFO|hub.py:421] 2026-12-12 13:03:06,396 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:03:06,396 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:03:06,396 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:03:06,396 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:03:06,396 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:421] 2026-12-12 13:03:06,396 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:03:06,397 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:03:06,398 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|hub.py:421] 2026-12-12 13:03:06,398 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1950] 2026-12-12 13:03:06,398 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file vocab.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file merges.txt
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file tokenizer.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file added_tokens.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file special_tokens_map.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file tokenizer_config.json
+[INFO|tokenization_utils_base.py:2109] 2026-12-12 13:03:06,399 >> loading file chat_template.jinja
+[INFO|tokenization_utils_base.py:2380] 2026-12-12 13:03:06,753 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+[INFO|hub.py:421] 2026-12-12 13:03:06,806 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:763] 2026-12-12 13:03:06,806 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\config.json
+[INFO|configuration_utils.py:839] 2026-12-12 13:03:06,807 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[WARNING|logging.py:328] 2026-12-12 13:03:06,990 >> `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO|modeling_utils.py:4837] 2026-12-12 13:03:06,990 >> Offline mode: forcing local_files_only=True
+W1212 13:03:07.209000 44832 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[INFO|modeling_utils.py:1169] 2026-12-12 13:03:07,969 >> loading weights file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\model.safetensors.index.json
+[INFO|modeling_utils.py:1243] 2026-12-12 13:03:07,970 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|modeling_utils.py:2341] 2026-12-12 13:03:07,970 >> Instantiating Qwen2ForCausalLM model under default dtype torch.bfloat16.
+[INFO|configuration_utils.py:986] 2026-12-12 13:03:07,971 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "use_cache": false
+}
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:07<00:22,  7.44s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:14<00:15,  7.51s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:22<00:07,  7.59s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  6.97s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  7.18s/it]
+[INFO|configuration_utils.py:939] 2026-12-12 13:03:36,788 >> loading configuration file D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b\generation_config.json
+[INFO|configuration_utils.py:986] 2026-12-12 13:03:36,795 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+[INFO|dynamic_module_utils.py:423] 2026-12-12 13:03:36,796 >> Could not locate the custom_generate/generate.py inside D:\learning\interview_prep\projects\AgentPostTrain\artifacts\models\qwen7b.
+[INFO|trainer.py:749] 2026-12-12 13:03:38,474 >> Using auto half precision backend

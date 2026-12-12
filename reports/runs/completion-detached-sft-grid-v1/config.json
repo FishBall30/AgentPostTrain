@@ -1,0 +1,11 @@
+{
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "artifacts/completion-detached-launches/sft_grid.py"
+  ],
+  "timeout_seconds": 65400,
+  "scope": "predeclared actual resource profile then four 2-epoch SFT arms and validation-only selection; stop on first failed child"
+}

@@ -1,0 +1,36 @@
+[INFO|2026-12-12 13:14:06] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[WARNING|2026-12-12 13:14:07] llamafactory.data.loader:149 >> Loading dataset from disk will ignore other data arguments.
+[INFO|2026-12-12 13:14:07] llamafactory.data.loader:144 >> Loaded tokenized dataset from D:\learning\interview_prep\projects\AgentPostTrain\data\processed\completion-unified-clean-v2-execution\sft_tokenized.
+[INFO|2026-12-12 13:14:07] llamafactory.model.model_utils.quantization:144 >> Quantizing model to 4 bit with bitsandbytes.
+[INFO|2026-12-12 13:14:07] llamafactory.model.model_utils.kv_cache:144 >> KV cache is disabled during training.
+[INFO|2026-12-12 13:14:36] llamafactory.model.model_utils.checkpointing:144 >> Upcasting layernorm weights in float32.
+[INFO|2026-12-12 13:14:36] llamafactory.model.model_utils.checkpointing:144 >> Gradient checkpointing enabled.
+[INFO|2026-12-12 13:14:36] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-12-12 13:14:36] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.
+[INFO|2026-12-12 13:14:36] llamafactory.model.adapter:144 >> Fine-tuning method: LoRA
+[INFO|2026-12-12 13:14:37] llamafactory.model.loader:144 >> trainable params: 40,370,176 || all params: 7,655,986,688 || trainable%: 0.5273
+{'loss': 0.0459, 'grad_norm': 0.35679250955581665, 'learning_rate': 0.0, 'epoch': 0.3333333333333333}
+{'loss': 0.0269, 'grad_norm': 0.3368767499923706, 'learning_rate': 2e-05, 'epoch': 0.6666666666666666}
+{'loss': 0.0192, 'grad_norm': 0.21838931739330292, 'learning_rate': 1.8090169943749477e-05, 'epoch': 1.0}
+{'eval_loss': 0.005213774740695953, 'eval_runtime': 14.7116, 'eval_samples_per_second': 1.088, 'eval_steps_per_second': 1.088, 'epoch': 1.0}
+{'loss': 0.0201, 'grad_norm': 0.16019606590270996, 'learning_rate': 1.3090169943749475e-05, 'epoch': 1.3333333333333333}
+{'loss': 0.0312, 'grad_norm': 0.19357681274414062, 'learning_rate': 6.909830056250527e-06, 'epoch': 1.6666666666666665}
+{'loss': 0.016, 'grad_norm': 0.18161898851394653, 'learning_rate': 1.9098300562505266e-06, 'epoch': 2.0}
+{'eval_loss': 0.004297470208257437, 'eval_runtime': 13.6773, 'eval_samples_per_second': 1.17, 'eval_steps_per_second': 1.17, 'epoch': 2.0}
+{'train_runtime': 149.7524, 'train_samples_per_second': 0.321, 'train_steps_per_second': 0.04, 'train_loss': 0.026528651515642803, 'epoch': 2.0}
+***** train metrics *****
+  epoch                    =        2.0
+  train_loss               =     0.0265
+  train_runtime            = 0:02:29.75
+  train_samples_per_second =      0.321
+  train_steps_per_second   =       0.04
+{'eval_loss': 0.004297470208257437, 'eval_runtime': 14.3025, 'eval_samples_per_second': 1.119, 'eval_steps_per_second': 1.119, 'epoch': 2.0}
+***** eval metrics *****
+  epoch                   =        2.0
+  eval_loss               =     0.0043
+  eval_runtime            = 0:00:14.30
+  eval_samples_per_second =      1.119
+  eval_steps_per_second   =      1.119
+Figure saved at: D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\training_loss.png
+Figure saved at: D:\learning\interview_prep\projects\AgentPostTrain\checkpoints\completion\completion-sft-r16-lr2e5-v1\training_eval_loss.png
+{'status': 'completed', 'record': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr2e5-v1\\run.json'}

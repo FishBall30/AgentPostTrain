@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T05:02:35.026039+00:00",
+  "supervisor_pid": 47176,
+  "supervisor_sha256": "0db4e20dd7fb8468d601467d76212db10cb65099fe08c04048237652574718c5",
+  "launch_config_sha256": "13c9b54ed6d72b8850d84ff257b809c4252bbe5affd16d6384c5f3fa71f77eca",
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "artifacts/completion-detached-launches/sft_grid.py"
+  ],
+  "timeout_seconds": 65400,
+  "scope": "predeclared actual resource profile then four 2-epoch SFT arms and validation-only selection; stop on first failed child",
+  "owned_pid": 30252,
+  "child_started_at": "2026-12-12T05:02:35.027837+00:00",
+  "actual_process_exit_code": 0,
+  "finished_at": "2026-12-12T05:22:24.981431+00:00",
+  "elapsed_seconds": 1189.9550847999926,
+  "stdout_sha256": "40b950e60d6c9f043f368a08557a20478987fc0750db564abfe15fd6a5f443e6",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

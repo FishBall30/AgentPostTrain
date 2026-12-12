@@ -1,0 +1,12 @@
+[INFO|2026-12-12 13:03:06] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[WARNING|2026-12-12 13:03:06] llamafactory.data.loader:149 >> Loading dataset from disk will ignore other data arguments.
+[INFO|2026-12-12 13:03:06] llamafactory.data.loader:144 >> Loaded tokenized dataset from D:\learning\interview_prep\projects\AgentPostTrain\data\processed\completion-unified-clean-v2-execution\sft_tokenized.
+[INFO|2026-12-12 13:03:06] llamafactory.model.model_utils.quantization:144 >> Quantizing model to 4 bit with bitsandbytes.
+[INFO|2026-12-12 13:03:06] llamafactory.model.model_utils.kv_cache:144 >> KV cache is disabled during training.
+[INFO|2026-12-12 13:03:36] llamafactory.model.model_utils.checkpointing:144 >> Upcasting layernorm weights in float32.
+[INFO|2026-12-12 13:03:36] llamafactory.model.model_utils.checkpointing:144 >> Gradient checkpointing enabled.
+[INFO|2026-12-12 13:03:36] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-12-12 13:03:36] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.
+[INFO|2026-12-12 13:03:36] llamafactory.model.adapter:144 >> Fine-tuning method: LoRA
+[INFO|2026-12-12 13:03:38] llamafactory.model.loader:144 >> trainable params: 80,740,352 || all params: 7,696,356,864 || trainable%: 1.0491
+{'status': 'completed', 'path': 'D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-profile-v1\\run.json'}
