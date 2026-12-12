@@ -1,0 +1,81 @@
+{
+  "scope": "Read-only existing-record schema check plus in-memory synthetic future schema controls. No final assembly output, chains, tokenizer, model, torch or GPU executed. Accepted mutations expose absent assembly checks; they are not observed corruption of real results.",
+  "helper_sha256": "3347ec9fdea4a211c967cc4315d41294ef7215a0d8178a4dace71a3351f21686",
+  "helper_unchanged": true,
+  "existing_records": {
+    "clean": {
+      "path": "reports/runs/completion-unified-clean-v2/completion-unified-clean-v2-execution/run.json",
+      "sha256": "8ee85c453e71ed133dce1d2cc6079409ef9d2ee610c4a840afb837f1ca73cb44",
+      "missing_requested_fields": [],
+      "status": "completed"
+    },
+    "sft": {
+      "path": "reports/runs/completion-sft-selection-v1/run.json",
+      "sha256": "e2f029ea115497d508bbba2e575c6039653f7e878f9353a32ad5546afe1e543a",
+      "missing_requested_fields": [],
+      "status": "completed"
+    },
+    "prefs": {
+      "path": "reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution/run.json",
+      "sha256": "a89c9fbed548809db4d5e149502791123ff51f838f012e385ff97c7de96c6a49",
+      "missing_requested_fields": [],
+      "status": "completed"
+    },
+    "sft_arms": [
+      {
+        "path": "reports/runs/completion-sft-r16-lr1e4-v1/run.json",
+        "sha256": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+        "missing_requested_fields": [],
+        "matches_candidate_sha256": true
+      },
+      {
+        "path": "reports/runs/completion-sft-r32-lr1e4-v1/run.json",
+        "sha256": "1dc1e35364c018150aaf9d5d111458eab9be2b5aa53fa64a0ba0812a2094cafc",
+        "missing_requested_fields": [],
+        "matches_candidate_sha256": true
+      },
+      {
+        "path": "reports/runs/completion-sft-r16-lr2e5-v1/run.json",
+        "sha256": "cf87b8b3468afa2bdc3872ede325909428baaca5b073aee3295142106aad566e",
+        "missing_requested_fields": [],
+        "matches_candidate_sha256": true
+      },
+      {
+        "path": "reports/runs/completion-sft-r32-lr2e5-v1/run.json",
+        "sha256": "bf75652c4962c546b3c89cd9762114010d287506fd0a7b84449c0e813dc7f1e1",
+        "missing_requested_fields": [],
+        "matches_candidate_sha256": true
+      }
+    ]
+  },
+  "synthetic_controls": {
+    "schema_positive": {
+      "accepted": true,
+      "model_count": 4
+    },
+    "primary_metric_denominator_199": {
+      "accepted": true,
+      "model_count": 4
+    },
+    "anchors_metric_denominator_23": {
+      "accepted": true,
+      "model_count": 4
+    },
+    "primary_model_adapter_mismatch": {
+      "accepted": true,
+      "model_count": 4
+    },
+    "primary_task_identity_mismatch": {
+      "accepted": true,
+      "model_count": 4
+    },
+    "throughput_no_responses": {
+      "accepted": true,
+      "model_count": 4
+    },
+    "existing_candidate_bound_sha_mismatch": {
+      "accepted": true,
+      "model_count": 4
+    }
+  }
+}

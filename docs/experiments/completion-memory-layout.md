@@ -27,3 +27,12 @@ GRPO 的真实 CPU 控制发现一个连带问题：在没有 autocast 的生成
 两个完整 beta 臂统一使用 Transformers 4.57.6 的 `torch_empty_cache_steps=1`。实码位置是每个训练微批 forward 之后、backward 之前；它只释放未使用的缓存块，不释放活跃张量，不能证明碎片是共享显存增长的唯一原因。验证阶段不人为加入额外清缓存。目标、22/6 对偏好、两轮、SFT 起点、seed、学习率和 accumulation=4 均保持不变。每轮 22 条的最后 2 条仍形成一次更新，两轮共 44 微批、12 更新。
 
 新 `lf-dpo-resource-v4` profile 保留原 shape/Adam 驻留/validation 探针，另做两个实际 prepared dataloader epoch=0 的连续四条窗口，新增 2 次丢弃的 profile 更新。取序时完整耗尽 22 条，保留原 Python/NumPy/Torch RNG 与 active loader 状态；实际正式训练再核前 8 条的哈希顺序，不用手写 randperm 冒充框架顺序。每个 train 微批记录 cache 前后 allocated/reserved，所有窗口记录梯度、Adam 驻留和峰值。新 source、config 和合同必须匹配，旧 v3 profile 不授权新训练。
+
+
+## v4 profile 实际结果
+
+`completion-dpo-profile-v3` 已在 source A `1088b77f707774f64613d09dbb87ef1fa7c95768` 完成，运行前后源码相同。原 shape 探针 2 次更新，加实际 seeded 顺序 2 个四行窗口的 2 次更新，共 4 次丢弃的 profile 更新、16 个训练微批及 2 个 validation forward；reference 前后哈希相同。子进程墙钟约 1804.07 秒。
+
+峰值 allocated 为 12,023,412,224 字节（11.1977 GiB），reserved 为 15,598,616,576 字节（14.5273 GiB）。预热/最大形状训练分别约 65.78/88.80 秒，两个实际顺序窗口分别约 31.13/1079.64 秒，验证两例约 203.37/286.97 秒。虽然所有窗口完成，后半段的共享显存与慢速路径仍很明显；不能称缓存策略消除了瓶颈，更不能把 reserved 当物理显存常驻量。
+
+该有限 profile 允许在相同源码/环境/输入/配置下继续固定正式预算，不代表 12 GB 专用显存内无分页或任意样本都高效。它从未进入 checkpoint 选择；两个正式 beta 都重新从原选定 SFT 开始。

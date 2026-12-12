@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "scope": "Author stdlib CPU controls. Existing clean/SFT/preferences read from real immutable records. Future DPO/GRPO/evaluation/throughput records are explicitly synthetic writer-schema fixtures, not produced results. No actual assembler main/output, chain, model or GPU execution.",
+  "candidate_sha256": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+  "source_unchanged": true,
+  "existing_real_inputs": {
+    "clean_rows": {
+      "train": 24,
+      "validation": 16
+    },
+    "sft_arms": 4,
+    "preference_tasks": 91,
+    "preference_rollouts": 364,
+    "inputs_sha256": {
+      "data/manifests/completion_experiment_matrix.json": "5ed99e597ef11a5d415471e787b4b751fa3b372fff1b3c7e9960476f75c8ace9",
+      "reports/runs/completion-unified-clean-v2/completion-unified-clean-v2-execution/run.json": "8ee85c453e71ed133dce1d2cc6079409ef9d2ee610c4a840afb837f1ca73cb44",
+      "reports/runs/completion-sft-selection-v1/run.json": "e2f029ea115497d508bbba2e575c6039653f7e878f9353a32ad5546afe1e543a",
+      "reports/runs/completion-sft-r16-lr1e4-v1/run.json": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+      "reports/runs/completion-sft-r32-lr1e4-v1/run.json": "1dc1e35364c018150aaf9d5d111458eab9be2b5aa53fa64a0ba0812a2094cafc",
+      "reports/runs/completion-sft-r16-lr2e5-v1/run.json": "cf87b8b3468afa2bdc3872ede325909428baaca5b073aee3295142106aad566e",
+      "reports/runs/completion-sft-r32-lr2e5-v1/run.json": "bf75652c4962c546b3c89cd9762114010d287506fd0a7b84449c0e813dc7f1e1",
+      "reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution/run.json": "a89c9fbed548809db4d5e149502791123ff51f838f012e385ff97c7de96c6a49"
+    }
+  },
+  "controls": {
+    "schema_positive": {
+      "accepted": true,
+      "models": 4,
+      "throughput_exit_code_absent": true
+    },
+    "primary_metric_denominator_199": {
+      "accepted": false,
+      "error": "incomplete metric denominator"
+    },
+    "anchors_metric_denominator_23": {
+      "accepted": false,
+      "error": "incomplete metric denominator"
+    },
+    "primary_model_adapter_mismatch": {
+      "accepted": false,
+      "error": "evaluation model does not match selected adapter identity"
+    },
+    "primary_task_identity_mismatch": {
+      "accepted": false,
+      "error": "incomplete or different primary test tasks"
+    },
+    "throughput_no_responses": {
+      "accepted": false,
+      "error": "throughput 32+1 request evidence incomplete"
+    },
+    "existing_candidate_bound_sha_mismatch": {
+      "accepted": false,
+      "error": "record SHA mismatch: reports/runs/completion-sft-r16-lr1e4-v1/run.json"
+    },
+    "primary_seed_mismatch": {
+      "accepted": false,
+      "error": "four-model primary inference protocol differs"
+    },
+    "primary_server_protocol_mismatch": {
+      "accepted": false,
+      "error": "four-model primary inference protocol differs"
+    }
+  },
+  "script_sha256": "c04054cd39bbe1d49881c142a43b849f7761b75eb3c972542e5c2ef49d0ebe2c"
+}

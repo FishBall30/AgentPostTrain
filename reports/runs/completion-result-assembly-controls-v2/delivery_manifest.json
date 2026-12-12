@@ -1,0 +1,31 @@
+{
+  "status": "staged_author_cpu_validated_not_installed",
+  "revision": 4,
+  "scope": "Only the throughput config read path changes to the public byte-identical copy. Master recorded config SHA remains mandatory. No running helper, master, tracked code, GPU or model execution changed.",
+  "destination": "artifacts/completion-detached-launches/assemble_agent_results.py",
+  "baseline_helper_sha256": "8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550",
+  "candidate_sha256": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+  "previous_manifest": {
+    "path": "delivery_manifest.v3.json",
+    "sha256": "12b3d1bcfbc679703b394f94db9aa42102caa3dc57ebc5f794d73d9ed51f67c6"
+  },
+  "files_sha256": {
+    "staging/assemble_agent_results.py": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+    "candidate_controls.py": "c04054cd39bbe1d49881c142a43b849f7761b75eb3c972542e5c2ef49d0ebe2c",
+    "candidate-controls-v3/assemble_agent_results.py": "8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550",
+    "candidate-controls-v3/run.json": "10db0f830813965e2a3001f95b5d9185e8adda0dbc4d0610b5fd9dba91039e2f",
+    "candidate-controls-v4/run.json": "eb3015c3c07f1af214a7279a1ee5fde3ce9447c6ce020b797ee0fa9bb0376cba",
+    "candidate-controls-v4/assemble_agent_results.py": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+    "candidate-controls-v4/candidate_controls.py": "c04054cd39bbe1d49881c142a43b849f7761b75eb3c972542e5c2ef49d0ebe2c",
+    "candidate-v4.diff": "617ff96c9ad01716a2de8d04ede9b459969c98d2cc8445935125cec66bba6ed8",
+    "revision-v4.md": "600d7e1d7e010d45da4a4a01c4da7095494aed02411ba4588b1f2908a94fbc21"
+  },
+  "controls": {
+    "positive": 1,
+    "negative": 8,
+    "future_real_assembly_executed": false,
+    "existing_clean_sft_preferences_checked": true
+  },
+  "owner_followup": "After the running chain finishes, copy original config bytes to reports/runs/completion-agent-final-gpu-chain-v1/throughput_config.json; review/install candidate. This task did neither.",
+  "git_head_at_freeze": "9444702966e2bed3005e7fa3bea59d033b17b685"
+}

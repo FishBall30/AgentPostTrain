@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "at": "2026-12-12T08:29:31.114444+00:00",
+  "wall_seconds": 0.1585964999976568,
+  "scope": "Seven CPU controls. Actual old validation cohort membership and train development appendix only; future test cases not selected, no actual final-case assembly/model/GPU run. Original broad-glob source retained; bug found by read-only inspection.",
+  "checks": {
+    "actual_completed_validation_cohorts": {
+      "passed": true,
+      "count": 100,
+      "source_run_sha256": "9e538f81692b41761c1c8b37ed6136e83db5f45a2f7ca3060e4d9600925bd464",
+      "cohort_files": 25
+    },
+    "broad_glob_is_not_primary_cohort": {
+      "passed": true,
+      "all_gzip_rows": 413,
+      "unique_task_ids": 100,
+      "scope": "Read-only count demonstrates raw/terminal duplication; no test tasks or future model outputs loaded."
+    },
+    "raw_and_terminal_not_counted_twice": {
+      "passed": true
+    },
+    "producer_sha_mismatch_rejected": {
+      "passed": true
+    },
+    "duplicate_primary_task_rejected": {
+      "passed": true
+    },
+    "predeclared_git_policy_unchanged": {
+      "passed": true,
+      "commit": "9b3bc20d02ac92d4079de94085e372c448129c0d",
+      "sha256": "0c73aa4efacab400a5ec0f8c78791d7788398d3a70ab0cebb064516564ec6030"
+    },
+    "actual_development_appendix": {
+      "passed": true,
+      "sha256": "4a416ab36f6cc40ae806f6a6f395b04f60496d3babab6b4e7e3fbd41bd804a58",
+      "task_id": "T1810ced589",
+      "confirmed_tools": 3
+    }
+  },
+  "candidate_sha256": "907964abf078a2daeee7dc8981d2855d559320bd072f7fe264696fe3134abdf6",
+  "original_sha256": "eae2fefb3d656d1a37c4510d57fde65ebe5f941fa129468428418c38ace28e0a",
+  "installed_ignored_helper": "artifacts/completion-detached-launches/assemble_three_cases.py",
+  "source_policy_unchanged": true
+}

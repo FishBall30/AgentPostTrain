@@ -1,0 +1,42 @@
+{
+  "status": "staged_author_cpu_validated_not_installed",
+  "scope": "Single ignored assembler candidate; owner review/install pending. No tracked/production changes or GPU execution. Future fields are writer-schema fixtures, not actual completed outputs.",
+  "destination": "artifacts/completion-detached-launches/assemble_agent_results.py",
+  "candidate_sha256": "8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550",
+  "baseline_helper_sha256": "3347ec9fdea4a211c967cc4315d41294ef7215a0d8178a4dace71a3351f21686",
+  "files_sha256": {
+    "staging/assemble_agent_results.py": "8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550",
+    "assemble_agent_results.reviewed.py": "3347ec9fdea4a211c967cc4315d41294ef7215a0d8178a4dace71a3351f21686",
+    "schema_controls.py": "245e2a3e35998487f3e6fa8bce63f9790eb3f4fcf39d5fd6a44e371018458128",
+    "schema_controls.json": "f1d55af493fa9b063c653a712f2997e0112efec3358b53025d04feed81c914b8",
+    "candidate_controls.py": "f2ffab2f3a9627bae85754e0a06a58ac9c32928c4be18c98848ce18688a3101a",
+    "candidate-controls-v1/run.json": "444340a72e828ee81fdc44d163444ba9b4e019e6b2e7046868ef2b73cc974f8a",
+    "candidate-controls-v2/run.json": "52babe53af753aa7b344257c3bf34bd4932f7b92708b5a5778784ef5d0e91e3c",
+    "candidate-controls-v3/run.json": "10db0f830813965e2a3001f95b5d9185e8adda0dbc4d0610b5fd9dba91039e2f",
+    "review.md": "e9d9c1242b1286aea33ca88819ac7d95e121a3a1373969500cc79228f9ca765c",
+    "candidate.diff": "b462cc2570d0aa5e10c63974a760e832beabfb39eed1a75a6133eeac1591ba90"
+  },
+  "writer_sources_sha256": {
+    "scripts/record_completion_vllm.py": "90e16fc248ae9543ec80aa43e0b21bdcd7acd9e9c27655a1ca9ed6322974d095",
+    "scripts/select_completion_model.py": "0fdf5dedfc441f731cf16d93ac0adac9108a5c0777cb0d572886fd5955a4a745",
+    "scripts/sample_completion.py": "e27bcd1fd307a94faae4d5a4e5133446705ca09c5dd7a138f3828944d7648acd",
+    "scripts/sample_no_tool.py": "5ed6c626e6b70cec53c43668d7200b33a4b97101057190bab770342bdc4577c4",
+    "scripts/evaluate_completion_anchors.py": "6c624c60e78153147e425febc68f6fb455bebf2ac687f9e07e630ba73916eef8",
+    "scripts/run_completion_planner.py": "10a64cdfbc7076cc5d0c51c4a7ad472aec38fba69869e5ccd30ee57d246901f0",
+    "scripts/train_completion_lf_dpo.py": "4f92914966c89623632cc0eb19b572481231823d8f5e41347e877f7c4bdde1d2",
+    "scripts/train_completion_grpo.py": "3479f99a92920ec4ea898f57b98b0331a6828b5e4a4951cdc469517c24f9d0d9",
+    "scripts/clean_completion.py": "0c331867521e05c05b6f3ac533ca47aa04942ab535f2b95751c0b9ae6fea2102",
+    "scripts/sample_preferences.py": "1149a588710d3954fc61db31a60544bb14c79d7e50ab2a1ee4fca274e0e1404e",
+    "artifacts/completion-detached-launches/final_evaluation_chain.py": "a98dd52a1a39e4c5f427df02b35ed41cf2094816bb5afff070e63c92724273c2",
+    "artifacts/completion-detached-launches/prepare_throughput.py": "99c0cd76826920459fcb170f158eb392fca31e279d0837d1bb0484f80674fed3",
+    "artifacts/completion-detached-launches/finish_agent_gpu_after_chain.py": "66c6bc1f027bfa5c29dad5aaf3cffad30ca419c0acf06ad56c7eed1cb523b725"
+  },
+  "external_throughput_writer_sha256": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+  "controls": {
+    "positive": 1,
+    "negative": 8,
+    "future_real_assembly_executed": false,
+    "existing_clean_sft_preferences_checked": true
+  },
+  "git_head_at_freeze": "9444702966e2bed3005e7fa3bea59d033b17b685"
+}

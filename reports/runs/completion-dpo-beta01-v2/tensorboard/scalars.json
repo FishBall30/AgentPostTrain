@@ -1,0 +1,1272 @@
+{
+  "scope": "actual local TensorBoard event export; actual event-file scalar values; the parent run and producer identity establish whether these came from model training or a test fixture",
+  "events_sha256": {
+    "events.out.tfevents.1797061123.FishBall.53368.0": "6e6da103bfee9ebbb572c660ac15fe0cf876948fa80c5a321fe54c6bd4d6cd92"
+  },
+  "tags": [
+    "eval/logits/chosen",
+    "eval/logits/rejected",
+    "eval/logps/chosen",
+    "eval/logps/rejected",
+    "eval/loss",
+    "eval/rewards/accuracies",
+    "eval/rewards/chosen",
+    "eval/rewards/margins",
+    "eval/rewards/rejected",
+    "eval/runtime",
+    "eval/samples_per_second",
+    "eval/steps_per_second",
+    "train/epoch",
+    "train/grad_norm",
+    "train/learning_rate",
+    "train/logits/chosen",
+    "train/logits/rejected",
+    "train/logps/chosen",
+    "train/logps/rejected",
+    "train/loss",
+    "train/rewards/accuracies",
+    "train/rewards/chosen",
+    "train/rewards/margins",
+    "train/rewards/rejected",
+    "train/total_flos",
+    "train/train_loss",
+    "train/train_runtime",
+    "train/train_samples_per_second",
+    "train/train_steps_per_second"
+  ],
+  "scalar_count": 176,
+  "scalars": [
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logits/chosen",
+      "step": 6,
+      "wall_time": 1797062225.523953,
+      "value": -1.4393672943115234
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logits/chosen",
+      "step": 12,
+      "wall_time": 1797064088.8243659,
+      "value": -1.4340100288391113
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logits/rejected",
+      "step": 6,
+      "wall_time": 1797062225.5241592,
+      "value": -1.2394542694091797
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logits/rejected",
+      "step": 12,
+      "wall_time": 1797064088.8245425,
+      "value": -1.2371724843978882
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logps/chosen",
+      "step": 6,
+      "wall_time": 1797062225.523936,
+      "value": -0.7440500259399414
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logps/chosen",
+      "step": 12,
+      "wall_time": 1797064088.8243484,
+      "value": -0.7771638631820679
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logps/rejected",
+      "step": 6,
+      "wall_time": 1797062225.5239444,
+      "value": -3.824544668197632
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/logps/rejected",
+      "step": 12,
+      "wall_time": 1797064088.824357,
+      "value": -4.058224678039551
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/loss",
+      "step": 6,
+      "wall_time": 1797062225.523736,
+      "value": 0.6671465039253235
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/loss",
+      "step": 12,
+      "wall_time": 1797064088.8242135,
+      "value": 0.6575378775596619
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/accuracies",
+      "step": 6,
+      "wall_time": 1797062225.5239186,
+      "value": 0.8333333730697632
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/accuracies",
+      "step": 12,
+      "wall_time": 1797064088.8243315,
+      "value": 0.8333333730697632
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/chosen",
+      "step": 6,
+      "wall_time": 1797062225.5239005,
+      "value": -0.007816728204488754
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/chosen",
+      "step": 12,
+      "wall_time": 1797064088.824315,
+      "value": -0.011128108017146587
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/margins",
+      "step": 6,
+      "wall_time": 1797062225.5239272,
+      "value": 0.05310427397489548
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/margins",
+      "step": 12,
+      "wall_time": 1797064088.82434,
+      "value": 0.07316087931394577
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/rejected",
+      "step": 6,
+      "wall_time": 1797062225.5239096,
+      "value": -0.06092100590467453
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/rewards/rejected",
+      "step": 12,
+      "wall_time": 1797064088.8243234,
+      "value": -0.08428898453712463
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/runtime",
+      "step": 6,
+      "wall_time": 1797062225.5238473,
+      "value": 23.402599334716797
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/runtime",
+      "step": 12,
+      "wall_time": 1797064088.824266,
+      "value": 23.324800491333008
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/samples_per_second",
+      "step": 6,
+      "wall_time": 1797062225.5238743,
+      "value": 0.25600001215934753
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/samples_per_second",
+      "step": 12,
+      "wall_time": 1797064088.8242953,
+      "value": 0.25699999928474426
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/steps_per_second",
+      "step": 6,
+      "wall_time": 1797062225.5238893,
+      "value": 0.25600001215934753
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "eval/steps_per_second",
+      "step": 12,
+      "wall_time": 1797064088.824306,
+      "value": 0.25699999928474426
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 1,
+      "wall_time": 1797061156.4030652,
+      "value": 0.1818181872367859
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 2,
+      "wall_time": 1797061235.9812286,
+      "value": 0.3636363744735718
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 3,
+      "wall_time": 1797061281.5728877,
+      "value": 0.5454545617103577
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 4,
+      "wall_time": 1797062090.3770998,
+      "value": 0.7272727489471436
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 5,
+      "wall_time": 1797062150.7852726,
+      "value": 0.9090909361839294
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 6,
+      "wall_time": 1797062202.1133707,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 6,
+      "wall_time": 1797062225.5246167,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 7,
+      "wall_time": 1797062438.2061474,
+      "value": 1.1818181276321411
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 8,
+      "wall_time": 1797062489.2228916,
+      "value": 1.3636363744735718
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 9,
+      "wall_time": 1797062557.276874,
+      "value": 1.545454502105713
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 10,
+      "wall_time": 1797063641.6602664,
+      "value": 1.7272727489471436
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 11,
+      "wall_time": 1797064038.4743693,
+      "value": 1.9090908765792847
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 12,
+      "wall_time": 1797064065.488217,
+      "value": 2.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 12,
+      "wall_time": 1797064088.8249242,
+      "value": 2.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/epoch",
+      "step": 12,
+      "wall_time": 1797064091.514943,
+      "value": 2.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 1,
+      "wall_time": 1797061156.402713,
+      "value": 5.387091159820557
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 2,
+      "wall_time": 1797061235.9809594,
+      "value": 5.374416351318359
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 3,
+      "wall_time": 1797061281.5726092,
+      "value": 10.21859359741211
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 4,
+      "wall_time": 1797062090.3767905,
+      "value": 3.55079984664917
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 5,
+      "wall_time": 1797062150.7847362,
+      "value": 3.615407943725586
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 6,
+      "wall_time": 1797062202.1130462,
+      "value": 6.327954292297363
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 7,
+      "wall_time": 1797062438.2058032,
+      "value": 4.774492263793945
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 8,
+      "wall_time": 1797062489.2225914,
+      "value": 9.836709976196289
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 9,
+      "wall_time": 1797062557.2765388,
+      "value": 4.919686317443848
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 10,
+      "wall_time": 1797063641.6599436,
+      "value": 4.114354610443115
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 11,
+      "wall_time": 1797064038.4740536,
+      "value": 3.9694037437438965
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/grad_norm",
+      "step": 12,
+      "wall_time": 1797064065.4879708,
+      "value": 2.8344902992248535
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 1,
+      "wall_time": 1797061156.402733,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 2,
+      "wall_time": 1797061235.980975,
+      "value": 2.499999936844688e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 3,
+      "wall_time": 1797061281.5726285,
+      "value": 4.999999873689376e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 4,
+      "wall_time": 1797062090.3768055,
+      "value": 4.877641458733706e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 5,
+      "wall_time": 1797062150.7847514,
+      "value": 4.522542440099642e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 6,
+      "wall_time": 1797062202.113066,
+      "value": 3.969463250541594e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 7,
+      "wall_time": 1797062438.2058218,
+      "value": 3.2725424716772977e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 8,
+      "wall_time": 1797062489.2226076,
+      "value": 2.499999936844688e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 9,
+      "wall_time": 1797062557.2765546,
+      "value": 1.7274575156989158e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 10,
+      "wall_time": 1797063641.65996,
+      "value": 1.0305368505214574e-06
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 11,
+      "wall_time": 1797064038.4740684,
+      "value": 4.77457490433153e-07
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/learning_rate",
+      "step": 12,
+      "wall_time": 1797064065.4879827,
+      "value": 1.2235871338361903e-07
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 1,
+      "wall_time": 1797061156.4027987,
+      "value": -1.1430044174194336
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 2,
+      "wall_time": 1797061235.9810414,
+      "value": -1.693957805633545
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 3,
+      "wall_time": 1797061281.5726988,
+      "value": -1.750777006149292
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 4,
+      "wall_time": 1797062090.3768656,
+      "value": -1.6282330751419067
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 5,
+      "wall_time": 1797062150.7848158,
+      "value": -1.433293342590332
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 6,
+      "wall_time": 1797062202.1131415,
+      "value": -1.5729297399520874
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 7,
+      "wall_time": 1797062438.2058907,
+      "value": -1.5806009769439697
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 8,
+      "wall_time": 1797062489.2226715,
+      "value": -1.5713036060333252
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 9,
+      "wall_time": 1797062557.276621,
+      "value": -1.5895256996154785
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 10,
+      "wall_time": 1797063641.66003,
+      "value": -1.5618784427642822
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 11,
+      "wall_time": 1797064038.4741273,
+      "value": -1.2836015224456787
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/chosen",
+      "step": 12,
+      "wall_time": 1797064065.4880302,
+      "value": -1.688474416732788
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 1,
+      "wall_time": 1797061156.402807,
+      "value": -1.2653396129608154
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 2,
+      "wall_time": 1797061235.981051,
+      "value": -2.0417914390563965
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 3,
+      "wall_time": 1797061281.572708,
+      "value": -1.6058311462402344
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 4,
+      "wall_time": 1797062090.3768735,
+      "value": -1.9482336044311523
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 5,
+      "wall_time": 1797062150.7848248,
+      "value": -1.2393685579299927
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 6,
+      "wall_time": 1797062202.1131501,
+      "value": -2.157691240310669
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 7,
+      "wall_time": 1797062438.2058995,
+      "value": -1.9534717798233032
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 8,
+      "wall_time": 1797062489.2226803,
+      "value": -1.4623843431472778
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 9,
+      "wall_time": 1797062557.2766316,
+      "value": -1.6687372922897339
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 10,
+      "wall_time": 1797063641.6600392,
+      "value": -1.6255664825439453
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 11,
+      "wall_time": 1797064038.4741354,
+      "value": -1.5444337129592896
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logits/rejected",
+      "step": 12,
+      "wall_time": 1797064065.4880366,
+      "value": -1.8633058071136475
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 1,
+      "wall_time": 1797061156.4027815,
+      "value": -0.28121137619018555
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 2,
+      "wall_time": 1797061235.9810228,
+      "value": -0.7050251960754395
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 3,
+      "wall_time": 1797061281.57268,
+      "value": -1.8428254127502441
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 4,
+      "wall_time": 1797062090.3768497,
+      "value": -1.7852411270141602
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 5,
+      "wall_time": 1797062150.784796,
+      "value": -1.0563793182373047
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 6,
+      "wall_time": 1797062202.113121,
+      "value": -2.8440141677856445
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 7,
+      "wall_time": 1797062438.2058713,
+      "value": -1.9588818550109863
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 8,
+      "wall_time": 1797062489.2226539,
+      "value": -1.0274534225463867
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 9,
+      "wall_time": 1797062557.2766025,
+      "value": -0.9319133758544922
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 10,
+      "wall_time": 1797063641.660011,
+      "value": -1.7377023696899414
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 11,
+      "wall_time": 1797064038.4741106,
+      "value": -1.2465524673461914
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/chosen",
+      "step": 12,
+      "wall_time": 1797064065.488018,
+      "value": -0.8221540451049805
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 1,
+      "wall_time": 1797061156.4027898,
+      "value": -4.933956623077393
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 2,
+      "wall_time": 1797061235.9810321,
+      "value": -2.742191791534424
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 3,
+      "wall_time": 1797061281.5726893,
+      "value": -2.7107443809509277
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 4,
+      "wall_time": 1797062090.3768575,
+      "value": -3.887112617492676
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 5,
+      "wall_time": 1797062150.784804,
+      "value": -3.7660088539123535
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 6,
+      "wall_time": 1797062202.113132,
+      "value": -5.191890716552734
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 7,
+      "wall_time": 1797062438.2058809,
+      "value": -5.016716003417969
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 8,
+      "wall_time": 1797062489.2226627,
+      "value": -5.579113006591797
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 9,
+      "wall_time": 1797062557.2766116,
+      "value": -5.398416042327881
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 10,
+      "wall_time": 1797063641.6600206,
+      "value": -5.58879280090332
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 11,
+      "wall_time": 1797064038.4741192,
+      "value": -8.161575317382812
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/logps/rejected",
+      "step": 12,
+      "wall_time": 1797064065.488024,
+      "value": -2.15692138671875
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 1,
+      "wall_time": 1797061156.4026158,
+      "value": 0.6930999755859375
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 2,
+      "wall_time": 1797061235.9809062,
+      "value": 0.6930999755859375
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 3,
+      "wall_time": 1797061281.5725558,
+      "value": 0.6969000101089478
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 4,
+      "wall_time": 1797062090.3767314,
+      "value": 0.6861000061035156
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 5,
+      "wall_time": 1797062150.7846713,
+      "value": 0.6665999889373779
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 6,
+      "wall_time": 1797062202.1129818,
+      "value": 0.6197999715805054
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 7,
+      "wall_time": 1797062438.2057393,
+      "value": 0.644599974155426
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 8,
+      "wall_time": 1797062489.222537,
+      "value": 0.5584999918937683
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 9,
+      "wall_time": 1797062557.2764678,
+      "value": 0.6043000221252441
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 10,
+      "wall_time": 1797063641.6598797,
+      "value": 0.5770999789237976
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 11,
+      "wall_time": 1797064038.4739866,
+      "value": 0.5896999835968018
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/loss",
+      "step": 12,
+      "wall_time": 1797064065.4879045,
+      "value": 0.6694999933242798
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 1,
+      "wall_time": 1797061156.4027638,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 2,
+      "wall_time": 1797061235.9810035,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 3,
+      "wall_time": 1797061281.5726593,
+      "value": 0.5
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 4,
+      "wall_time": 1797062090.3768332,
+      "value": 0.75
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 5,
+      "wall_time": 1797062150.7847786,
+      "value": 0.75
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 6,
+      "wall_time": 1797062202.1130977,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 7,
+      "wall_time": 1797062438.2058532,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 8,
+      "wall_time": 1797062489.2226365,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 9,
+      "wall_time": 1797062557.2765846,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 10,
+      "wall_time": 1797063641.6599913,
+      "value": 0.75
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 11,
+      "wall_time": 1797064038.4740942,
+      "value": 1.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/accuracies",
+      "step": 12,
+      "wall_time": 1797064065.4880052,
+      "value": 0.5
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 1,
+      "wall_time": 1797061156.402744,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 2,
+      "wall_time": 1797061235.9809854,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 3,
+      "wall_time": 1797061281.5726397,
+      "value": -0.016451263800263405
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 4,
+      "wall_time": 1797062090.3768158,
+      "value": -0.018328141421079636
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 5,
+      "wall_time": 1797062150.7847612,
+      "value": -0.0006381040439009666
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 6,
+      "wall_time": 1797062202.113077,
+      "value": -0.011764335446059704
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 7,
+      "wall_time": 1797062438.2058322,
+      "value": -0.014742279425263405
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 8,
+      "wall_time": 1797062489.2226186,
+      "value": 0.019184304401278496
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 9,
+      "wall_time": 1797062557.2765656,
+      "value": -0.01780071295797825
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 10,
+      "wall_time": 1797063641.659971,
+      "value": -0.021457338705658913
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 11,
+      "wall_time": 1797064038.4740775,
+      "value": -0.03199825435876846
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/chosen",
+      "step": 12,
+      "wall_time": 1797064065.4879909,
+      "value": 0.006851005833595991
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 1,
+      "wall_time": 1797061156.4027727,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 2,
+      "wall_time": 1797061235.981013,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 3,
+      "wall_time": 1797061281.5726705,
+      "value": -0.007399273570626974
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 4,
+      "wall_time": 1797062090.3768418,
+      "value": 0.014192963019013405
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 5,
+      "wall_time": 1797062150.7847874,
+      "value": 0.054627325385808945
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 6,
+      "wall_time": 1797062202.1131113,
+      "value": 0.15277805924415588
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 7,
+      "wall_time": 1797062438.205862,
+      "value": 0.10115484893321991
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 8,
+      "wall_time": 1797062489.2226453,
+      "value": 0.3232142925262451
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 9,
+      "wall_time": 1797062557.276594,
+      "value": 0.1898033618927002
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 10,
+      "wall_time": 1797063641.6600013,
+      "value": 0.272019624710083
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 11,
+      "wall_time": 1797064038.4741023,
+      "value": 0.22403761744499207
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/margins",
+      "step": 12,
+      "wall_time": 1797064065.4880116,
+      "value": 0.04840517044067383
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 1,
+      "wall_time": 1797061156.4027545,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 2,
+      "wall_time": 1797061235.9809942,
+      "value": 0.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 3,
+      "wall_time": 1797061281.5726495,
+      "value": -0.009051990695297718
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 4,
+      "wall_time": 1797062090.3768249,
+      "value": -0.03252110630273819
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 5,
+      "wall_time": 1797062150.7847703,
+      "value": -0.05526542663574219
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 6,
+      "wall_time": 1797062202.1130886,
+      "value": -0.16454239189624786
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 7,
+      "wall_time": 1797062438.2058413,
+      "value": -0.11589713394641876
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 8,
+      "wall_time": 1797062489.2226276,
+      "value": -0.30403000116348267
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 9,
+      "wall_time": 1797062557.2765756,
+      "value": -0.2076040804386139
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 10,
+      "wall_time": 1797063641.6599813,
+      "value": -0.29347696900367737
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 11,
+      "wall_time": 1797064038.4740858,
+      "value": -0.25603586435317993
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/rewards/rejected",
+      "step": 12,
+      "wall_time": 1797064065.4879978,
+      "value": -0.04155416414141655
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/total_flos",
+      "step": 12,
+      "wall_time": 1797064091.5148287,
+      "value": 8816253061824512.0
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/train_loss",
+      "step": 12,
+      "wall_time": 1797064091.5149164,
+      "value": 0.6416255235671997
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/train_runtime",
+      "step": 12,
+      "wall_time": 1797064091.5147228,
+      "value": 2968.464111328125
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/train_samples_per_second",
+      "step": 12,
+      "wall_time": 1797064091.5148022,
+      "value": 0.014999999664723873
+    },
+    {
+      "file": "events.out.tfevents.1797061123.FishBall.53368.0",
+      "tag": "train/train_steps_per_second",
+      "step": 12,
+      "wall_time": 1797064091.5148175,
+      "value": 0.004000000189989805
+    }
+  ]
+}

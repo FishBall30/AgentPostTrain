@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "created_at": "2026-12-12T08:06:56.831054+00:00",
+  "scope": "Owner stdlib manifest/source identity checks and actual existing clean/SFT/preferences lineage. Read-reviewed nine author synthetic-future-schema controls. Installed ignored summary helper only; no model, production source, actual final result assembly or GPU operation.",
+  "manifest_sha256": "12b3d1bcfbc679703b394f94db9aa42102caa3dc57ebc5f794d73d9ed51f67c6",
+  "installed_helper": "artifacts/completion-detached-launches/assemble_agent_results.py",
+  "installed_helper_sha256": "8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550",
+  "existing_real_inputs_sha256": {
+    "data/manifests/completion_experiment_matrix.json": "5ed99e597ef11a5d415471e787b4b751fa3b372fff1b3c7e9960476f75c8ace9",
+    "reports/runs/completion-unified-clean-v2/completion-unified-clean-v2-execution/run.json": "8ee85c453e71ed133dce1d2cc6079409ef9d2ee610c4a840afb837f1ca73cb44",
+    "reports/runs/completion-sft-selection-v1/run.json": "e2f029ea115497d508bbba2e575c6039653f7e878f9353a32ad5546afe1e543a",
+    "reports/runs/completion-sft-r16-lr1e4-v1/run.json": "456bff10db51671d3604dfc54dedbe19c700b8cd2cb5c0fc8dfc608adf031c9d",
+    "reports/runs/completion-sft-r32-lr1e4-v1/run.json": "1dc1e35364c018150aaf9d5d111458eab9be2b5aa53fa64a0ba0812a2094cafc",
+    "reports/runs/completion-sft-r16-lr2e5-v1/run.json": "cf87b8b3468afa2bdc3872ede325909428baaca5b073aee3295142106aad566e",
+    "reports/runs/completion-sft-r32-lr2e5-v1/run.json": "bf75652c4962c546b3c89cd9762114010d287506fd0a7b84449c0e813dc7f1e1",
+    "reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution/run.json": "a89c9fbed548809db4d5e149502791123ff51f838f012e385ff97c7de96c6a49"
+  },
+  "counts": {
+    "clean_train": 24,
+    "clean_validation": 16,
+    "sft_arms": 4,
+    "preference_rollouts": 364
+  },
+  "author_controls": 9,
+  "author_controls_reexecuted_by_owner": false,
+  "limitations": [
+    "Future final model records have not been produced; writer-schema controls are synthetic. This summary helper verifies recorded links and counts, not independent full episode/HTTP replay."
+  ]
+}

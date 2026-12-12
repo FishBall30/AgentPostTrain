@@ -1,0 +1,13 @@
+diff --git "a/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\assemble_agent_results.py" "b/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-result-assembly-review\\staging\\assemble_agent_results.py"
+index fad46c3..6cebb1f 100644
+--- "a/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-detached-launches\\assemble_agent_results.py"
++++ "b/D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-result-assembly-review\\staging\\assemble_agent_results.py"
+@@ -308,7 +308,7 @@ def assemble(root=ROOT, records=None):
+             framework['adapter_run_sha256'] == model_run_shas['dpo'], 'framework tasks/arms/model differ')
+     for arm in framework['arms'].values(): metric(arm['strict_pass_at_1'],26)
+     result['framework'] = {k:framework[k] for k in ['tasks_per_arm','split','arms','retrieval','task_manifest_sha256']}
+-    config_path = 'artifacts/completion-detached-launches/trained-adapter-throughput-v1/config.json'
++    config_path = 'reports/runs/completion-agent-final-gpu-chain-v1/throughput_config.json'
+     config = records.linked(config_path, master['throughput_config_sha256'])
+     require(config['selection_run_sha256'] == records.sha(dpo_path) and config['selected_training_run_sha256'] == model_run_shas['dpo'] and
+             config['selected_adapter_sha256'] == model_weights['dpo'], 'throughput launch selection identity differs')

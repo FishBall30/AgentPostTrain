@@ -1,0 +1,5 @@
+# v4: public throughput config input
+
+The sole assembler change replaces the ignored launch-config input path with `reports/runs/completion-agent-final-gpu-chain-v1/throughput_config.json`. The existing `master.throughput_config_sha256` check remains unchanged. After the running chain finishes, the owner will copy the original config bytes to that public path, then review/install this candidate. This review did not copy a future config, edit the running master, or execute final assembly.
+
+The installed v3 baseline and retained `candidate-controls-v3/assemble_agent_results.py` both have SHA256 `8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550`. `candidate-controls-v4/run.json` records the same nine CPU controls with only fixture config paths changed: the positive schema passes and eight mutations are rejected. Future model results remain synthetic fixtures; the existing clean/SFT/preferences checks remain actual read-only checks. No model, GPU, tracked source, current helper or original log was changed.

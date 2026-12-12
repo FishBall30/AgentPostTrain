@@ -1,0 +1,28 @@
+{
+  "sampled_run_sha256": "97A77C4CDF975BF012619E102132DE2ED265211EAA34010C3DA744BD77B6AD5E",
+  "observed_at": "2026-12-12T15:47:12.1273089+08:00",
+  "nvidia_smi": "100 %, 11774 MiB, 43.20 W, 60",
+  "wddm_process_memory": [
+    {
+      "Name": "pid_53368_luid_0x00000000_0x00012D4F_phys_0",
+      "DedicatedUsage": 12346863616,
+      "SharedUsage": 759169024,
+      "TotalCommitted": 13106032640
+    }
+  ],
+  "owned_processes": [
+    {
+      "ProcessId": 53364,
+      "ParentProcessId": 43884,
+      "CreationDate": "2026-12-12T15:37:41.578068+08:00",
+      "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_lf_dpo.py --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v2 --allow-dirty --sft-run D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json --preferences reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution --epochs 2 --beta 0.1 --profile-run reports/runs/completion-dpo-profile-v3/run.json"
+    },
+    {
+      "ProcessId": 53368,
+      "ParentProcessId": 53364,
+      "CreationDate": "2026-12-12T15:37:41.581301+08:00",
+      "CommandLine": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\environments\\completion-py313-training\\Scripts\\python.exe -X utf8 D:\\learning\\interview_prep\\projects\\AgentPostTrain\\scripts\\train_completion_lf_dpo.py --output D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-dpo-beta01-v2 --allow-dirty --sft-run D:\\learning\\interview_prep\\projects\\AgentPostTrain\\reports\\runs\\completion-sft-r16-lr1e4-v1\\run.json --preferences reports/runs/completion-preferences-n4-v1/completion-preferences-n4-v1-execution --epochs 2 --beta 0.1 --profile-run reports/runs/completion-dpo-profile-v3/run.json"
+    }
+  ],
+  "scope": "Read-only resource observation of the exact current recorder-owned process tree; shared allocation is not proof of a sole slowdown cause"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "at": "2026-12-12T08:17:43.262933+00:00",
+  "scope": "Owner byte-diff and manifest review of one public config path correction. Nine author synthetic-schema controls read; not repeated by owner. No actual final assembly/model/GPU/producer change.",
+  "prior_helper_sha256": "8f52aa19e4162ddfb40494490d2191fa2cd7a27cb3bb5e794222c947df5e6550",
+  "installed_helper_sha256": "cfec372b3ebae79c4b60b132c4309fa18eaa38423d5afd09633a431c1b68aa4a",
+  "manifest_sha256": "04ac8894df578f627b42f7d73df1b4db8a8616be90a878fab235ab55ec8e10d3",
+  "required_later_action": "After real GPU chain completes, copy original ignored throughput config bytes to reports/runs/completion-agent-final-gpu-chain-v1/throughput_config.json and verify against original master.throughput_config_sha256; never rewrite master or config."
+}
