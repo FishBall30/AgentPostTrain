@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "staged_author_implementation_cpu_controls_passed_awaiting_owner_review",
+  "created_at": "2026-12-12T04:50:03.388726+00:00",
+  "base_path": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\record_probe.py",
+  "base_sha256": "b080581fb27ffae4e37f546189ba06d703b4a7cdda9ca8599a9a0452aa039105",
+  "files_sha256": {
+    "record_probe.py": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+    "tests/test_probe_logging.py": "58c0f21e7bb71c706cde69fcc508cbc204a623c1a9985854e789091eba6b6655",
+    "README.md": "11b86f78a205c74fbef605e0fff560426650d5108800080c0302df6c39a5c127",
+    "record_probe.patch": "9f4c31a2b5f130971d6daea2945a5e38949309a83bb6ffadd82c9ced30953c6a",
+    "controls-v1/run.json": "8be84c54b4085210768e8fbe1ed8ac5fac9c25118f7595f3d4364b81161091cd",
+    "controls-v1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "controls-v1/stderr.txt": "fcf1504f7b9a4d331aa55c54d6b4810fa68ed0bf912c40cadd65f57d3e3fddb4",
+    "controls-v2/run.json": "cafdf435cb4b2950bb710353647c1fc11fba484e4c02718cf1f8fd5551c16cda",
+    "controls-v2/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "controls-v2/stderr.txt": "b124a7e84bf268c0e8639aff41750e61c9d005bbb8a01695bf2350f11feec2bf"
+  },
+  "integration_files": [
+    "record_probe.py"
+  ],
+  "controls_count": 8,
+  "actual_model_requests": 0,
+  "actual_network_requests": 0,
+  "gpu_used": false,
+  "shared_source_mutations": 0,
+  "timing_contract_change": "per-request latency now excludes JSON parse and evidence writes; batch wall includes all evidence overhead"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "started_at": "2026-12-12T04:48:22.571362+00:00",
+  "finished_at": "2026-12-12T04:48:22.872559+00:00",
+  "command": [
+    "C:/Users/43441/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-probe-logging-work",
+  "exit_code": 1,
+  "elapsed_seconds": 0.30084169999463484,
+  "source_sha256": {
+    "record_probe.py": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+    "tests/test_probe_logging.py": "8fceba67a89b7434e9a6d4238a47c6017df1a69e4bfdd59ced9951cd920513e2"
+  },
+  "source_unchanged": true,
+  "scope": "author fake HTTP CPU controls only; no network, model or GPU; temporary test response files are synthetic controls",
+  "artifacts_sha256": {
+    "stderr.txt": "fcf1504f7b9a4d331aa55c54d6b4810fa68ed0bf912c40cadd65f57d3e3fddb4",
+    "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_snapshot/record_probe.py": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+    "source_snapshot/tests/test_probe_logging.py": "8fceba67a89b7434e9a6d4238a47c6017df1a69e4bfdd59ced9951cd920513e2"
+  }
+}

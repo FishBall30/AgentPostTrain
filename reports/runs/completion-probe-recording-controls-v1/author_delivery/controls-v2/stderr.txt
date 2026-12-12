@@ -1,0 +1,13 @@
+test_all_phases_have_distinct_files_and_fixed_request_counts (test_probe_logging.LoggingControls.test_all_phases_have_distinct_files_and_fixed_request_counts) ... ok
+test_bad_json_keeps_exact_body_and_failed_receipt (test_probe_logging.LoggingControls.test_bad_json_keeps_exact_body_and_failed_receipt) ... ok
+test_duplicate_identity_and_invalid_phase_never_send_http (test_probe_logging.LoggingControls.test_duplicate_identity_and_invalid_phase_never_send_http) ... ok
+test_failed_batch_still_preserves_every_finished_thread (test_probe_logging.LoggingControls.test_failed_batch_still_preserves_every_finished_thread) ... ok
+test_http_error_body_and_status_are_retained (test_probe_logging.LoggingControls.test_http_error_body_and_status_are_retained) ... ok
+test_invalid_usage_does_not_destroy_response (test_probe_logging.LoggingControls.test_invalid_usage_does_not_destroy_response) ... ok
+test_success_raw_precedes_parse_and_latency_precedes_writes (test_probe_logging.LoggingControls.test_success_raw_precedes_parse_and_latency_precedes_writes) ... ok
+test_transport_error_has_receipt_without_invented_body (test_probe_logging.LoggingControls.test_transport_error_has_receipt_without_invented_body) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.064s
+
+OK

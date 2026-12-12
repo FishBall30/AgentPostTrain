@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T04:48:55.378315+00:00",
+  "finished_at": "2026-12-12T04:48:55.549422+00:00",
+  "command": [
+    "C:/Users/43441/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\completion-probe-logging-work",
+  "exit_code": 0,
+  "elapsed_seconds": 0.17032339997240342,
+  "source_sha256": {
+    "record_probe.py": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+    "tests/test_probe_logging.py": "58c0f21e7bb71c706cde69fcc508cbc204a623c1a9985854e789091eba6b6655"
+  },
+  "source_unchanged": true,
+  "scope": "author fake HTTP CPU controls only; no network, model or GPU; temporary test response files are synthetic controls",
+  "previous_failure": "controls-v1 incorrectly expected all 16 queued requests to start after pool.map failure; v2 checks every actual mock HTTP call, preserving cancelled/not-started distinction; production code unchanged",
+  "artifacts_sha256": {
+    "stderr.txt": "b124a7e84bf268c0e8639aff41750e61c9d005bbb8a01695bf2350f11feec2bf",
+    "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_snapshot/record_probe.py": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+    "source_snapshot/tests/test_probe_logging.py": "58c0f21e7bb71c706cde69fcc508cbc204a623c1a9985854e789091eba6b6655"
+  }
+}

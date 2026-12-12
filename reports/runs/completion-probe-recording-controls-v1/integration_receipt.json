@@ -1,0 +1,11 @@
+{
+  "status": "implemented_CPU_controls_only_not_actual_model_throughput",
+  "integrated_at": "2026-12-12T04:50:45.402990+00:00",
+  "target": "D:\\learning\\interview_prep\\projects\\portfolio_delivery\\vllm_local\\record_probe.py",
+  "original_sha256": "b080581fb27ffae4e37f546189ba06d703b4a7cdda9ca8599a9a0452aa039105",
+  "integrated_sha256": "e76212e540f1688d7d03a7995c19dcd399fbf5a46e41afbd79b2d52597ada04b",
+  "author_delivery_manifest_sha256": "3833eab71e662f692261549a6f085aa6ae46a6d4ab55727230b0774130499280",
+  "owner_review": "read implementation and timing/failure behavior; request bodies before parse; identity reservation before HTTP; fixed32+1 and all model/server params unchanged",
+  "actual_model_probe": "pending selected trained adapter",
+  "running_Agent_service_five_files_changed": false
+}
